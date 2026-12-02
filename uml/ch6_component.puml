@@ -1,0 +1,212 @@
+@startuml
+title Sơ đồ Thành phần (Component Diagram) — Hệ thống Đặt phòng và Quản lý Khách sạn
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam nodesep 42
+skinparam ranksep 100
+left to right direction
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 13
+  FontStyle bold
+}
+
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam component<<Adapter>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+
+skinparam component<<Database>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam component<<External>> {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #1E293B
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.2
+  FontColor #334155
+  FontSize 11
+}
+
+' =========================================================
+' TẦNG 1: PRESENTATION LAYER (TẦNG TRÌNH DIỄN)
+' =========================================================
+package "Tầng Trình diễn (Presentation Layer)" as Tier1 #F1F5F9 {
+  package "Website Đặt phòng (Guest Web Portal)" as GuestWeb #EDE9FE {
+    component "GuestBookingPortalUI\n(Tìm phòng DateRange, Đặt phòng,\nÁp mã khuyến mãi, Đặt cọc)" as GuestUI <<Component>>
+  }
+
+  package "Phần mềm Quầy & Vận hành (Hotel Operations Console)" as StaffWeb #EFF6FF {
+    component "FrontDeskBookingUI\n(Đặt phòng tại quầy,\nSửa / Hủy đặt phòng)" as DeskBookUI <<Component>>
+    component "FolioAndCheckOutUI\n(Ghi dịch vụ Folio,\nTrả phòng, Thanh toán, Hóa đơn)" as FolioUI <<Component>>
+    component "PricingAndReportUI\n(Cấu hình Season & RatePlan,\nBáo cáo công suất & doanh thu)" as PricingUI <<Component>>
+    component "HousekeepingBoardUI\n(Cập nhật buồng phòng,\nBáo bảo trì, Hồ sơ khách)" as HkUI <<Component>>
+    component "FrontDeskRoomRackUI\n(Sơ đồ phòng theo ngày - Room Rack,\nCheck-in, Đổi phòng, Lưu trú)" as RoomRackUI <<Component>>
+  }
+}
+
+' =========================================================
+' GIAO DIỆN GIỮA TẦNG 1 VÀ TẦNG 2 (PROVIDED / REQUIRED)
+' =========================================================
+interface "IBookingService" as I_BookingSvc
+interface "IFolioAndBillingService" as I_FolioSvc
+interface "IPricingAndReportService" as I_PricingSvc
+interface "IHousekeepingService" as I_HkSvc
+interface "IStayAndCheckInService" as I_StaySvc
+
+' =========================================================
+' TẦNG 2: APPLICATION / DOMAIN LAYER (TẦNG NGHIỆP VỤ)
+' =========================================================
+package "Tầng Nghiệp vụ & Miền (Application / Domain Layer)" as Tier2 #F8FAFC {
+  component "BookingComponent\n(RoomType, DateRange, Booking,\nPromotionCode, Lock chống bán trùng)" as BookingComp <<Component>>
+  component "FolioAndBillingComponent\n(Folio, FolioCharge, Service,\nPayment đa hình, Xuất Invoice)" as FolioComp <<Component>>
+  component "PricingAndReportComponent\n(Season, RatePlan, Tính giá đêm,\nBáo cáo Occupancy & Doanh thu)" as PricingComp <<Component>>
+  component "HousekeepingComponent\n(Room, RoomStatus:\nTrống sạch / Có khách / Bẩn / Đang dọn / Bảo trì)" as HkComp <<Component>>
+  component "StayAndCheckInComponent\n(Stay, Guest, Gán Room cụ thể,\nĐổi phòng, Hạn lưu trú 23h00 / 08h00)" as StayComp <<Component>>
+}
+
+' =========================================================
+' GIAO DIỆN GIỮA TẦNG 2 VÀ TẦNG 3 (GATEWAY / REPOSITORY)
+' =========================================================
+interface "IOtaChannelGateway" as I_Ota
+interface "IPaymentGateway" as I_Payment
+interface "IPersistence\nRepository" as I_Repo
+interface "IResidenceDeclaration\nGateway" as I_Police
+
+' =========================================================
+' TẦNG 3: INFRASTRUCTURE & PERSISTENCE LAYER
+' =========================================================
+package "Tầng Hạ tầng & Lưu trữ (Infrastructure & Persistence Layer)" as Tier3 #F8FAFC {
+  component "OtaChannelAdapter\n(BookingComOtaAdapter /\nAgodaOtaAdapter)\n• Đồng bộ quỹ phòng OTA\n• Kéo đơn đặt & Webhook XML/JSON\n• Ánh xạ Payload -> Booking" as OtaAdapter <<Adapter>>
+  component "VnPayGatewayAdapter\n(Thanh toán đa phương thức)\n• Thanh toán Thẻ / VietQR\n• Ký số HMAC-SHA512 & Callback\n• Xử lý hoàn tiền cọc" as PayAdapter <<Adapter>>
+  component "PersistenceComponent\n(Repository & CSDL PostgreSQL — 16 Bảng)\n• IBookingRepository, IStayRepository\n• IFolioRepository, IRoomRepository\n• SELECT ... FOR UPDATE (room_types)\n• EXCLUDE USING gist (daterange)\n• Đảm bảo Zero Double-Booking" as PersistComp <<Database>>
+  component "PoliceResidenceAdapter\n(PoliceResidencePortalAdapter)\n• Chuyển đổi Stay + Guest sang XML/JSON\n• Kiểm tra hạn 23h00 / 08h00 sáng sau\n• Nhận mã xác nhận lưu trú (ackCode)" as PoliceAdapter <<Adapter>>
+}
+
+' =========================================================
+' GIAO DIỆN KẾT NỐI TẦNG 3 -> LƯU TRỮ & NGOÀI
+' =========================================================
+interface "I_PostgreSQL\n(TCP/SQL)" as I_Db
+
+' =========================================================
+' LƯU TRỮ & HỆ THỐNG NGOÀI (STORAGE & EXTERNAL SYSTEMS)
+' =========================================================
+package "Lưu trữ & Hệ thống Ngoài (Storage & External)" as ExtPkg #FFFBEB {
+  component "Kênh OTA\n(Booking.com / Agoda)\n• Nhận & Đồng bộ booking" as ExtOTA <<External>>
+  component "Cổng thanh toán\n(VNPay / Ngân hàng)\n• Xử lý giao dịch & Hoàn cọc" as ExtPay <<External>>
+  component "CSDL PostgreSQL 16\n(16 Bảng Quan hệ)\n• Daterange GIST & Row Lock" as ExtDb <<Database>>
+  component "Hệ thống thông báo lưu trú\nBộ Công an\n• Tiếp nhận hồ sơ lưu trú" as ExtPolice <<External>>
+}
+
+' =========================================================
+' CĂN CHỈNH THỨ TỰ DỌC TRONG TỪNG CỘT
+' =========================================================
+GuestUI -[hidden]right- DeskBookUI
+DeskBookUI -[hidden]right- FolioUI
+FolioUI -[hidden]right- PricingUI
+PricingUI -[hidden]right- HkUI
+HkUI -[hidden]right- RoomRackUI
+
+I_BookingSvc -[hidden]right- I_FolioSvc
+I_FolioSvc -[hidden]right- I_PricingSvc
+I_PricingSvc -[hidden]right- I_HkSvc
+I_HkSvc -[hidden]right- I_StaySvc
+
+BookingComp -[hidden]right- FolioComp
+FolioComp -[hidden]right- PricingComp
+PricingComp -[hidden]right- HkComp
+HkComp -[hidden]right- StayComp
+
+I_Ota -[hidden]right- I_Payment
+I_Payment -[hidden]right- I_Repo
+I_Repo -[hidden]right- I_Police
+
+OtaAdapter -[hidden]right- PayAdapter
+PayAdapter -[hidden]right- PersistComp
+PersistComp -[hidden]right- PoliceAdapter
+
+ExtOTA -[hidden]right- ExtPay
+ExtPay -[hidden]right- ExtDb
+ExtDb -[hidden]right- ExtPolice
+
+' =========================================================
+' KẾT NỐI TẦNG 1 -> TẦNG 2 (LOLLIPOP & SOCKET / DEPENDENCY)
+' =========================================================
+DeskBookUI --( I_BookingSvc
+GuestUI ..> I_BookingSvc
+I_BookingSvc -- BookingComp
+
+FolioUI --( I_FolioSvc
+I_FolioSvc -- FolioComp
+
+PricingUI --( I_PricingSvc
+I_PricingSvc -- PricingComp
+
+HkUI --( I_HkSvc
+I_HkSvc -- HkComp
+
+RoomRackUI --( I_StaySvc
+I_StaySvc -- StayComp
+
+' =========================================================
+' KẾT NỐI TẦNG 2 -> TẦNG 3 (ADAPTER & PERSISTENCE)
+' =========================================================
+BookingComp --( I_Ota
+I_Ota -- OtaAdapter
+
+FolioComp --( I_Payment
+BookingComp ..> I_Payment
+I_Payment -- PayAdapter
+
+PricingComp --( I_Repo
+BookingComp ..> I_Repo
+FolioComp ..> I_Repo
+HkComp ..> I_Repo
+StayComp ..> I_Repo
+I_Repo -- PersistComp
+
+StayComp --( I_Police
+I_Police -- PoliceAdapter
+
+' =========================================================
+' KẾT NỐI ADAPTER / PERSISTENCE -> LƯU TRỮ & HỆ THỐNG NGOÀI
+' =========================================================
+OtaAdapter --> ExtOTA : HTTPS / REST & XML
+PayAdapter --> ExtPay : HTTPS / Payment API
+PersistComp --( I_Db
+I_Db -- ExtDb
+PoliceAdapter --> ExtPolice : HTTPS / XML-JSON
+
+@enduml

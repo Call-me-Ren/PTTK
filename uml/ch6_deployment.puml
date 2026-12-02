@@ -135,7 +135,7 @@ node "Máy chủ Ứng dụng\n(Application Server — HTTPS/TLS 1.2+, REST API)
 together {
   node "Máy chủ CSDL\n(PostgreSQL Server — Transaction ACID, GiST Exclusion)" <<database>> as DbServer {
     node "PostgreSQL 16 DBMS (:5432)" <<execution environment>> as PgEnv {
-      database "hotel_pms_db (14 Bảng Quan hệ)\n- Khóa bi quan: SELECT ... FOR UPDATE (room_types)\n- Ràng buộc: EXCLUDE USING gist (stays)\n- Chồng lấn khoảng ngày: a1 < b2 AND a2 < b1" <<database system>> as HotelDb
+      database "hotel_pms_db (16 Bảng Quan hệ)\n- Khóa bi quan: SELECT ... FOR UPDATE (room_types)\n- Ràng buộc: EXCLUDE USING gist (stays)\n- Chồng lấn khoảng ngày: a1 < b2 AND a2 < b1" <<database system>> as HotelDb
     }
   }
 

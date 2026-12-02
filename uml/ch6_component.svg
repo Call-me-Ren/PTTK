@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="885px" preserveAspectRatio="none" style="width:2115px;height:885px;" version="1.1" viewBox="0 0 2115 885" width="2115px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="478" x="812" y="11.2559">Sơ đồ Thành phần (Component Diagram) — Hệ thống Đặt phòng và Quản lý Khách sạn</text><!--MD5=[2b0b7fd149afb7ed45635a3392879dda]
+cluster Tier1--><rect fill="#F1F5F9" height="859" rx="4" ry="4" style="stroke:#64748B;stroke-width:1.5;" width="421" x="7" y="20.7988"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="233" x="101" y="34.9927">Tầng Trình diễn (Presentation Layer)</text><!--MD5=[75acfbdbf3ff8c10cd6d3cae64cb0bc6]
+cluster GuestWeb--><rect fill="#EDE9FE" height="133" rx="4" ry="4" style="stroke:#64748B;stroke-width:1.5;" width="267" x="83.5" y="61.7988"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="243" x="95.5" y="75.9927">Website Đặt phòng (Guest Web Portal)</text><!--MD5=[f4566c7bfb25f9d6b2919b888a8b41bf]
+cluster StaffWeb--><rect fill="#EFF6FF" height="637" rx="4" ry="4" style="stroke:#64748B;stroke-width:1.5;" width="373" x="31" y="218.7988"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="357" x="39" y="232.9927">Phần mềm Quầy &amp; Vận hành (Hotel Operations Console)</text><!--MD5=[fb119cb1a2170c362ee97b93b6804cd4]
+cluster Tier2--><rect fill="#F8FAFC" height="637" rx="4" ry="4" style="stroke:#64748B;stroke-width:1.5;" width="349" x="598" y="218.7988"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="333" x="606" y="232.9927">Tầng Nghiệp vụ &amp; Miền (Application / Domain Layer)</text><!--MD5=[e4329737bddd64b94a111383452e5077]
+cluster Tier3--><rect fill="#F8FAFC" height="665" rx="4" ry="4" style="stroke:#64748B;stroke-width:1.5;" width="391" x="1135" y="154.7988"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="375" x="1143" y="168.9927">Tầng Hạ tầng &amp; Lưu trữ (Infrastructure &amp; Persistence Layer)</text><!--MD5=[8b2ebd9b8dd8badb7bc76f9fe8c22f7f]
+cluster ExtPkg--><rect fill="#FFFBEB" height="511" rx="4" ry="4" style="stroke:#64748B;stroke-width:1.5;" width="310" x="1799" y="215.7988"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="294" x="1807" y="229.9927">Lưu trữ &amp; Hệ thống Ngoài (Storage &amp; External)</text><!--MD5=[232d09bd276db7492c33f7ffd99053d0]
+entity GuestUI--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="235" x="99.5" y="94.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="314.5" y="99.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="312.5" y="101.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="312.5" y="105.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="178" y="125.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="124" x="114.5" y="138.7036">GuestBookingPortalUI</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="195" x="114.5" y="152.5024">(Tìm phòng DateRange, Đặt phòng,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="158" x="114.5" y="166.3013">Áp mã khuyến mãi, Đặt cọc)</text><!--MD5=[8fddf5023633c1c6612936e7a0fd1a9b]
+entity DeskBookUI--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="157" x="138.5" y="251.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="275.5" y="256.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="273.5" y="258.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="273.5" y="262.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="178" y="282.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="115" x="153.5" y="295.7036">FrontDeskBookingUI</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="112" x="153.5" y="309.5024">(Đặt phòng tại quầy,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="117" x="153.5" y="323.3013">Sửa / Hủy đặt phòng)</text><!--MD5=[afdd7ad6a7a65fe9a26746c6a86bc5cd]
+entity FolioUI--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="224" x="105" y="377.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="309" y="382.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="307" y="384.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="307" y="388.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="178" y="408.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="115" x="120" y="421.7036">FolioAndCheckOutUI</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="97" x="120" y="435.5024">(Ghi dịch vụ Folio,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="184" x="120" y="449.3013">Trả phòng, Thanh toán, Hóa đơn)</text><!--MD5=[b7b0123f2b5c7d0cf2e1185444a93364]
+entity PricingUI--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="220" x="107" y="503.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="307" y="508.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="305" y="510.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="305" y="514.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="178" y="534.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="111" x="122" y="547.7036">PricingAndReportUI</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="168" x="122" y="561.5024">(Cấu hình Season &amp; RatePlan,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="180" x="122" y="575.3013">Báo cáo công suất &amp; doanh thu)</text><!--MD5=[19ed212e4d946fddfca484f32bfa8ab2]
+entity HkUI--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="183" x="125.5" y="629.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="288.5" y="634.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="286.5" y="636.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="286.5" y="640.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="178" y="660.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="126" x="140.5" y="673.7036">HousekeepingBoardUI</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="133" x="140.5" y="687.5024">(Cập nhật buồng phòng,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="143" x="140.5" y="701.3013">Báo bảo trì, Hồ sơ khách)</text><!--MD5=[1bd059760e6ba08cb987aaaa8f6ca9ff]
+entity RoomRackUI--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="252" x="91" y="755.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="323" y="760.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="321" y="762.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="321" y="766.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="178" y="786.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="131" x="106" y="799.7036">FrontDeskRoomRackUI</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="212" x="106" y="813.5024">(Sơ đồ phòng theo ngày - Room Rack,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="165" x="106" y="827.3013">Check-in, Đổi phòng, Lưu trú)</text><!--MD5=[ec94dc9f46300475e0c4da4a23bea458]
+entity BookingComp--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="261" x="641.5" y="251.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="882.5" y="256.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="880.5" y="258.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="880.5" y="262.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="733" y="282.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="111" x="656.5" y="295.7036">BookingComponent</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="187" x="656.5" y="309.5024">(RoomType, DateRange, Booking,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="221" x="656.5" y="323.3013">PromotionCode, Lock chống bán trùng)</text><!--MD5=[427e3e74cf12e0ad9f1d3fad771da68d]
+entity FolioComp--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="213" x="665.5" y="377.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="858.5" y="382.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="856.5" y="384.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="856.5" y="388.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="733" y="408.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="147" x="680.5" y="421.7036">FolioAndBillingComponent</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="155" x="680.5" y="435.5024">(Folio, FolioCharge, Service,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="173" x="680.5" y="449.3013">Payment đa hình, Xuất Invoice)</text><!--MD5=[2002405b99d06dcc5574b60f1ebf2ac3]
+entity PricingComp--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="229" x="657.5" y="503.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="866.5" y="508.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="864.5" y="510.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="864.5" y="514.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="733" y="534.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="165" x="672.5" y="547.7036">PricingAndReportComponent</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="185" x="672.5" y="561.5024">(Season, RatePlan, Tính giá đêm,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="189" x="672.5" y="575.3013">Báo cáo Occupancy &amp; Doanh thu)</text><!--MD5=[2144d11bf552489c2c1c840b0c864ac1]
+entity HkComp--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="310" x="617" y="629.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="907" y="634.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="905" y="636.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="905" y="640.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="733" y="660.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="146" x="632" y="673.7036">HousekeepingComponent</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="116" x="632" y="687.5024">(Room, RoomStatus:</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="270" x="632" y="701.3013">Trống sạch / Có khách / Bẩn / Đang dọn / Bảo trì)</text><!--MD5=[79bb25ddb6c3ad8f360d231e0a916861]
+entity StayComp--><rect fill="#FFFFFF" height="84.0454" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="252" x="646" y="755.7988"/><rect fill="#FFFFFF" height="10" style="stroke:#334155;stroke-width:1.3;" width="15" x="878" y="760.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="876" y="762.7988"/><rect fill="#FFFFFF" height="2" style="stroke:#334155;stroke-width:1.3;" width="4" x="876" y="766.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="68" x="733" y="786.1167">«Component»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="158" x="661" y="799.7036">StayAndCheckInComponent</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="173" x="661" y="813.5024">(Stay, Guest, Gán Room cụ thể,</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="212" x="661" y="827.3013">Đổi phòng, Hạn lưu trú 23h00 / 08h00)</text><!--MD5=[70b2b50e566b19e84205ed9f336048aa]
+entity OtaAdapter--><rect fill="#EEF2FF" height="125.4419" rx="4" ry="4" style="stroke:#3730A3;stroke-width:1.3;" width="248" x="1206.5" y="188.2988"/><rect fill="#EEF2FF" height="10" style="stroke:#3730A3;stroke-width:1.3;" width="15" x="1434.5" y="193.2988"/><rect fill="#EEF2FF" height="2" style="stroke:#3730A3;stroke-width:1.3;" width="4" x="1432.5" y="195.2988"/><rect fill="#EEF2FF" height="2" style="stroke:#3730A3;stroke-width:1.3;" width="4" x="1432.5" y="199.2988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="50" x="1300.5" y="218.6167">«Adapter»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="111" x="1221.5" y="232.2036">OtaChannelAdapter</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="147" x="1221.5" y="246.0024">(BookingComOtaAdapter /</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="105" x="1221.5" y="259.8013">AgodaOtaAdapter)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="142" x="1221.5" y="273.6001">• Đồng bộ quỹ phòng OTA</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="208" x="1221.5" y="287.3989">• Kéo đơn đặt &amp; Webhook XML/JSON</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="157" x="1221.5" y="301.1978">• Ánh xạ Payload -&gt; Booking</text><!--MD5=[469d0f3e45c1906d73d77ecf533015ee]
+entity PayAdapter--><rect fill="#EEF2FF" height="111.6431" rx="4" ry="4" style="stroke:#3730A3;stroke-width:1.3;" width="228" x="1216.5" y="355.7988"/><rect fill="#EEF2FF" height="10" style="stroke:#3730A3;stroke-width:1.3;" width="15" x="1424.5" y="360.7988"/><rect fill="#EEF2FF" height="2" style="stroke:#3730A3;stroke-width:1.3;" width="4" x="1422.5" y="362.7988"/><rect fill="#EEF2FF" height="2" style="stroke:#3730A3;stroke-width:1.3;" width="4" x="1422.5" y="366.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="50" x="1300.5" y="386.1167">«Adapter»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="130" x="1231.5" y="399.7036">VnPayGatewayAdapter</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="167" x="1231.5" y="413.5024">(Thanh toán đa phương thức)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="142" x="1231.5" y="427.3013">• Thanh toán Thẻ / VietQR</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="188" x="1231.5" y="441.1001">• Ký số HMAC-SHA512 &amp; Callback</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="115" x="1231.5" y="454.8989">• Xử lý hoàn tiền cọc</text><!--MD5=[5a3691cebef602b85a2513e6a3fca439]
+entity PersistComp--><rect fill="#ECFDF5" height="139.2407" rx="4" ry="4" style="stroke:#047857;stroke-width:1.3;" width="291" x="1185" y="510.2988"/><rect fill="#ECFDF5" height="10" style="stroke:#047857;stroke-width:1.3;" width="15" x="1456" y="515.2988"/><rect fill="#ECFDF5" height="2" style="stroke:#047857;stroke-width:1.3;" width="4" x="1454" y="517.2988"/><rect fill="#ECFDF5" height="2" style="stroke:#047857;stroke-width:1.3;" width="4" x="1454" y="521.2988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="60" x="1295.5" y="540.6167">«Database»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="134" x="1200" y="554.2036">PersistenceComponent</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="251" x="1200" y="568.0024">(Repository &amp; CSDL PostgreSQL — 16 Bảng)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="212" x="1200" y="581.8013">• IBookingRepository, IStayRepository</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="200" x="1200" y="595.6001">• IFolioRepository, IRoomRepository</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="217" x="1200" y="609.3989">• SELECT ... FOR UPDATE (room_types)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="191" x="1200" y="623.1978">• EXCLUDE USING gist (daterange)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="179" x="1200" y="636.9966">• Đảm bảo Zero Double-Booking</text><!--MD5=[cc515ef2f7641ac4406b0be58c17539b]
+entity PoliceAdapter--><rect fill="#EEF2FF" height="111.6431" rx="4" ry="4" style="stroke:#3730A3;stroke-width:1.3;" width="277" x="1192" y="691.7988"/><rect fill="#EEF2FF" height="10" style="stroke:#3730A3;stroke-width:1.3;" width="15" x="1449" y="696.7988"/><rect fill="#EEF2FF" height="2" style="stroke:#3730A3;stroke-width:1.3;" width="4" x="1447" y="698.7988"/><rect fill="#EEF2FF" height="2" style="stroke:#3730A3;stroke-width:1.3;" width="4" x="1447" y="702.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="50" x="1300.5" y="722.1167">«Adapter»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="140" x="1207" y="735.7036">PoliceResidenceAdapter</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="182" x="1207" y="749.5024">(PoliceResidencePortalAdapter)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="237" x="1207" y="763.3013">• Chuyển đổi Stay + Guest sang XML/JSON</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="216" x="1207" y="777.1001">• Kiểm tra hạn 23h00 / 08h00 sáng sau</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="214" x="1207" y="790.8989">• Nhận mã xác nhận lưu trú (ackCode)</text><!--MD5=[d1e2d54d378d7904f2f910b64c4577d0]
+entity ExtOTA--><rect fill="#FFF7ED" height="84.0454" rx="4" ry="4" style="stroke:#C2410C;stroke-width:1.3;" width="186" x="1861" y="248.7988"/><rect fill="#FFF7ED" height="10" style="stroke:#C2410C;stroke-width:1.3;" width="15" x="2027" y="253.7988"/><rect fill="#FFF7ED" height="2" style="stroke:#C2410C;stroke-width:1.3;" width="4" x="2025" y="255.7988"/><rect fill="#FFF7ED" height="2" style="stroke:#C2410C;stroke-width:1.3;" width="4" x="2025" y="259.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="53" x="1922.5" y="279.1167">«External»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="56" x="1876" y="292.7036">Kênh OTA</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="127" x="1876" y="306.5024">(Booking.com / Agoda)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="146" x="1876" y="320.3013">• Nhận &amp; Đồng bộ booking</text><!--MD5=[4f27a63f1707e8ed58dacbb285ab1345]
+entity ExtPay--><rect fill="#FFF7ED" height="84.0454" rx="4" ry="4" style="stroke:#C2410C;stroke-width:1.3;" width="198" x="1855" y="374.7988"/><rect fill="#FFF7ED" height="10" style="stroke:#C2410C;stroke-width:1.3;" width="15" x="2033" y="379.7988"/><rect fill="#FFF7ED" height="2" style="stroke:#C2410C;stroke-width:1.3;" width="4" x="2031" y="381.7988"/><rect fill="#FFF7ED" height="2" style="stroke:#C2410C;stroke-width:1.3;" width="4" x="2031" y="385.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="53" x="1922.5" y="405.1167">«External»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="92" x="1870" y="418.7036">Cổng thanh toán</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="114" x="1870" y="432.5024">(VNPay / Ngân hàng)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="158" x="1870" y="446.3013">• Xử lý giao dịch &amp; Hoàn cọc</text><!--MD5=[baf53d7263e9d9c1d839c1bb849680c5]
+entity ExtDb--><rect fill="#ECFDF5" height="84.0454" rx="4" ry="4" style="stroke:#047857;stroke-width:1.3;" width="206" x="1851" y="500.7988"/><rect fill="#ECFDF5" height="10" style="stroke:#047857;stroke-width:1.3;" width="15" x="2037" y="505.7988"/><rect fill="#ECFDF5" height="2" style="stroke:#047857;stroke-width:1.3;" width="4" x="2035" y="507.7988"/><rect fill="#ECFDF5" height="2" style="stroke:#047857;stroke-width:1.3;" width="4" x="2035" y="511.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="60" x="1919" y="531.1167">«Database»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="120" x="1866" y="544.7036">CSDL PostgreSQL 16</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="104" x="1866" y="558.5024">(16 Bảng Quan hệ)</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="166" x="1866" y="572.3013">• Daterange GIST &amp; Row Lock</text><!--MD5=[b1aa92b949a4799a4b568e4b4624308a]
+entity ExtPolice--><rect fill="#FFF7ED" height="84.0454" rx="4" ry="4" style="stroke:#C2410C;stroke-width:1.3;" width="190" x="1859" y="626.7988"/><rect fill="#FFF7ED" height="10" style="stroke:#C2410C;stroke-width:1.3;" width="15" x="2029" y="631.7988"/><rect fill="#FFF7ED" height="2" style="stroke:#C2410C;stroke-width:1.3;" width="4" x="2027" y="633.7988"/><rect fill="#FFF7ED" height="2" style="stroke:#C2410C;stroke-width:1.3;" width="4" x="2027" y="637.7988"/><text fill="#475569" font-family="Arial" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="53" x="1922.5" y="657.1167">«External»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="150" x="1874" y="670.7036">Hệ thống thông báo lưu trú</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="64" x="1874" y="684.5024">Bộ Công an</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="139" x="1874" y="698.3013">• Tiếp nhận hồ sơ lưu trú</text><!--MD5=[12501e8ee709216c3073aa6220907126]
+entity I_BookingSvc--><ellipse cx="504" cy="293.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="77" x="465.5" y="321.1167">IBookingService</text><!--MD5=[2fc0eafc7c9010cef92f885faf35c372]
+entity I_FolioSvc--><ellipse cx="504" cy="419.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="108" x="450" y="447.1167">IFolioAndBillingService</text><!--MD5=[cd9f3a421c2ef2a710c01c468ae58f95]
+entity I_PricingSvc--><ellipse cx="504" cy="545.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="123" x="442.5" y="573.1167">IPricingAndReportService</text><!--MD5=[542e8babe5ce20e3535a51de72015c45]
+entity I_HkSvc--><ellipse cx="504" cy="671.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="107" x="450.5" y="699.1167">IHousekeepingService</text><!--MD5=[d17e0056acf165b52a5b0a624f2133fd]
+entity I_StaySvc--><ellipse cx="504" cy="797.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="119" x="444.5" y="825.1167">IStayAndCheckInService</text><!--MD5=[e05f8ac38fa436408a81986550152cc1]
+entity I_Ota--><ellipse cx="1041" cy="293.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="103" x="989.5" y="321.1167">IOtaChannelGateway</text><!--MD5=[4ad014cb4468ef85387778c2ff08ec87]
+entity I_Payment--><ellipse cx="1041" cy="411.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="88" x="997" y="439.1167">IPaymentGateway</text><!--MD5=[3f5052fe6ec8357a57b7e8d034888007]
+entity I_Repo--><ellipse cx="1041" cy="578.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="59" x="1011.5" y="606.1167">IPersistence</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="52" x="1011.5" y="618.7656">Repository</text><!--MD5=[e7ae4b022b9e63211f71ea68af219c8f]
+entity I_Police--><ellipse cx="1041" cy="747.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="107" x="987.5" y="775.1167">IResidenceDeclaration</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="45" x="987.5" y="787.7656">Gateway</text><!--MD5=[825987c88076c12208317e4e0ab3d685]
+entity I_Db--><ellipse cx="1662.5" cy="553.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#1E293B;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="66" x="1629.5" y="581.1167">I_PostgreSQL</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="51" x="1629.5" y="593.7656">(TCP/SQL)</text><!--MD5=[033f2f424823f4547404c7fa8b5d7eb7]
+link GuestUI to DeskBookUI--><!--MD5=[e370b8089be2563931f896b3248e899c]
+link DeskBookUI to FolioUI--><!--MD5=[be6acf0fbffe593645f7a125cbf77acf]
+link FolioUI to PricingUI--><!--MD5=[7dd0139363b2c995797b667426c84be0]
+link PricingUI to HkUI--><!--MD5=[e4c7b9b52a808dcbf1042b451bb0f1f2]
+link HkUI to RoomRackUI--><!--MD5=[0420d8c4e1b7909818c7d42da119efc1]
+link I_BookingSvc to I_FolioSvc--><!--MD5=[74755d2cfe2a45450f8d9ff0a7325ca7]
+link I_FolioSvc to I_PricingSvc--><!--MD5=[3b44cac3b6fa3c37eb99c7e4ed65646d]
+link I_PricingSvc to I_HkSvc--><!--MD5=[3ab45790ccb637f524ae5432d236e71c]
+link I_HkSvc to I_StaySvc--><!--MD5=[14b3b52f3070aedbf13541dec3bf0025]
+link BookingComp to FolioComp--><!--MD5=[15056a8ea95c444bfbe2d66af7f67a46]
+link FolioComp to PricingComp--><!--MD5=[07ec50ce548c97a6adacae29896bed47]
+link PricingComp to HkComp--><!--MD5=[e03a25ce1f073b60f08b0eacdacb9c2c]
+link HkComp to StayComp--><!--MD5=[e7cc82338c3ba970fc8b73731b653264]
+link I_Ota to I_Payment--><!--MD5=[8b8628529d30d251a5bc3d1e79a75c39]
+link I_Payment to I_Repo--><!--MD5=[b3a81e0875d10cbaaf1f52b8f540584e]
+link I_Repo to I_Police--><!--MD5=[47ed9895ff9cb7eb1b291d1cc2f49d72]
+link OtaAdapter to PayAdapter--><!--MD5=[566bf63bbe9b450bdb214975ab4e091b]
+link PayAdapter to PersistComp--><!--MD5=[de4d4db849e93cdfd0778c437d1c0759]
+link PersistComp to PoliceAdapter--><!--MD5=[53d5adadcbb7897c8f31106a9a1926c0]
+link ExtOTA to ExtPay--><!--MD5=[dfbcdb75d06f33cf2edaa2b32aa21f96]
+link ExtPay to ExtDb--><!--MD5=[11c0d133fc60985e12f817e51994f2c2]
+link ExtDb to ExtPolice--><!--MD5=[23e350c1888903d4ea49c083a972a955]
+link DeskBookUI to I_BookingSvc--><path d="M295.5,293.7988 C359.75,293.7988 446.45,293.7988 484.17,293.7988 " fill="none" id="DeskBookUI-to-I_BookingSvc" style="stroke:#334155;stroke-width:1.2;"/><path d="M491.5218,285.3416 A9,9 0 0 0 491.5218 302.2561" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[a4643aa37e7f3eb05376712cf6e180d5]
+link GuestUI to I_BookingSvc--><path d="M330.42,178.8688 C365.44,194.0388 403.4,212.6988 436,233.7988 C457.14,247.4888 478.24,267.7488 490.96,280.8588 " fill="none" id="GuestUI-to-I_BookingSvc" style="stroke:#334155;stroke-width:1.2;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="494.63,284.6888,491.2996,275.4202,491.1739,281.0756,485.5184,280.9499,494.63,284.6888" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[1ee583853c224f8da900f591f2630672]
+link I_BookingSvc to BookingComp--><path d="M513.25,293.7988 C533.47,293.7988 587.72,293.7988 641.26,293.7988 " fill="none" id="I_BookingSvc-BookingComp" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[dd0c87d04ff2355b0bdde644521304fc]
+link FolioUI to I_FolioSvc--><path d="M329,419.7988 C387.49,419.7988 453.43,419.7988 484.68,419.7988 " fill="none" id="FolioUI-to-I_FolioSvc" style="stroke:#334155;stroke-width:1.2;"/><path d="M491.8018,411.3416 A9,9 0 0 0 491.8018 428.2561" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[8efb7784334e6f0247d4058811d3af60]
+link I_FolioSvc to FolioComp--><path d="M513.25,419.7988 C536.53,419.7988 604.98,419.7988 665.49,419.7988 " fill="none" id="I_FolioSvc-FolioComp" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[2760cc8bb7e535af5757c17b24b4892e]
+link PricingUI to I_PricingSvc--><path d="M327.37,545.7988 C386.11,545.7988 452.8,545.7988 484.45,545.7988 " fill="none" id="PricingUI-to-I_PricingSvc" style="stroke:#334155;stroke-width:1.2;"/><path d="M491.6918,537.3416 A9,9 0 0 0 491.6918 554.2561" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[288d2e3c44d918712383aaacb1919946]
+link I_PricingSvc to PricingComp--><path d="M513.25,545.7988 C535.48,545.7988 598.88,545.7988 657.24,545.7988 " fill="none" id="I_PricingSvc-PricingComp" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[baa118abded1f7aae042d9b05e775b4a]
+link HkUI to I_HkSvc--><path d="M308.57,671.7988 C371.24,671.7988 449.45,671.7988 484.5,671.7988 " fill="none" id="HkUI-to-I_HkSvc" style="stroke:#334155;stroke-width:1.2;"/><path d="M491.5718,663.3416 A9,9 0 0 0 491.5718 680.2561" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[08c9ee6864c78ba170cfa285fc0e3ed0]
+link I_HkSvc to HkComp--><path d="M513.25,671.7988 C530.4,671.7988 572.03,671.7988 616.95,671.7988 " fill="none" id="I_HkSvc-HkComp" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[ef888ff79354a4d47c55c1ba7be8fb10]
+link RoomRackUI to I_StaySvc--><path d="M343.01,797.7988 C397.69,797.7988 455.86,797.7988 484.66,797.7988 " fill="none" id="RoomRackUI-to-I_StaySvc" style="stroke:#334155;stroke-width:1.2;"/><path d="M491.7218,789.3416 A9,9 0 0 0 491.7218 806.2561" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[24d6afc1d304c7e24b972b13e05f4f22]
+link I_StaySvc to StayComp--><path d="M513.25,797.7988 C534.04,797.7988 590.8,797.7988 645.79,797.7988 " fill="none" id="I_StaySvc-StayComp" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[6d6e27f408da73e06ebf2803729b6ed3]
+link BookingComp to I_Ota--><path d="M902.59,293.7988 C949.16,293.7988 996.36,293.7988 1021.51,293.7988 " fill="none" id="BookingComp-to-I_Ota" style="stroke:#334155;stroke-width:1.2;"/><path d="M1028.6318,285.3416 A9,9 0 0 0 1028.6318 302.2561" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[ee96875e0697e2ca26aeeff68c1b05cf]
+link I_Ota to OtaAdapter--><path d="M1050.29,292.5588 C1073.73,289.0488 1142.85,278.7188 1206.45,269.1988 " fill="none" id="I_Ota-OtaAdapter" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[96c1e84bcdc16157440681379d621e43]
+link FolioComp to I_Payment--><path d="M878.53,416.6388 C932.08,415.0288 991.92,413.2388 1021.45,412.3588 " fill="none" id="FolioComp-to-I_Payment" style="stroke:#334155;stroke-width:1.2;"/><path d="M1028.4992,403.6778 A9,9 0 0 0 1029.0072 420.5847" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[b43e1709c02ba6074cc7012702bdf4d2]
+link BookingComp to I_Payment--><path d="M902.84,334.4188 C920.64,341.2288 938.47,348.7388 955,356.7988 C982.44,370.1788 1011.77,390.7188 1027.79,402.5488 " fill="none" id="BookingComp-to-I_Payment" style="stroke:#334155;stroke-width:1.2;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="1031.95,405.6388,1027.1157,397.0581,1027.938,402.6548,1022.3413,403.4772,1031.95,405.6388" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[70da35816660b6778d48b0614fab03c4]
+link I_Payment to PayAdapter--><path d="M1050.29,411.7988 C1074.92,411.7988 1150.03,411.7988 1216.15,411.7988 " fill="none" id="I_Payment-PayAdapter" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[657a96f472c054410b2a22617f28fe8c]
+link PricingComp to I_Repo--><path d="M886.62,559.8388 C938.04,566.1988 993.48,573.0488 1021.51,576.5088 " fill="none" id="PricingComp-to-I_Repo" style="stroke:#334155;stroke-width:1.2;"/><path d="M1029.7337,569.0076 A9,9 0 0 0 1027.6565 585.794" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[5c40047639a5d87027a8b765f1f3403f]
+link BookingComp to I_Repo--><path d="M902.95,322.8688 C922.05,331.4288 940.23,342.4988 955,356.7988 C1016.61,416.4388 1034.2,525.5188 1038.65,564.4888 " fill="none" id="BookingComp-to-I_Repo" style="stroke:#334155;stroke-width:1.2;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="1039.21,569.7088,1042.236,560.3364,1038.6814,564.7369,1034.2809,561.1822,1039.21,569.7088" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[a0f196b33d8e313a40cece4379d68f1b]
+link FolioComp to I_Repo--><path d="M878.89,446.2488 C905.02,455.4588 932.07,467.4588 955,482.7988 C988.89,505.4688 1017.79,544.8388 1031.5,565.4088 " fill="none" id="FolioComp-to-I_Repo" style="stroke:#334155;stroke-width:1.2;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="1034.34,569.7388,1032.7376,560.0212,1031.593,565.5611,1026.0531,564.4165,1034.34,569.7388" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[71bc6cee3e7b2288d9d6ce82a1cb93c3]
+link HkComp to I_Repo--><path d="M894.92,629.7088 C915,622.7488 935.59,615.5888 955,608.7988 C980.44,599.9088 1010.11,589.4088 1026.81,583.4788 " fill="none" id="HkComp-to-I_Repo" style="stroke:#334155;stroke-width:1.2;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="1031.56,581.7988,1021.7407,581.0362,1026.8474,583.4696,1024.414,588.5764,1031.56,581.7988" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[10e3475a662e956798f2f4d3be6d08e4]
+link StayComp to I_Repo--><path d="M898.06,768.3788 C918.52,759.8188 938.41,748.8388 955,734.7988 C1001.73,695.2388 1027.1,623.2288 1036.14,592.8788 " fill="none" id="StayComp-to-I_Repo" style="stroke:#334155;stroke-width:1.2;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="1037.54,588.0488,1031.186,595.5739,1036.1438,592.8499,1038.8678,597.8078,1037.54,588.0488" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[108cbaf9c7e99a45530f83396fb41b12]
+link I_Repo to PersistComp--><path d="M1050.29,578.8288 C1071.1,578.8988 1127.94,579.0988 1184.95,579.2988 " fill="none" id="I_Repo-PersistComp" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[86fc3df374a2690a999539bf760f2d43]
+link StayComp to I_Police--><path d="M898.29,774.3388 C946.46,765.3188 996.07,756.0288 1021.89,751.1888 " fill="none" id="StayComp-to-I_Police" style="stroke:#334155;stroke-width:1.2;"/><path d="M1027.396,741.5537 A9,9 0 0 0 1030.5131 758.1785" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[1ab25b9e078bf9eb51daa44b18b94151]
+link I_Police to PoliceAdapter--><path d="M1050.29,747.7988 C1071.93,747.7988 1132.52,747.7988 1191.76,747.7988 " fill="none" id="I_Police-PoliceAdapter" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[942a5200dd39b61ebab0a30d7d53a9ed]
+link OtaAdapter to ExtOTA--><path d="M1454.66,258.7288 C1572.4,266.2988 1747.56,277.5788 1855.79,284.5388 " fill="none" id="OtaAdapter-to-ExtOTA" style="stroke:#334155;stroke-width:1.2;"/><polygon fill="#334155" points="1860.9,284.8688,1852.1817,280.2873,1855.9108,284.541,1851.6571,288.2701,1860.9,284.8688" style="stroke:#334155;stroke-width:1.2;"/><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="101" x="1612" y="267.1167">HTTPS / REST &amp; XML</text><!--MD5=[efa872588d11ac76de03b0c72576b20d]
+link PayAdapter to ExtPay--><path d="M1444.77,412.7088 C1560.23,413.6388 1737.79,415.0688 1849.56,415.9688 " fill="none" id="PayAdapter-to-ExtPay" style="stroke:#334155;stroke-width:1.2;"/><polygon fill="#334155" points="1854.83,416.0088,1845.8646,411.9318,1849.8302,415.966,1845.796,419.9315,1854.83,416.0088" style="stroke:#334155;stroke-width:1.2;"/><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="101" x="1612" y="412.1167">HTTPS / Payment API</text><!--MD5=[82546f08d0dff57d0469ffde114fd2c8]
+link PersistComp to I_Db--><path d="M1476.24,568.3988 C1541.64,563.2388 1611.35,557.7488 1643.43,555.2188 " fill="none" id="PersistComp-to-I_Db" style="stroke:#334155;stroke-width:1.2;"/><path d="M1649.737,546.2395 A9,9 0 0 0 1651.0657 563.1017" fill="none" style="stroke:#334155;stroke-width:1.5;"/><!--MD5=[459e35b868cd7a661f5afb4d4e8aaf96]
+link I_Db to ExtDb--><path d="M1671.55,553.4888 C1697.48,552.5088 1781.24,549.3288 1850.7,546.6888 " fill="none" id="I_Db-ExtDb" style="stroke:#334155;stroke-width:1.2;"/><!--MD5=[acf9c19e528080233b8b14dfcc91a2f1]
+link PoliceAdapter to ExtPolice--><path d="M1469.05,730.3188 C1585.43,715.5188 1749.43,694.6788 1853.47,681.4488 " fill="none" id="PoliceAdapter-to-ExtPolice" style="stroke:#334155;stroke-width:1.2;"/><polygon fill="#334155" points="1858.69,680.7888,1849.2583,677.9527,1853.7297,681.4178,1850.2647,685.8892,1858.69,680.7888" style="stroke:#334155;stroke-width:1.2;"/><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="93" x="1616" y="696.1167">HTTPS / XML-JSON</text><!--MD5=[dee202b79ba88990ae17dc8b3cfb5bdc]
+@startuml
+title Sơ đồ Thành phần (Component Diagram) — Hệ thống Đặt phòng và Quản lý Khách sạn
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam nodesep 42
+skinparam ranksep 100
+left to right direction
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 13
+  FontStyle bold
+}
+
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam component<<Adapter>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+
+skinparam component<<Database>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam component<<External>> {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #1E293B
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.2
+  FontColor #334155
+  FontSize 11
+}
+
+' =========================================================
+' TẦNG 1: PRESENTATION LAYER (TẦNG TRÌNH DIỄN)
+' =========================================================
+package "Tầng Trình diễn (Presentation Layer)" as Tier1 #F1F5F9 {
+  package "Website Đặt phòng (Guest Web Portal)" as GuestWeb #EDE9FE {
+    component "GuestBookingPortalUI\n(Tìm phòng DateRange, Đặt phòng,\nÁp mã khuyến mãi, Đặt cọc)" as GuestUI <<Component>>
+  }
+
+  package "Phần mềm Quầy & Vận hành (Hotel Operations Console)" as StaffWeb #EFF6FF {
+    component "FrontDeskBookingUI\n(Đặt phòng tại quầy,\nSửa / Hủy đặt phòng)" as DeskBookUI <<Component>>
+    component "FolioAndCheckOutUI\n(Ghi dịch vụ Folio,\nTrả phòng, Thanh toán, Hóa đơn)" as FolioUI <<Component>>
+    component "PricingAndReportUI\n(Cấu hình Season & RatePlan,\nBáo cáo công suất & doanh thu)" as PricingUI <<Component>>
+    component "HousekeepingBoardUI\n(Cập nhật buồng phòng,\nBáo bảo trì, Hồ sơ khách)" as HkUI <<Component>>
+    component "FrontDeskRoomRackUI\n(Sơ đồ phòng theo ngày - Room Rack,\nCheck-in, Đổi phòng, Lưu trú)" as RoomRackUI <<Component>>
+  }
+}
+
+' =========================================================
+' GIAO DIỆN GIỮA TẦNG 1 VÀ TẦNG 2 (PROVIDED / REQUIRED)
+' =========================================================
+interface "IBookingService" as I_BookingSvc
+interface "IFolioAndBillingService" as I_FolioSvc
+interface "IPricingAndReportService" as I_PricingSvc
+interface "IHousekeepingService" as I_HkSvc
+interface "IStayAndCheckInService" as I_StaySvc
+
+' =========================================================
+' TẦNG 2: APPLICATION / DOMAIN LAYER (TẦNG NGHIỆP VỤ)
+' =========================================================
+package "Tầng Nghiệp vụ & Miền (Application / Domain Layer)" as Tier2 #F8FAFC {
+  component "BookingComponent\n(RoomType, DateRange, Booking,\nPromotionCode, Lock chống bán trùng)" as BookingComp <<Component>>
+  component "FolioAndBillingComponent\n(Folio, FolioCharge, Service,\nPayment đa hình, Xuất Invoice)" as FolioComp <<Component>>
+  component "PricingAndReportComponent\n(Season, RatePlan, Tính giá đêm,\nBáo cáo Occupancy & Doanh thu)" as PricingComp <<Component>>
+  component "HousekeepingComponent\n(Room, RoomStatus:\nTrống sạch / Có khách / Bẩn / Đang dọn / Bảo trì)" as HkComp <<Component>>
+  component "StayAndCheckInComponent\n(Stay, Guest, Gán Room cụ thể,\nĐổi phòng, Hạn lưu trú 23h00 / 08h00)" as StayComp <<Component>>
+}
+
+' =========================================================
+' GIAO DIỆN GIỮA TẦNG 2 VÀ TẦNG 3 (GATEWAY / REPOSITORY)
+' =========================================================
+interface "IOtaChannelGateway" as I_Ota
+interface "IPaymentGateway" as I_Payment
+interface "IPersistence\nRepository" as I_Repo
+interface "IResidenceDeclaration\nGateway" as I_Police
+
+' =========================================================
+' TẦNG 3: INFRASTRUCTURE & PERSISTENCE LAYER
+' =========================================================
+package "Tầng Hạ tầng & Lưu trữ (Infrastructure & Persistence Layer)" as Tier3 #F8FAFC {
+  component "OtaChannelAdapter\n(BookingComOtaAdapter /\nAgodaOtaAdapter)\n• Đồng bộ quỹ phòng OTA\n• Kéo đơn đặt & Webhook XML/JSON\n• Ánh xạ Payload -> Booking" as OtaAdapter <<Adapter>>
+  component "VnPayGatewayAdapter\n(Thanh toán đa phương thức)\n• Thanh toán Thẻ / VietQR\n• Ký số HMAC-SHA512 & Callback\n• Xử lý hoàn tiền cọc" as PayAdapter <<Adapter>>
+  component "PersistenceComponent\n(Repository & CSDL PostgreSQL — 16 Bảng)\n• IBookingRepository, IStayRepository\n• IFolioRepository, IRoomRepository\n• SELECT ... FOR UPDATE (room_types)\n• EXCLUDE USING gist (daterange)\n• Đảm bảo Zero Double-Booking" as PersistComp <<Database>>
+  component "PoliceResidenceAdapter\n(PoliceResidencePortalAdapter)\n• Chuyển đổi Stay + Guest sang XML/JSON\n• Kiểm tra hạn 23h00 / 08h00 sáng sau\n• Nhận mã xác nhận lưu trú (ackCode)" as PoliceAdapter <<Adapter>>
+}
+
+' =========================================================
+' GIAO DIỆN KẾT NỐI TẦNG 3 -> LƯU TRỮ & NGOÀI
+' =========================================================
+interface "I_PostgreSQL\n(TCP/SQL)" as I_Db
+
+' =========================================================
+' LƯU TRỮ & HỆ THỐNG NGOÀI (STORAGE & EXTERNAL SYSTEMS)
+' =========================================================
+package "Lưu trữ & Hệ thống Ngoài (Storage & External)" as ExtPkg #FFFBEB {
+  component "Kênh OTA\n(Booking.com / Agoda)\n• Nhận & Đồng bộ booking" as ExtOTA <<External>>
+  component "Cổng thanh toán\n(VNPay / Ngân hàng)\n• Xử lý giao dịch & Hoàn cọc" as ExtPay <<External>>
+  component "CSDL PostgreSQL 16\n(16 Bảng Quan hệ)\n• Daterange GIST & Row Lock" as ExtDb <<Database>>
+  component "Hệ thống thông báo lưu trú\nBộ Công an\n• Tiếp nhận hồ sơ lưu trú" as ExtPolice <<External>>
+}
+
+' =========================================================
+' CĂN CHỈNH THỨ TỰ DỌC TRONG TỪNG CỘT
+' =========================================================
+GuestUI -[hidden]right- DeskBookUI
+DeskBookUI -[hidden]right- FolioUI
+FolioUI -[hidden]right- PricingUI
+PricingUI -[hidden]right- HkUI
+HkUI -[hidden]right- RoomRackUI
+
+I_BookingSvc -[hidden]right- I_FolioSvc
+I_FolioSvc -[hidden]right- I_PricingSvc
+I_PricingSvc -[hidden]right- I_HkSvc
+I_HkSvc -[hidden]right- I_StaySvc
+
+BookingComp -[hidden]right- FolioComp
+FolioComp -[hidden]right- PricingComp
+PricingComp -[hidden]right- HkComp
+HkComp -[hidden]right- StayComp
+
+I_Ota -[hidden]right- I_Payment
+I_Payment -[hidden]right- I_Repo
+I_Repo -[hidden]right- I_Police
+
+OtaAdapter -[hidden]right- PayAdapter
+PayAdapter -[hidden]right- PersistComp
+PersistComp -[hidden]right- PoliceAdapter
+
+ExtOTA -[hidden]right- ExtPay
+ExtPay -[hidden]right- ExtDb
+ExtDb -[hidden]right- ExtPolice
+
+' =========================================================
+' KẾT NỐI TẦNG 1 -> TẦNG 2 (LOLLIPOP & SOCKET / DEPENDENCY)
+' =========================================================
+DeskBookUI - -( I_BookingSvc
+GuestUI ..> I_BookingSvc
+I_BookingSvc - - BookingComp
+
+FolioUI - -( I_FolioSvc
+I_FolioSvc - - FolioComp
+
+PricingUI - -( I_PricingSvc
+I_PricingSvc - - PricingComp
+
+HkUI - -( I_HkSvc
+I_HkSvc - - HkComp
+
+RoomRackUI - -( I_StaySvc
+I_StaySvc - - StayComp
+
+' =========================================================
+' KẾT NỐI TẦNG 2 -> TẦNG 3 (ADAPTER & PERSISTENCE)
+' =========================================================
+BookingComp - -( I_Ota
+I_Ota - - OtaAdapter
+
+FolioComp - -( I_Payment
+BookingComp ..> I_Payment
+I_Payment - - PayAdapter
+
+PricingComp - -( I_Repo
+BookingComp ..> I_Repo
+FolioComp ..> I_Repo
+HkComp ..> I_Repo
+StayComp ..> I_Repo
+I_Repo - - PersistComp
+
+StayComp - -( I_Police
+I_Police - - PoliceAdapter
+
+' =========================================================
+' KẾT NỐI ADAPTER / PERSISTENCE -> LƯU TRỮ & HỆ THỐNG NGOÀI
+' =========================================================
+OtaAdapter - -> ExtOTA : HTTPS / REST & XML
+PayAdapter - -> ExtPay : HTTPS / Payment API
+PersistComp - -( I_Db
+I_Db - - ExtDb
+PoliceAdapter - -> ExtPolice : HTTPS / XML-JSON
+
+@enduml
+
+@startuml
+title Sơ đồ Thành phần (Component Diagram) — Hệ thống Đặt phòng và Quản lý Khách sạn
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam nodesep 42
+skinparam ranksep 100
+left to right direction
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 13
+  FontStyle bold
+}
+
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam component<<Adapter>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+
+skinparam component<<Database>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam component<<External>> {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #1E293B
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.2
+  FontColor #334155
+  FontSize 11
+}
+
+package "Tầng Trình diễn (Presentation Layer)" as Tier1 #F1F5F9 {
+  package "Website Đặt phòng (Guest Web Portal)" as GuestWeb #EDE9FE {
+    component "GuestBookingPortalUI\n(Tìm phòng DateRange, Đặt phòng,\nÁp mã khuyến mãi, Đặt cọc)" as GuestUI <<Component>>
+  }
+
+  package "Phần mềm Quầy & Vận hành (Hotel Operations Console)" as StaffWeb #EFF6FF {
+    component "FrontDeskBookingUI\n(Đặt phòng tại quầy,\nSửa / Hủy đặt phòng)" as DeskBookUI <<Component>>
+    component "FolioAndCheckOutUI\n(Ghi dịch vụ Folio,\nTrả phòng, Thanh toán, Hóa đơn)" as FolioUI <<Component>>
+    component "PricingAndReportUI\n(Cấu hình Season & RatePlan,\nBáo cáo công suất & doanh thu)" as PricingUI <<Component>>
+    component "HousekeepingBoardUI\n(Cập nhật buồng phòng,\nBáo bảo trì, Hồ sơ khách)" as HkUI <<Component>>
+    component "FrontDeskRoomRackUI\n(Sơ đồ phòng theo ngày - Room Rack,\nCheck-in, Đổi phòng, Lưu trú)" as RoomRackUI <<Component>>
+  }
+}
+
+interface "IBookingService" as I_BookingSvc
+interface "IFolioAndBillingService" as I_FolioSvc
+interface "IPricingAndReportService" as I_PricingSvc
+interface "IHousekeepingService" as I_HkSvc
+interface "IStayAndCheckInService" as I_StaySvc
+
+package "Tầng Nghiệp vụ & Miền (Application / Domain Layer)" as Tier2 #F8FAFC {
+  component "BookingComponent\n(RoomType, DateRange, Booking,\nPromotionCode, Lock chống bán trùng)" as BookingComp <<Component>>
+  component "FolioAndBillingComponent\n(Folio, FolioCharge, Service,\nPayment đa hình, Xuất Invoice)" as FolioComp <<Component>>
+  component "PricingAndReportComponent\n(Season, RatePlan, Tính giá đêm,\nBáo cáo Occupancy & Doanh thu)" as PricingComp <<Component>>
+  component "HousekeepingComponent\n(Room, RoomStatus:\nTrống sạch / Có khách / Bẩn / Đang dọn / Bảo trì)" as HkComp <<Component>>
+  component "StayAndCheckInComponent\n(Stay, Guest, Gán Room cụ thể,\nĐổi phòng, Hạn lưu trú 23h00 / 08h00)" as StayComp <<Component>>
+}
+
+interface "IOtaChannelGateway" as I_Ota
+interface "IPaymentGateway" as I_Payment
+interface "IPersistence\nRepository" as I_Repo
+interface "IResidenceDeclaration\nGateway" as I_Police
+
+package "Tầng Hạ tầng & Lưu trữ (Infrastructure & Persistence Layer)" as Tier3 #F8FAFC {
+  component "OtaChannelAdapter\n(BookingComOtaAdapter /\nAgodaOtaAdapter)\n• Đồng bộ quỹ phòng OTA\n• Kéo đơn đặt & Webhook XML/JSON\n• Ánh xạ Payload -> Booking" as OtaAdapter <<Adapter>>
+  component "VnPayGatewayAdapter\n(Thanh toán đa phương thức)\n• Thanh toán Thẻ / VietQR\n• Ký số HMAC-SHA512 & Callback\n• Xử lý hoàn tiền cọc" as PayAdapter <<Adapter>>
+  component "PersistenceComponent\n(Repository & CSDL PostgreSQL — 16 Bảng)\n• IBookingRepository, IStayRepository\n• IFolioRepository, IRoomRepository\n• SELECT ... FOR UPDATE (room_types)\n• EXCLUDE USING gist (daterange)\n• Đảm bảo Zero Double-Booking" as PersistComp <<Database>>
+  component "PoliceResidenceAdapter\n(PoliceResidencePortalAdapter)\n• Chuyển đổi Stay + Guest sang XML/JSON\n• Kiểm tra hạn 23h00 / 08h00 sáng sau\n• Nhận mã xác nhận lưu trú (ackCode)" as PoliceAdapter <<Adapter>>
+}
+
+interface "I_PostgreSQL\n(TCP/SQL)" as I_Db
+
+package "Lưu trữ & Hệ thống Ngoài (Storage & External)" as ExtPkg #FFFBEB {
+  component "Kênh OTA\n(Booking.com / Agoda)\n• Nhận & Đồng bộ booking" as ExtOTA <<External>>
+  component "Cổng thanh toán\n(VNPay / Ngân hàng)\n• Xử lý giao dịch & Hoàn cọc" as ExtPay <<External>>
+  component "CSDL PostgreSQL 16\n(16 Bảng Quan hệ)\n• Daterange GIST & Row Lock" as ExtDb <<Database>>
+  component "Hệ thống thông báo lưu trú\nBộ Công an\n• Tiếp nhận hồ sơ lưu trú" as ExtPolice <<External>>
+}
+
+GuestUI -[hidden]right- DeskBookUI
+DeskBookUI -[hidden]right- FolioUI
+FolioUI -[hidden]right- PricingUI
+PricingUI -[hidden]right- HkUI
+HkUI -[hidden]right- RoomRackUI
+
+I_BookingSvc -[hidden]right- I_FolioSvc
+I_FolioSvc -[hidden]right- I_PricingSvc
+I_PricingSvc -[hidden]right- I_HkSvc
+I_HkSvc -[hidden]right- I_StaySvc
+
+BookingComp -[hidden]right- FolioComp
+FolioComp -[hidden]right- PricingComp
+PricingComp -[hidden]right- HkComp
+HkComp -[hidden]right- StayComp
+
+I_Ota -[hidden]right- I_Payment
+I_Payment -[hidden]right- I_Repo
+I_Repo -[hidden]right- I_Police
+
+OtaAdapter -[hidden]right- PayAdapter
+PayAdapter -[hidden]right- PersistComp
+PersistComp -[hidden]right- PoliceAdapter
+
+ExtOTA -[hidden]right- ExtPay
+ExtPay -[hidden]right- ExtDb
+ExtDb -[hidden]right- ExtPolice
+
+DeskBookUI - -( I_BookingSvc
+GuestUI ..> I_BookingSvc
+I_BookingSvc - - BookingComp
+
+FolioUI - -( I_FolioSvc
+I_FolioSvc - - FolioComp
+
+PricingUI - -( I_PricingSvc
+I_PricingSvc - - PricingComp
+
+HkUI - -( I_HkSvc
+I_HkSvc - - HkComp
+
+RoomRackUI - -( I_StaySvc
+I_StaySvc - - StayComp
+
+BookingComp - -( I_Ota
+I_Ota - - OtaAdapter
+
+FolioComp - -( I_Payment
+BookingComp ..> I_Payment
+I_Payment - - PayAdapter
+
+PricingComp - -( I_Repo
+BookingComp ..> I_Repo
+FolioComp ..> I_Repo
+HkComp ..> I_Repo
+StayComp ..> I_Repo
+I_Repo - - PersistComp
+
+StayComp - -( I_Police
+I_Police - - PoliceAdapter
+
+OtaAdapter - -> ExtOTA : HTTPS / REST & XML
+PayAdapter - -> ExtPay : HTTPS / Payment API
+PersistComp - -( I_Db
+I_Db - - ExtDb
+PoliceAdapter - -> ExtPolice : HTTPS / XML-JSON
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
