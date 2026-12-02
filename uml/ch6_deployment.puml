@@ -1,0 +1,171 @@
+@startuml
+title Sơ đồ Triển khai (Deployment Diagram) — Hệ thống đặt phòng và quản lý khách sạn (Lê Anh Kiệt)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam roundcorner 8
+skinparam linetype polyline
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam padding 6
+
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.4
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam node<<device>> {
+  BackgroundColor #F8FAFC
+  BorderColor #1D4ED8
+  BorderThickness 1.5
+}
+
+skinparam node<<server>> {
+  BackgroundColor #F8FAFC
+  BorderColor #047857
+  BorderThickness 1.6
+}
+
+skinparam node<<database>> {
+  BackgroundColor #F8FAFC
+  BorderColor #B45309
+  BorderThickness 1.5
+}
+
+skinparam node<<external>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  BorderThickness 1.4
+}
+
+skinparam node<<execution environment>> {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  BorderThickness 1.2
+}
+
+skinparam artifact {
+  BackgroundColor #EFF6FF
+  BorderColor #334155
+  BorderThickness 1.1
+  FontColor #0F172A
+  FontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 10
+}
+
+skinparam database {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontSize 11
+  StereotypeFontColor #78350F
+  StereotypeFontSize 10
+}
+
+skinparam storage {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.2
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+' =========================================================
+' 1. TẦNG THIẾT BỊ KHÁCH HÀNG & NHÂN VIÊN (CLIENT TIER)
+' =========================================================
+together {
+  node "Website đặt phòng\n(Trình duyệt Khách)" <<device>> as GuestDevice {
+    node "Browser Runtime (Chrome / Safari / Edge)" <<execution environment>> as GuestRuntime {
+      artifact "Booking Portal SPA\n(Tìm phòng DateRange, Đặt phòng,\nÁp mã KM, Thanh toán cọc)" <<artifact>> as GuestSpa
+      artifact "Session / LocalStorage\n(Phiên đặt phòng & Giỏ tạm)" <<artifact>> as GuestStorage
+    }
+  }
+
+  node "Phần mềm quầy lễ tân & Buồng phòng\n(Máy tính Quầy / Tablet)" <<device>> as StaffDevice {
+    node "Desktop / Tablet Browser Runtime" <<execution environment>> as StaffRuntime {
+      artifact "PMS Web App — Lễ tân & Kế toán\n(Sơ đồ phòng theo ngày, Check-in,\nĐổi phòng, Folio, Check-out)" <<artifact>> as StaffPmsSpa
+      artifact "Housekeeping & Quản lý Module\n(Trạng thái buồng, Giá theo mùa,\nBáo cáo công suất phòng)" <<artifact>> as StaffHkSpa
+    }
+  }
+
+  GuestDevice -[hidden]right- StaffDevice
+}
+
+' =========================================================
+' 2. TẦNG MÁY CHỦ ỨNG DỤNG (APPLICATION TIER)
+' =========================================================
+node "Máy chủ Ứng dụng\n(Application Server — HTTPS/TLS 1.2+, REST API)" <<server>> as AppServer {
+  node "Nginx Reverse Proxy (:443)" <<execution environment>> as NginxEnv {
+    artifact "TLS 1.2+ Termination & Static SPA\nAPI Gateway (/api/v1/*, /webhooks/ota)" <<artifact>> as NginxArt
+  }
+
+  storage "Volume Storage (/var/hotel/invoices)\nHóa đơn PDF & Nhật ký Audit" as FileStorage
+
+  node "Backend Application Runtime (:8080)" <<execution environment>> as BackendEnv {
+    artifact "Core Domain & Services\n(BookingService, StayService, FolioService,\nPricingService, HousekeepingService)" <<artifact>> as CoreServicesArt #ECFDF5
+    artifact "External Gateway Adapters (GoF)\n(VnPayGatewayAdapter, BookingComOtaAdapter,\nAgodaOtaAdapter, PoliceResidencePortalAdapter)" <<artifact>> as AdaptersArt #EEF2FF
+  }
+
+  NginxEnv -down- BackendEnv : HTTP Proxy (:8080)
+  FileStorage -left- NginxEnv : Static Assets\n& PDF Serve
+  FileStorage -down- BackendEnv : Volume Mount (/invoices)
+}
+
+' =========================================================
+' 3. TẦNG DỮ LIỆU & HỆ THỐNG NGOÀI (DATA & EXTERNAL TIER)
+' =========================================================
+together {
+  node "Máy chủ CSDL\n(PostgreSQL Server — Transaction ACID, GiST Exclusion)" <<database>> as DbServer {
+    node "PostgreSQL 16 DBMS (:5432)" <<execution environment>> as PgEnv {
+      database "hotel_pms_db (14 Bảng Quan hệ)\n- Khóa bi quan: SELECT ... FOR UPDATE (room_types)\n- Ràng buộc: EXCLUDE USING gist (stays)\n- Chồng lấn khoảng ngày: a1 < b2 AND a2 < b1" <<database system>> as HotelDb
+    }
+  }
+
+  node "Cổng thanh toán" <<external>> as PaymentExt {
+    artifact "Payment Gateway API (VNPay / Thẻ / QR)\n(Đặt cọc, Tất toán, IPN Webhook)" <<artifact>> as PaymentArt #F8FAFC
+  }
+
+  node "Kênh bán phòng trực tuyến (OTA)" <<external>> as OtaExt {
+    artifact "OTA Partner Cloud APIs (Booking.com / Agoda)\n(Đồng bộ quỹ phòng & Webhook Đặt phòng)" <<artifact>> as OtaArt #F8FAFC
+  }
+
+  node "Hệ thống thông báo lưu trú Bộ Công an" <<external>> as PoliceExt {
+    artifact "Cổng Dịch vụ công Lưu trú Trực tuyến\n(Tiếp nhận khai báo trước 23:00 / 08:00)" <<artifact>> as PoliceArt #F8FAFC
+  }
+
+  DbServer -[hidden]right- PaymentExt
+  PaymentExt -[hidden]right- OtaExt
+  OtaExt -[hidden]right- PoliceExt
+}
+
+' =========================================================
+' 4. ĐƯỜNG TRUYỀN & GIAO THỨC KẾT NỐI
+' =========================================================
+GuestDevice -down- AppServer : HTTPS / TLS 1.2+\nREST API (JSON)
+StaffDevice -down- AppServer : HTTPS / TLS 1.2+\nREST API (JSON)
+
+BackendEnv -down- DbServer : TCP / TLS (:5432)\nSQL Transaction ACID\n(SELECT FOR UPDATE & GiST)
+
+BackendEnv -down..> PaymentExt : HTTPS / REST API / JSON-XML\n(Thanh toán & IPN Webhook)
+BackendEnv <-down..> OtaExt : HTTPS / REST API / JSON-XML\n(Đồng bộ quỹ phòng & Webhook OTA)
+BackendEnv -down..> PoliceExt : HTTPS / REST API / JSON-XML\n(Khai báo lưu trú & AckCode)
+
+@enduml

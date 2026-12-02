@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1732px" preserveAspectRatio="none" style="width:1771px;height:1732px;" version="1.1" viewBox="0 0 1771 1732" width="1771px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="16" font-weight="bold" lengthAdjust="spacing" textLength="742" x="508" y="21.0078">Sơ đồ Triển khai (Deployment Diagram) — Hệ thống đặt phòng và quản lý khách sạn (Lê Anh Kiệt)</text><!--MD5=[e7b5db17c8f26ff5e6a01feb1c8adbc7]
+cluster GuestDevice--><polygon fill="#F8FAFC" points="586,120.3984,596,110.3984,1138,110.3984,1138,424.3984,1128,434.3984,586,434.3984,586,120.3984" style="stroke:#1D4ED8;stroke-width:1.5;"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="1128" x2="1138" y1="120.3984" y2="110.3984"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="586" x2="1128" y1="120.3984" y2="120.3984"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="1128" x2="1128" y1="120.3984" y2="434.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="50" x="833" y="140.6543">«device»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="106" x="805" y="166.4531">Website đặt phòng</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="110" x="803" y="180.252">(Trình duyệt Khách)</text><!--MD5=[153a13eb7e5c655fac49d1b232d3572e]
+cluster GuestRuntime--><polygon fill="#FFFFFF" points="633,225.3984,643,215.3984,1106,215.3984,1106,392.3984,1096,402.3984,633,402.3984,633,225.3984" style="stroke:#64748B;stroke-width:1.5;"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1096" x2="1106" y1="225.3984" y2="215.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="633" x2="1096" y1="225.3984" y2="225.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1096" x2="1096" y1="225.3984" y2="402.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="139" x="796" y="245.6543">«execution environment»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="235" x="748" y="271.4531">Browser Runtime (Chrome / Safari / Edge)</text><!--MD5=[5d2190bb6ad77873244530b2a8ea9ea7]
+cluster StaffDevice--><polygon fill="#F8FAFC" points="1178,120.3984,1188,110.3984,1754,110.3984,1754,424.3984,1744,434.3984,1178,434.3984,1178,120.3984" style="stroke:#1D4ED8;stroke-width:1.5;"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="1744" x2="1754" y1="120.3984" y2="110.3984"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="1178" x2="1744" y1="120.3984" y2="120.3984"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="1744" x2="1744" y1="120.3984" y2="434.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="50" x="1437" y="140.6543">«device»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="214" x="1355" y="166.4531">Phần mềm quầy lễ tân &amp; Buồng phòng</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="131" x="1396.5" y="180.252">(Máy tính Quầy / Tablet)</text><!--MD5=[dae55de3770c80457a9b14638d33e8d2]
+cluster StaffRuntime--><polygon fill="#FFFFFF" points="1225,225.3984,1235,215.3984,1722,215.3984,1722,392.3984,1712,402.3984,1225,402.3984,1225,225.3984" style="stroke:#64748B;stroke-width:1.5;"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1712" x2="1722" y1="225.3984" y2="215.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1225" x2="1712" y1="225.3984" y2="225.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1712" x2="1712" y1="225.3984" y2="402.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="139" x="1400" y="245.6543">«execution environment»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="193" x="1373" y="271.4531">Desktop / Tablet Browser Runtime</text><!--MD5=[767c9f0c8c73baa773c11c8c4fd7997a]
+cluster AppServer--><polygon fill="#F8FAFC" points="606,555.3984,616,545.3984,1376,545.3984,1376,1156.3984,1366,1166.3984,606,1166.3984,606,555.3984" style="stroke:#047857;stroke-width:1.5;"/><line style="stroke:#047857;stroke-width:1.5;" x1="1366" x2="1376" y1="555.3984" y2="545.3984"/><line style="stroke:#047857;stroke-width:1.5;" x1="606" x2="1366" y1="555.3984" y2="555.3984"/><line style="stroke:#047857;stroke-width:1.5;" x1="1366" x2="1366" y1="555.3984" y2="1166.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="48" x="963" y="575.6543">«server»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="105" x="934.5" y="601.4531">Máy chủ Ứng dụng</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="278" x="848" y="615.252">(Application Server — HTTPS/TLS 1.2+, REST API)</text><!--MD5=[76fab160916d1e9f70d549821e2767de]
+cluster NginxEnv--><polygon fill="#FFFFFF" points="1003,668.3984,1013,658.3984,1324,658.3984,1324,839.3984,1314,849.3984,1003,849.3984,1003,668.3984" style="stroke:#64748B;stroke-width:1.5;"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1314" x2="1324" y1="668.3984" y2="658.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1003" x2="1314" y1="668.3984" y2="668.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1314" x2="1314" y1="668.3984" y2="849.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="139" x="1090" y="688.6543">«execution environment»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="153" x="1083" y="714.4531">Nginx Reverse Proxy (:443)</text><!--MD5=[641a24b2dc2e90716d024c8a701de8bd]
+cluster BackendEnv--><polygon fill="#FFFFFF" points="654,933.3984,664,923.3984,1336,923.3984,1336,1116.3984,1326,1126.3984,654,1126.3984,654,933.3984" style="stroke:#64748B;stroke-width:1.5;"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1326" x2="1336" y1="933.3984" y2="923.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="654" x2="1326" y1="933.3984" y2="933.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="1326" x2="1326" y1="933.3984" y2="1126.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="139" x="921.5" y="953.6543">«execution environment»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="208" x="887" y="979.4531">Backend Application Runtime (:8080)</text><!--MD5=[88d9a51e871d964f265d92ccd1e8567c]
+cluster DbServer--><polygon fill="#F8FAFC" points="16,1392.3984,26,1382.3984,428,1382.3984,428,1715.3984,418,1725.3984,16,1725.3984,16,1392.3984" style="stroke:#B45309;stroke-width:1.5;"/><line style="stroke:#B45309;stroke-width:1.5;" x1="418" x2="428" y1="1392.3984" y2="1382.3984"/><line style="stroke:#B45309;stroke-width:1.5;" x1="16" x2="418" y1="1392.3984" y2="1392.3984"/><line style="stroke:#B45309;stroke-width:1.5;" x1="418" x2="418" y1="1392.3984" y2="1725.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="66" x="185" y="1412.6543">«database»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="81" x="177.5" y="1438.4531">Máy chủ CSDL</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="324" x="56" y="1452.252">(PostgreSQL Server — Transaction ACID, GiST Exclusion)</text><!--MD5=[baf9b4faf19eded960f8ec67eed98525]
+cluster PgEnv--><polygon fill="#FFFFFF" points="70,1497.3984,80,1487.3984,396,1487.3984,396,1683.3984,386,1693.3984,70,1693.3984,70,1497.3984" style="stroke:#64748B;stroke-width:1.5;"/><line style="stroke:#64748B;stroke-width:1.5;" x1="386" x2="396" y1="1497.3984" y2="1487.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="70" x2="386" y1="1497.3984" y2="1497.3984"/><line style="stroke:#64748B;stroke-width:1.5;" x1="386" x2="386" y1="1497.3984" y2="1693.3984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="139" x="159.5" y="1517.6543">«execution environment»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="165" x="146.5" y="1543.4531">PostgreSQL 16 DBMS (:5432)</text><!--MD5=[e343444c6a36bbc5b1ec8b58e7840cab]
+cluster PaymentExt--><polygon fill="#F1F5F9" points="468,1504.8984,478,1494.8984,801,1494.8984,801,1675.8984,791,1685.8984,468,1685.8984,468,1504.8984" style="stroke:#475569;stroke-width:1.5;"/><line style="stroke:#475569;stroke-width:1.5;" x1="791" x2="801" y1="1504.8984" y2="1494.8984"/><line style="stroke:#475569;stroke-width:1.5;" x1="468" x2="791" y1="1504.8984" y2="1504.8984"/><line style="stroke:#475569;stroke-width:1.5;" x1="791" x2="791" y1="1504.8984" y2="1685.8984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="601.5" y="1525.1543">«external»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="92" x="584.5" y="1550.9531">Cổng thanh toán</text><!--MD5=[8cf4f17a00d658ca03c53954f0e93b89]
+cluster OtaExt--><polygon fill="#F1F5F9" points="841,1504.8984,851,1494.8984,1198,1494.8984,1198,1675.8984,1188,1685.8984,841,1685.8984,841,1504.8984" style="stroke:#475569;stroke-width:1.5;"/><line style="stroke:#475569;stroke-width:1.5;" x1="1188" x2="1198" y1="1504.8984" y2="1494.8984"/><line style="stroke:#475569;stroke-width:1.5;" x1="841" x2="1188" y1="1504.8984" y2="1504.8984"/><line style="stroke:#475569;stroke-width:1.5;" x1="1188" x2="1188" y1="1504.8984" y2="1685.8984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="986.5" y="1525.1543">«external»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="188" x="921.5" y="1550.9531">Kênh bán phòng trực tuyến (OTA)</text><!--MD5=[6caaa3bd85637a97c869a636cc45d1a1]
+cluster PoliceExt--><polygon fill="#F1F5F9" points="1238,1504.8984,1248,1494.8984,1561,1494.8984,1561,1675.8984,1551,1685.8984,1238,1685.8984,1238,1504.8984" style="stroke:#475569;stroke-width:1.5;"/><line style="stroke:#475569;stroke-width:1.5;" x1="1551" x2="1561" y1="1504.8984" y2="1494.8984"/><line style="stroke:#475569;stroke-width:1.5;" x1="1238" x2="1551" y1="1504.8984" y2="1504.8984"/><line style="stroke:#475569;stroke-width:1.5;" x1="1551" x2="1551" y1="1504.8984" y2="1685.8984"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="1366.5" y="1525.1543">«external»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="217" x="1287" y="1550.9531">Hệ thống thông báo lưu trú Bộ Công an</text><!--MD5=[9ad6eca4e72bcfa4a6471caafe7b639c]
+entity GuestSpa--><rect fill="#EFF6FF" height="96.4458" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="210" x="880" y="290.3984"/><polygon fill="#EFF6FF" points="1073,295.3984,1073,309.3984,1085,309.3984,1085,301.3984,1079,295.3984,1073,295.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1079" x2="1079" y1="295.3984" y2="301.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1085" x2="1079" y1="301.3984" y2="301.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="958" y="318.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="92" x="896" y="343.2153">Booking Portal SPA</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="168" x="896" y="355.8643">(Tìm phòng DateRange, Đặt phòng,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="134" x="896" y="368.5132">Áp mã KM, Thanh toán cọc)</text><!--MD5=[629744ba575f49388242b221a5b27343]
+entity GuestStorage--><rect fill="#EFF6FF" height="83.7969" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="176" x="649" y="296.3984"/><polygon fill="#EFF6FF" points="808,301.3984,808,315.3984,820,315.3984,820,307.3984,814,301.3984,808,301.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="814" x2="814" y1="301.3984" y2="307.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="820" x2="814" y1="307.3984" y2="307.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="710" y="324.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="112" x="665" y="349.2153">Session / LocalStorage</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="134" x="665" y="361.8643">(Phiên đặt phòng &amp; Giỏ tạm)</text><!--MD5=[c6023486331e0b3145da8a49348d0a5c]
+entity StaffPmsSpa--><rect fill="#EFF6FF" height="96.4458" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="210" x="1496" y="290.3984"/><polygon fill="#EFF6FF" points="1689,295.3984,1689,309.3984,1701,309.3984,1701,301.3984,1695,295.3984,1689,295.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1695" x2="1695" y1="295.3984" y2="301.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1701" x2="1695" y1="301.3984" y2="301.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="1574" y="318.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="166" x="1512" y="343.2153">PMS Web App — Lễ tân &amp; Kế toán</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="168" x="1512" y="355.8643">(Sơ đồ phòng theo ngày, Check-in,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="136" x="1512" y="368.5132">Đổi phòng, Folio, Check-out)</text><!--MD5=[048709d86a0aa1e3c3f42c4a1cc03633]
+entity StaffHkSpa--><rect fill="#EFF6FF" height="96.4458" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="199" x="1241.5" y="290.3984"/><polygon fill="#EFF6FF" points="1423.5,295.3984,1423.5,309.3984,1435.5,309.3984,1435.5,301.3984,1429.5,295.3984,1423.5,295.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1429.5" x2="1429.5" y1="295.3984" y2="301.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1435.5" x2="1429.5" y1="301.3984" y2="301.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="1314" y="318.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="155" x="1257.5" y="343.2153">Housekeeping &amp; Quản lý Module</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="157" x="1257.5" y="355.8643">(Trạng thái buồng, Giá theo mùa,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="128" x="1257.5" y="368.5132">Báo cáo công suất phòng)</text><!--MD5=[33e77be89382285691f3466aff04f6e6]
+entity FileStorage--><rect fill="#F8FAFC" height="57.2979" rx="35" ry="35" style="stroke:#64748B;stroke-width:1.5;" width="208" x="669" y="754.8984"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="176" x="685" y="781.2163">Volume Storage (/var/hotel/invoices)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="140" x="685" y="793.8652">Hóa đơn PDF &amp; Nhật ký Audit</text><!--MD5=[fe3afc1f522ca62ec8ea8528369ef0e8]
+entity NginxArt--><rect fill="#EFF6FF" height="83.7969" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="234" x="1066" y="741.3984"/><polygon fill="#EFF6FF" points="1283,746.3984,1283,760.3984,1295,760.3984,1295,752.3984,1289,746.3984,1283,746.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1289" x2="1289" y1="746.3984" y2="752.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1295" x2="1289" y1="752.3984" y2="752.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="1156" y="769.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="165" x="1082" y="794.2153">TLS 1.2+ Termination &amp; Static SPA</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="192" x="1082" y="806.8643">API Gateway (/api/v1/*, /webhooks/ota)</text><!--MD5=[d5d6a4209499bd5b003973a70d69699f]
+entity CoreServicesArt--><rect fill="#ECFDF5" height="96.4458" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="254" x="1058" y="1006.3984"/><polygon fill="#ECFDF5" points="1295,1011.3984,1295,1025.3984,1307,1025.3984,1307,1017.3984,1301,1011.3984,1295,1011.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1301" x2="1301" y1="1011.3984" y2="1017.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1307" x2="1301" y1="1017.3984" y2="1017.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="1158" y="1034.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="117" x="1074" y="1059.2153">Core Domain &amp; Services</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="212" x="1074" y="1071.8643">(BookingService, StayService, FolioService,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="184" x="1074" y="1084.5132">PricingService, HousekeepingService)</text><!--MD5=[2906857b5f732fda4c5332ab28e59c7d]
+entity AdaptersArt--><rect fill="#EEF2FF" height="96.4458" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="286" x="717" y="1006.3984"/><polygon fill="#EEF2FF" points="986,1011.3984,986,1025.3984,998,1025.3984,998,1017.3984,992,1011.3984,986,1011.3984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="992" x2="992" y1="1011.3984" y2="1017.3984"/><line style="stroke:#334155;stroke-width:1.5;" x1="998" x2="992" y1="1017.3984" y2="1017.3984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="833" y="1034.7783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="166" x="733" y="1059.2153">External Gateway Adapters (GoF)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="244" x="733" y="1071.8643">(VnPayGatewayAdapter, BookingComOtaAdapter,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="243" x="733" y="1084.5132">AgodaOtaAdapter, PoliceResidencePortalAdapter)</text><!--MD5=[6605bd9cf09c46d73cd0aa9e7124d9ec]
+entity HotelDb--><path d="M86.5,1572.3984 C86.5,1562.3984 233,1562.3984 233,1562.3984 C233,1562.3984 379.5,1562.3984 379.5,1572.3984 L379.5,1667.4932 C379.5,1677.4932 233,1677.4932 233,1677.4932 C233,1677.4932 86.5,1677.4932 86.5,1667.4932 L86.5,1572.3984 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.5;"/><path d="M86.5,1572.3984 C86.5,1582.3984 233,1582.3984 233,1582.3984 C233,1582.3984 379.5,1582.3984 379.5,1572.3984 " fill="none" style="stroke:#D97706;stroke-width:1.5;"/><text fill="#78350F" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="90" x="188" y="1601.7783">«database system»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="162" x="102.5" y="1626.2153">hotel_pms_db (14 Bảng Quan hệ)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="261" x="102.5" y="1638.8643">- Khóa bi quan: SELECT ... FOR UPDATE (room_types)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="203" x="102.5" y="1651.5132">- Ràng buộc: EXCLUDE USING gist (stays)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="226" x="102.5" y="1664.1621">- Chồng lấn khoảng ngày: a1 &lt; b2 AND a2 &lt; b1</text><!--MD5=[3a4fd9ec8e324b2d717749d2eac6ad3e]
+entity PaymentArt--><rect fill="#F8FAFC" height="83.7969" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="245" x="531.5" y="1577.8984"/><polygon fill="#F8FAFC" points="759.5,1582.8984,759.5,1596.8984,771.5,1596.8984,771.5,1588.8984,765.5,1582.8984,759.5,1582.8984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="765.5" x2="765.5" y1="1582.8984" y2="1588.8984"/><line style="stroke:#334155;stroke-width:1.5;" x1="771.5" x2="765.5" y1="1588.8984" y2="1588.8984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="627" y="1606.2783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="203" x="547.5" y="1630.7153">Payment Gateway API (VNPay / Thẻ / QR)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="160" x="547.5" y="1643.3643">(Đặt cọc, Tất toán, IPN Webhook)</text><!--MD5=[7630c046235b28f6d8dd63d78b252302]
+entity OtaArt--><rect fill="#F8FAFC" height="83.7969" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="270" x="904" y="1577.8984"/><polygon fill="#F8FAFC" points="1157,1582.8984,1157,1596.8984,1169,1596.8984,1169,1588.8984,1163,1582.8984,1157,1582.8984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1163" x2="1163" y1="1582.8984" y2="1588.8984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1169" x2="1163" y1="1588.8984" y2="1588.8984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="1012" y="1606.2783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="228" x="920" y="1630.7153">OTA Partner Cloud APIs (Booking.com / Agoda)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="214" x="920" y="1643.3643">(Đồng bộ quỹ phòng &amp; Webhook Đặt phòng)</text><!--MD5=[0d12556f02430cb0d8da745271b9274f]
+entity PoliceArt--><rect fill="#F8FAFC" height="83.7969" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="236" x="1301" y="1577.8984"/><polygon fill="#F8FAFC" points="1520,1582.8984,1520,1596.8984,1532,1596.8984,1532,1588.8984,1526,1582.8984,1520,1582.8984" style="stroke:#334155;stroke-width:1.5;"/><line style="stroke:#334155;stroke-width:1.5;" x1="1526" x2="1526" y1="1582.8984" y2="1588.8984"/><line style="stroke:#334155;stroke-width:1.5;" x1="1532" x2="1526" y1="1588.8984" y2="1588.8984"/><text fill="#475569" font-family="Arial" font-size="10" font-style="italic" lengthAdjust="spacing" textLength="44" x="1392" y="1606.2783">«artifact»</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="185" x="1317" y="1630.7153">Cổng Dịch vụ công Lưu trú Trực tuyến</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="194" x="1317" y="1643.3643">(Tiếp nhận khai báo trước 23:00 / 08:00)</text><!--MD5=[f3083b1397cb6cf4b2b264c9bbdd5faa]
+link GuestDevice to StaffDevice--><!--MD5=[d0515b1c3339533919c6ba010a0dcf51]
+link NginxEnv to BackendEnv--><path d="M1007.7881,849.4556 C1007.7755,849.7093 1007.7631,849.9608 1007.7508,850.2103 C1007.7015,851.208 1007.6538,852.1715 1007.6081,853.0961 C1007.2425,860.4928 1007,865.3984 1007,865.3984 C1007,865.3984 911,899.3984 911,899.3984 C911,899.3984 696,907.3984 696,907.3984 C696,907.3984 695.4852,909.6089 694.5822,913.4859 C694.1307,915.4243 693.5821,917.7794 692.9524,920.4832 C692.795,921.1591 692.6325,921.8568 692.4651,922.5752 C692.4233,922.7549 692.3812,922.9358 692.3387,923.118 " fill="none" id="NginxEnv-BackendEnv" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="94" x="990" y="890.7163">HTTP Proxy (:8080)</text><!--MD5=[3bb2a6d3f506a339f53e4cb08ba986eb]
+link NginxEnv to FileStorage--><path d="M1002.974,783.3984 C1002.7857,783.3984 1002.5943,783.3984 1002.4,783.3984 C1002.0113,783.3984 1001.6107,783.3984 1001.1983,783.3984 C999.5488,783.3984 997.7119,783.3984 995.7036,783.3984 C987.6703,783.3984 976.8944,783.3984 964.4013,783.3984 C939.415,783.3984 907.56,783.3984 877.04,783.3984 " fill="none" id="NginxEnv-FileStorage" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="65" x="911.32" y="758.7163">Static Assets</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="61" x="913.32" y="771.3652">&amp; PDF Serve</text><!--MD5=[f96ea5993b0f23c3a89003a5457bc7fc]
+link FileStorage to BackendEnv--><path d="M755.72,811.9984 C733.02,848.2684 696,907.3984 696,907.3984 C696,907.3984 695.4852,909.6089 694.5822,913.4859 C694.1307,915.4243 693.5821,917.7794 692.9524,920.4832 C692.795,921.1591 692.6325,921.8568 692.4651,922.5752 C692.4233,922.7549 692.3812,922.9358 692.3387,923.118 " fill="none" id="FileStorage-BackendEnv" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="122" x="723" y="890.7163">Volume Mount (/invoices)</text><!--MD5=[aaec690c387a346e85319983b1dfb3ba]
+link DbServer to PaymentExt--><!--MD5=[0e9b8a7a81168b8f981cabedd502d65c]
+link PaymentExt to OtaExt--><!--MD5=[fdc5eb2479f2d6623100a76a95bb1a79]
+link OtaExt to PoliceExt--><!--MD5=[42b05a56d1bdf3644096fa2af98170f5]
+link GuestDevice to AppServer--><path d="M598.3204,435.1225 C598.4496,437.9848 598.5807,440.889 598.7136,443.8319 C599.2451,455.6035 599.8046,467.994 600.3826,480.7972 C601.5387,506.4037 602.7694,533.6606 604,560.9172 C604.6153,574.5455 605.2306,588.1737 605.8366,601.5954 C605.8745,602.4342 605.9123,603.2723 605.9501,604.1095 " fill="none" id="GuestDevice-AppServer" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="84" x="609" y="499.7163">HTTPS / TLS 1.2+</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="83" x="609.5" y="512.3652">REST API (JSON)</text><!--MD5=[c6526f8cb7ff1afe47b8fb7f4941a039]
+link StaffDevice to AppServer--><path d="M1177.9075,353.9688 C1177.8138,354.1374 1177.7194,354.3072 1177.6244,354.4781 C1177.4345,354.82 1177.2419,355.1666 1177.0468,355.5178 C1176.6566,356.22 1176.2563,356.9404 1175.8464,357.678 C1175.0267,359.1533 1174.1689,360.6972 1173.2772,362.302 C1166.1438,375.1406 1156.8463,391.8753 1147.62,408.4822 C1129.1675,441.6959 1111,474.3984 1111,474.3984 C1111,474.3984 713,521.3984 713,521.3984 C713,521.3984 618,529.3984 618,529.3984 C618,529.3984 617.9384,533.29 617.8306,540.1078 C617.8171,540.9601 617.8029,541.858 617.788,542.7998 C617.7806,543.2707 617.7729,543.7526 617.7651,544.2451 C617.7612,544.4914 617.7573,544.7404 617.7533,544.992 " fill="none" id="StaffDevice-AppServer" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="84" x="1041" y="499.7163">HTTPS / TLS 1.2+</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="83" x="1041.5" y="512.3652">REST API (JSON)</text><!--MD5=[4d0774fdc87599c0a6f8f698370f39c6]
+link BackendEnv to DbServer--><path d="M653.6738,1059.1914 C648.865,1061.3822 642.0811,1064.473 633.6067,1068.3339 C616.658,1076.0558 592.9475,1086.8584 564.7531,1099.7041 C508.3644,1125.3953 434.04,1159.2584 360.0025,1192.9909 C211.9275,1260.4559 65,1327.3984 65,1327.3984 C65,1327.3984 62.9081,1345.3334 59.7622,1372.3061 C59.5656,1373.9919 59.3648,1375.713 59.1602,1377.4672 C59.0579,1378.3443 58.9547,1379.2297 58.8505,1380.1231 C58.7984,1380.5698 58.746,1381.0185 58.6935,1381.4692 " fill="none" id="BackendEnv-DbServer" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="85" x="318" y="1246.7163">TCP / TLS (:5432)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="108" x="306.5" y="1259.3652">SQL Transaction ACID</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="149" x="286" y="1272.0142">(SELECT FOR UPDATE &amp; GiST)</text><!--MD5=[f9afcaf8a604eb47fef1558491445e5d]
+link BackendEnv to PaymentExt--><path d="M653.939,1069.8176 C653.656,1070.324 653.3664,1070.8423 653.0704,1071.372 C652.4783,1072.4315 651.8604,1073.5371 651.2179,1074.6867 C649.933,1076.9861 648.5495,1079.4618 647.0765,1082.0976 C644.1305,1087.3692 640.8267,1093.2813 637.2375,1099.7041 C622.8806,1125.3953 603.9575,1159.2584 585.1075,1192.9909 C547.4075,1260.4559 510,1327.3984 510,1327.3984 C510,1327.3984 501.6325,1399.1384 493.2,1471.4397 C492.673,1475.9585 492.1457,1480.4795 491.6202,1484.9854 C491.3574,1487.2383 491.0951,1489.4874 490.8335,1491.7306 C490.7681,1492.2914 490.7027,1492.8518 490.6374,1493.4118 " fill="none" id="BackendEnv-to-PaymentExt" style="stroke:#334155;stroke-width:1.3;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="490.6374,1493.4118,495.6531,1484.9357,491.2166,1488.4454,487.7069,1484.009,490.6374,1493.4118" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="147" x="571" y="1252.7163">HTTPS / REST API / JSON-XML</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="138" x="575.5" y="1265.3652">(Thanh toán &amp; IPN Webhook)</text><!--MD5=[c7d19c87b8df6ed510a3412474422922]
+link BackendEnv to OtaExt--><path d="M681.1563,1126.9605 C681.2212,1127.2029 681.286,1127.4452 681.3509,1127.6873 C681.4805,1128.1714 681.6099,1128.6549 681.7392,1129.1376 C681.9976,1130.1029 682.2552,1131.0649 682.5117,1132.0228 C683.5376,1135.8544 684.5457,1139.6193 685.5201,1143.2585 C687.4689,1150.5367 689.2829,1157.3116 690.8355,1163.1102 C693.9406,1174.7072 696,1182.3984 696,1182.3984 C696,1182.3984 738,1229.3984 738,1229.3984 C738,1229.3984 798,1327.3984 798,1327.3984 C798,1327.3984 810.5525,1399.1384 823.2025,1471.4397 C829.5275,1507.5903 835.8769,1543.8813 840.6937,1571.4152 C840.769,1571.8454 840.8439,1572.2735 840.9184,1572.6994 " fill="none" id="BackendEnv-OtaExt" style="stroke:#334155;stroke-width:1.3;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="840.9184,1572.6994,843.3076,1563.1447,840.0568,1567.7742,835.4273,1564.5233,840.9184,1572.6994" style="stroke:#334155;stroke-width:1.3;"/><polygon fill="#334155" points="681.1563,1126.9605,679.6202,1136.6889,682.4495,1131.7904,687.3479,1134.6197,681.1563,1126.9605" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="147" x="794.5" y="1252.7163">HTTPS / REST API / JSON-XML</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="186" x="775" y="1265.3652">(Đồng bộ quỹ phòng &amp; Webhook OTA)</text><!--MD5=[fb1322b7d50b0cde8dbc362bf3176f62]
+link BackendEnv to PoliceExt--><path d="M681.1563,1126.9605 C681.2212,1127.2029 681.286,1127.4452 681.3509,1127.6873 C681.4805,1128.1714 681.6099,1128.6549 681.7392,1129.1376 C681.9976,1130.1029 682.2552,1131.0649 682.5117,1132.0228 C683.5376,1135.8544 684.5457,1139.6193 685.5201,1143.2585 C687.4689,1150.5367 689.2829,1157.3116 690.8355,1163.1102 C693.9406,1174.7072 696,1182.3984 696,1182.3984 C696,1182.3984 981,1229.3984 981,1229.3984 C981,1229.3984 1195,1327.3984 1195,1327.3984 C1195,1327.3984 1207.5525,1399.1384 1220.2025,1471.4397 C1226.5275,1507.5903 1232.8769,1543.8813 1237.6938,1571.4152 C1237.769,1571.8454 1237.8439,1572.2735 1237.9184,1572.6994 " fill="none" id="BackendEnv-to-PoliceExt" style="stroke:#334155;stroke-width:1.3;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="1237.9184,1572.6994,1240.3076,1563.1447,1237.0568,1567.7742,1232.4273,1564.5233,1237.9184,1572.6994" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="147" x="1098" y="1252.7163">HTTPS / REST API / JSON-XML</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="141" x="1101" y="1265.3652">(Khai báo lưu trú &amp; AckCode)</text><!--MD5=[658fd26445fa7c92444c562e2cbb79e1]
+@startuml
+title Sơ đồ Triển khai (Deployment Diagram) — Hệ thống đặt phòng và quản lý khách sạn (Lê Anh Kiệt)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam roundcorner 8
+skinparam linetype polyline
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam padding 6
+
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.4
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam node<<device>> {
+  BackgroundColor #F8FAFC
+  BorderColor #1D4ED8
+  BorderThickness 1.5
+}
+
+skinparam node<<server>> {
+  BackgroundColor #F8FAFC
+  BorderColor #047857
+  BorderThickness 1.6
+}
+
+skinparam node<<database>> {
+  BackgroundColor #F8FAFC
+  BorderColor #B45309
+  BorderThickness 1.5
+}
+
+skinparam node<<external>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  BorderThickness 1.4
+}
+
+skinparam node<<execution environment>> {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  BorderThickness 1.2
+}
+
+skinparam artifact {
+  BackgroundColor #EFF6FF
+  BorderColor #334155
+  BorderThickness 1.1
+  FontColor #0F172A
+  FontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 10
+}
+
+skinparam database {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontSize 11
+  StereotypeFontColor #78350F
+  StereotypeFontSize 10
+}
+
+skinparam storage {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.2
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+' =========================================================
+' 1. TẦNG THIẾT BỊ KHÁCH HÀNG & NHÂN VIÊN (CLIENT TIER)
+' =========================================================
+together {
+  node "Website đặt phòng\n(Trình duyệt Khách)" <<device>> as GuestDevice {
+    node "Browser Runtime (Chrome / Safari / Edge)" <<execution environment>> as GuestRuntime {
+      artifact "Booking Portal SPA\n(Tìm phòng DateRange, Đặt phòng,\nÁp mã KM, Thanh toán cọc)" <<artifact>> as GuestSpa
+      artifact "Session / LocalStorage\n(Phiên đặt phòng & Giỏ tạm)" <<artifact>> as GuestStorage
+    }
+  }
+
+  node "Phần mềm quầy lễ tân & Buồng phòng\n(Máy tính Quầy / Tablet)" <<device>> as StaffDevice {
+    node "Desktop / Tablet Browser Runtime" <<execution environment>> as StaffRuntime {
+      artifact "PMS Web App — Lễ tân & Kế toán\n(Sơ đồ phòng theo ngày, Check-in,\nĐổi phòng, Folio, Check-out)" <<artifact>> as StaffPmsSpa
+      artifact "Housekeeping & Quản lý Module\n(Trạng thái buồng, Giá theo mùa,\nBáo cáo công suất phòng)" <<artifact>> as StaffHkSpa
+    }
+  }
+
+  GuestDevice -[hidden]right- StaffDevice
+}
+
+' =========================================================
+' 2. TẦNG MÁY CHỦ ỨNG DỤNG (APPLICATION TIER)
+' =========================================================
+node "Máy chủ Ứng dụng\n(Application Server — HTTPS/TLS 1.2+, REST API)" <<server>> as AppServer {
+  node "Nginx Reverse Proxy (:443)" <<execution environment>> as NginxEnv {
+    artifact "TLS 1.2+ Termination & Static SPA\nAPI Gateway (/api/v1/*, /webhooks/ota)" <<artifact>> as NginxArt
+  }
+
+  storage "Volume Storage (/var/hotel/invoices)\nHóa đơn PDF & Nhật ký Audit" as FileStorage
+
+  node "Backend Application Runtime (:8080)" <<execution environment>> as BackendEnv {
+    artifact "Core Domain & Services\n(BookingService, StayService, FolioService,\nPricingService, HousekeepingService)" <<artifact>> as CoreServicesArt #ECFDF5
+    artifact "External Gateway Adapters (GoF)\n(VnPayGatewayAdapter, BookingComOtaAdapter,\nAgodaOtaAdapter, PoliceResidencePortalAdapter)" <<artifact>> as AdaptersArt #EEF2FF
+  }
+
+  NginxEnv -down- BackendEnv : HTTP Proxy (:8080)
+  FileStorage -left- NginxEnv : Static Assets\n& PDF Serve
+  FileStorage -down- BackendEnv : Volume Mount (/invoices)
+}
+
+' =========================================================
+' 3. TẦNG DỮ LIỆU & HỆ THỐNG NGOÀI (DATA & EXTERNAL TIER)
+' =========================================================
+together {
+  node "Máy chủ CSDL\n(PostgreSQL Server — Transaction ACID, GiST Exclusion)" <<database>> as DbServer {
+    node "PostgreSQL 16 DBMS (:5432)" <<execution environment>> as PgEnv {
+      database "hotel_pms_db (14 Bảng Quan hệ)\n- Khóa bi quan: SELECT ... FOR UPDATE (room_types)\n- Ràng buộc: EXCLUDE USING gist (stays)\n- Chồng lấn khoảng ngày: a1 < b2 AND a2 < b1" <<database system>> as HotelDb
+    }
+  }
+
+  node "Cổng thanh toán" <<external>> as PaymentExt {
+    artifact "Payment Gateway API (VNPay / Thẻ / QR)\n(Đặt cọc, Tất toán, IPN Webhook)" <<artifact>> as PaymentArt #F8FAFC
+  }
+
+  node "Kênh bán phòng trực tuyến (OTA)" <<external>> as OtaExt {
+    artifact "OTA Partner Cloud APIs (Booking.com / Agoda)\n(Đồng bộ quỹ phòng & Webhook Đặt phòng)" <<artifact>> as OtaArt #F8FAFC
+  }
+
+  node "Hệ thống thông báo lưu trú Bộ Công an" <<external>> as PoliceExt {
+    artifact "Cổng Dịch vụ công Lưu trú Trực tuyến\n(Tiếp nhận khai báo trước 23:00 / 08:00)" <<artifact>> as PoliceArt #F8FAFC
+  }
+
+  DbServer -[hidden]right- PaymentExt
+  PaymentExt -[hidden]right- OtaExt
+  OtaExt -[hidden]right- PoliceExt
+}
+
+' =========================================================
+' 4. ĐƯỜNG TRUYỀN & GIAO THỨC KẾT NỐI
+' =========================================================
+GuestDevice -down- AppServer : HTTPS / TLS 1.2+\nREST API (JSON)
+StaffDevice -down- AppServer : HTTPS / TLS 1.2+\nREST API (JSON)
+
+BackendEnv -down- DbServer : TCP / TLS (:5432)\nSQL Transaction ACID\n(SELECT FOR UPDATE & GiST)
+
+BackendEnv -down..> PaymentExt : HTTPS / REST API / JSON-XML\n(Thanh toán & IPN Webhook)
+BackendEnv <-down..> OtaExt : HTTPS / REST API / JSON-XML\n(Đồng bộ quỹ phòng & Webhook OTA)
+BackendEnv -down..> PoliceExt : HTTPS / REST API / JSON-XML\n(Khai báo lưu trú & AckCode)
+
+@enduml
+
+@startuml
+title Sơ đồ Triển khai (Deployment Diagram) — Hệ thống đặt phòng và quản lý khách sạn (Lê Anh Kiệt)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam roundcorner 8
+skinparam linetype polyline
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam padding 6
+
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.4
+  FontColor #0F172A
+  FontStyle bold
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam node<<device>> {
+  BackgroundColor #F8FAFC
+  BorderColor #1D4ED8
+  BorderThickness 1.5
+}
+
+skinparam node<<server>> {
+  BackgroundColor #F8FAFC
+  BorderColor #047857
+  BorderThickness 1.6
+}
+
+skinparam node<<database>> {
+  BackgroundColor #F8FAFC
+  BorderColor #B45309
+  BorderThickness 1.5
+}
+
+skinparam node<<external>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  BorderThickness 1.4
+}
+
+skinparam node<<execution environment>> {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  BorderThickness 1.2
+}
+
+skinparam artifact {
+  BackgroundColor #EFF6FF
+  BorderColor #334155
+  BorderThickness 1.1
+  FontColor #0F172A
+  FontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 10
+}
+
+skinparam database {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontSize 11
+  StereotypeFontColor #78350F
+  StereotypeFontSize 10
+}
+
+skinparam storage {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.2
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+together {
+  node "Website đặt phòng\n(Trình duyệt Khách)" <<device>> as GuestDevice {
+    node "Browser Runtime (Chrome / Safari / Edge)" <<execution environment>> as GuestRuntime {
+      artifact "Booking Portal SPA\n(Tìm phòng DateRange, Đặt phòng,\nÁp mã KM, Thanh toán cọc)" <<artifact>> as GuestSpa
+      artifact "Session / LocalStorage\n(Phiên đặt phòng & Giỏ tạm)" <<artifact>> as GuestStorage
+    }
+  }
+
+  node "Phần mềm quầy lễ tân & Buồng phòng\n(Máy tính Quầy / Tablet)" <<device>> as StaffDevice {
+    node "Desktop / Tablet Browser Runtime" <<execution environment>> as StaffRuntime {
+      artifact "PMS Web App — Lễ tân & Kế toán\n(Sơ đồ phòng theo ngày, Check-in,\nĐổi phòng, Folio, Check-out)" <<artifact>> as StaffPmsSpa
+      artifact "Housekeeping & Quản lý Module\n(Trạng thái buồng, Giá theo mùa,\nBáo cáo công suất phòng)" <<artifact>> as StaffHkSpa
+    }
+  }
+
+  GuestDevice -[hidden]right- StaffDevice
+}
+
+node "Máy chủ Ứng dụng\n(Application Server — HTTPS/TLS 1.2+, REST API)" <<server>> as AppServer {
+  node "Nginx Reverse Proxy (:443)" <<execution environment>> as NginxEnv {
+    artifact "TLS 1.2+ Termination & Static SPA\nAPI Gateway (/api/v1/*, /webhooks/ota)" <<artifact>> as NginxArt
+  }
+
+  storage "Volume Storage (/var/hotel/invoices)\nHóa đơn PDF & Nhật ký Audit" as FileStorage
+
+  node "Backend Application Runtime (:8080)" <<execution environment>> as BackendEnv {
+    artifact "Core Domain & Services\n(BookingService, StayService, FolioService,\nPricingService, HousekeepingService)" <<artifact>> as CoreServicesArt #ECFDF5
+    artifact "External Gateway Adapters (GoF)\n(VnPayGatewayAdapter, BookingComOtaAdapter,\nAgodaOtaAdapter, PoliceResidencePortalAdapter)" <<artifact>> as AdaptersArt #EEF2FF
+  }
+
+  NginxEnv -down- BackendEnv : HTTP Proxy (:8080)
+  FileStorage -left- NginxEnv : Static Assets\n& PDF Serve
+  FileStorage -down- BackendEnv : Volume Mount (/invoices)
+}
+
+together {
+  node "Máy chủ CSDL\n(PostgreSQL Server — Transaction ACID, GiST Exclusion)" <<database>> as DbServer {
+    node "PostgreSQL 16 DBMS (:5432)" <<execution environment>> as PgEnv {
+      database "hotel_pms_db (14 Bảng Quan hệ)\n- Khóa bi quan: SELECT ... FOR UPDATE (room_types)\n- Ràng buộc: EXCLUDE USING gist (stays)\n- Chồng lấn khoảng ngày: a1 < b2 AND a2 < b1" <<database system>> as HotelDb
+    }
+  }
+
+  node "Cổng thanh toán" <<external>> as PaymentExt {
+    artifact "Payment Gateway API (VNPay / Thẻ / QR)\n(Đặt cọc, Tất toán, IPN Webhook)" <<artifact>> as PaymentArt #F8FAFC
+  }
+
+  node "Kênh bán phòng trực tuyến (OTA)" <<external>> as OtaExt {
+    artifact "OTA Partner Cloud APIs (Booking.com / Agoda)\n(Đồng bộ quỹ phòng & Webhook Đặt phòng)" <<artifact>> as OtaArt #F8FAFC
+  }
+
+  node "Hệ thống thông báo lưu trú Bộ Công an" <<external>> as PoliceExt {
+    artifact "Cổng Dịch vụ công Lưu trú Trực tuyến\n(Tiếp nhận khai báo trước 23:00 / 08:00)" <<artifact>> as PoliceArt #F8FAFC
+  }
+
+  DbServer -[hidden]right- PaymentExt
+  PaymentExt -[hidden]right- OtaExt
+  OtaExt -[hidden]right- PoliceExt
+}
+
+GuestDevice -down- AppServer : HTTPS / TLS 1.2+\nREST API (JSON)
+StaffDevice -down- AppServer : HTTPS / TLS 1.2+\nREST API (JSON)
+
+BackendEnv -down- DbServer : TCP / TLS (:5432)\nSQL Transaction ACID\n(SELECT FOR UPDATE & GiST)
+
+BackendEnv -down..> PaymentExt : HTTPS / REST API / JSON-XML\n(Thanh toán & IPN Webhook)
+BackendEnv <-down..> OtaExt : HTTPS / REST API / JSON-XML\n(Đồng bộ quỹ phòng & Webhook OTA)
+BackendEnv -down..> PoliceExt : HTTPS / REST API / JSON-XML\n(Khai báo lưu trú & AckCode)
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
