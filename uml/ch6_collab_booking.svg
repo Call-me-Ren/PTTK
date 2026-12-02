@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="410px" preserveAspectRatio="none" style="width:1693px;height:410px;" version="1.1" viewBox="0 0 1693 410" width="1693px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="425" x="627.75" y="11.2559">Sơ đồ Cộng tác (CD-01) — Đặt phòng trực tuyến có đặt cọc (Đặng Phú Thành)</text><!--MD5=[9eecb807d8a7c1ba44cb916f191401d3]
+entity Guest--><ellipse cx="24" cy="171.3418" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M24,179.3418 L24,206.3418 M11,187.3418 L37,187.3418 M24,206.3418 L11,221.3418 M24,206.3418 L37,221.3418 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="36" x="6" y="235.0977">Khách</text><rect fill="#EFF6FF" height="47.5977" rx="4" ry="4" style="stroke:#1D4ED8;stroke-width:1.3;" width="83" x="349.5" y="175.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="67" x="357.5" y="187.0977">«boundary»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="69" x="356.5" y="202.8965">:DatPhongUI</text><line style="stroke:#1D4ED8;stroke-width:1.3;" x1="350.5" x2="431.5" y1="207.4395" y2="207.4395"/><rect fill="#ECFDF5" height="47.5977" rx="4" ry="4" style="stroke:#047857;stroke-width:1.3;" width="119" x="795.5" y="175.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="51" x="829.5" y="187.0977">«control»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="105" x="802.5" y="202.8965">:BookingController</text><line style="stroke:#047857;stroke-width:1.3;" x1="796.5" x2="913.5" y1="207.4395" y2="207.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="86" x="1315" y="175.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="1336.5" y="187.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="72" x="1322" y="202.8965">rt:RoomType</text><line style="stroke:#334155;stroke-width:1.3;" x1="1316" x2="1400" y1="207.4395" y2="207.4395"/><rect fill="#FFFBEB" height="47.5977" rx="4" ry="4" style="stroke:#D97706;stroke-width:1.3;" width="92" x="1134" y="355.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="82" x="1139" y="367.0977">«ValueObject»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="77" x="1141.5" y="382.8965">dr:DateRange</text><line style="stroke:#D97706;stroke-width:1.3;" x1="1135" x2="1225" y1="387.4395" y2="387.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="142" x="784" y="20.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="833.5" y="32.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="128" x="791" y="47.8965">promo:PromotionCode</text><line style="stroke:#334155;stroke-width:1.3;" x1="785" x2="925" y1="52.4395" y2="52.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="77" x="699.5" y="355.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="716.5" y="367.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="63" x="706.5" y="382.8965">bk:Booking</text><line style="stroke:#334155;stroke-width:1.3;" x1="700.5" x2="775.5" y1="387.4395" y2="387.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="87" x="57.5" y="355.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="79.5" y="367.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="73" x="64.5" y="382.8965">pay:Payment</text><line style="stroke:#334155;stroke-width:1.3;" x1="58.5" x2="143.5" y1="387.4395" y2="387.4395"/><rect fill="#F1F5F9" height="47.5977" rx="4" ry="4" style="stroke:#475569;stroke-width:1.3;" width="106" x="523" y="355.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="59" x="546.5" y="367.0977">«External»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="92" x="530" y="382.8965">Cổng thanh toán</text><line style="stroke:#475569;stroke-width:1.3;" x1="524" x2="628" y1="387.4395" y2="387.4395"/><path d="M1435.5,359.8418 L1435.5,399.7886 A4,4 0 0 0 1439.5,403.7886 L1682.5,403.7886 A4,4 0 0 0 1686.5,399.7886 L1686.5,365.8418 L1676.5,355.8418 L1439.5,355.8418 A4,4 0 0 0 1435.5,359.8418 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><path d="M1676.5,355.8418 L1676.5,363.8418 A2,2 0 0 0 1678.5,365.8418 L1686.5,365.8418 L1676.5,355.8418 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="182" x="1441.5" y="371.1597">Kiểm tra chồng lấn [a1, b1) &amp; [a2, b2):</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="100" x="1441.5" y="383.8086">a1 &lt; b2 AND a2 &lt; b1</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="230" x="1441.5" y="396.4575">Khóa SELECT ... FOR UPDATE chống bán trùng.</text><!--MD5=[d01aeaf3791b08e01934c791c56a9151]
+link Guest to UI--><path codeLine="79" d="M42.2,199.8418 C98.32,199.8418 269.69,199.8418 349.41,199.8418 " fill="none" id="Guest-UI" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="227" x="82.25" y="93.1597">1: chonNgayVaHangPhong(startDate, endDate,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="143" x="130.25" y="105.8086">roomTypeId, roomQuantity) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="206" x="92.75" y="118.4575">1.5: &lt;- hienThiGiaVaDatCoc / baoHetPhong</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="190" x="100.75" y="131.1064">2: nhapThongTinVaXacNhan(guestInfo,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="123" x="140.25" y="143.7554">ratePlan, promoCode?) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="163" x="114.25" y="156.4043">2.6: &lt;- hienThiManHinhThanhToan</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="236" x="77.75" y="169.0532">3: chonPhuongThucVaThanhToan(paymentType,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="76" x="163.75" y="181.7021">paymentInfo) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="193" x="99.25" y="194.3511">3.6: &lt;- xacNhanDatPhong(bookingCode)</text><!--MD5=[b1d06fa22b3687f0081b37ed83f36f52]
+link UI to Ctrl--><path codeLine="81" d="M432.59,199.8418 C515.11,199.8418 699.83,199.8418 795.31,199.8418 " fill="none" id="UI-Ctrl" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="189" x="519.5" y="105.1597">1.1: timPhongTrong(startDate, endDate,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="143" x="548.5" y="117.8086">roomTypeId, roomQuantity) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="266" x="481" y="130.4575">1.4: &lt;- hienThiGiaVaDatCoc(baseTotal, depositAmount)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="260" x="484" y="143.1064">2.1: taoDatPhong(guestInfo, ratePlan, promoCode?) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="291" x="468.5" y="155.7554">2.5: &lt;- chuyenDenThanhToan(bookingCode, depositAmount)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="176" x="526" y="168.4043">3.1: thanhToanDatCoc(bookingCode,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="147" x="546.5" y="181.0532">paymentType, paymentInfo) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="214" x="507" y="193.7021">3.5: &lt;- xacNhanDatPhong / thongBaoThatBai</text><!--MD5=[7aa724b03746a8da06e3b3b8bd33d89d]
+link Promo to Ctrl--><path codeLine="83" d="M855,69.0818 C855,97.8318 855,146.5318 855,175.3818 " fill="none" id="Promo-Ctrl" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="216" x="865" y="113.1597">2.2: [co promoCode] isValid(dr, baseTotal) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="234" x="856" y="125.8086">2.2.1: [valid == true] applyDiscount(baseTotal) -&gt;</text><!--MD5=[f002163c4da816ae9840894fcbf0d0f0]
+link Ctrl to RT--><path codeLine="85" d="M914.68,199.8418 C1017.34,199.8418 1224.99,199.8418 1314.89,199.8418 " fill="none" id="Ctrl-RT" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="139" x="1045.25" y="169.1597">1.2: getAvailableCount(dr) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="164" x="1032.75" y="181.8086">1.3: calculatePrice(dr, ratePlan) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="212" x="1008.75" y="194.4575">2.3: getAvailableCount(dr) [FOR UPDATE] -&gt;</text><!--MD5=[6780509083b9f440e081507625f8346d]
+link Ctrl to DR--><path codeLine="87" d="M895.5,223.8518 C917.29,236.7918 944.27,253.7518 967,270.8418 C994.67,291.6518 995.28,305.0818 1025,322.8418 C1059.14,343.2518 1101.9,358.0018 1133.86,367.2318 " fill="none" id="Ctrl-DR" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="240" x="1026" y="301.1597">1.1.1: «create» DateRange(startDate, endDate) -&gt;</text><!--MD5=[8457d6556fbfc5b0da4f1a887b27f048]
+link RT to DR--><path codeLine="89" d="M1348.48,224.0218 C1336.61,250.5918 1314.17,294.1818 1284,322.8418 C1267.42,338.5918 1245.56,351.2418 1226.15,360.5118 " fill="none" id="RT-DR" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="160" x="1324" y="294.6597">1.2.1: overlaps(bookingPeriod) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="96" x="1356" y="307.3086">1.3.1: getNights() -&gt;</text><!--MD5=[700fe2334e904e9e6ae0b80bd74b265e]
+link Ctrl to BK--><path codeLine="91" d="M795.35,217.8218 C769.26,228.5418 741.18,245.3318 726,270.8418 C710.56,296.7818 719.11,332.4818 727.69,355.6118 " fill="none" id="Ctrl-BK" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="205" x="737.5" y="282.1597">2.4: «create» Booking(rt, dr, roomQuantity,</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="213" x="739.5" y="294.8086">depositAmount, TAM_GIU, holdExpiresAt) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="202" x="739" y="307.4575">3.4: [success == true] confirmDeposit() -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="226" x="727" y="320.1064">3.4': [success == false] cancel(currentDate) -&gt;</text><!--MD5=[5d8211f604ca3b1fe361fcc832dbf9b0]
+link Ctrl to Pay--><path codeLine="93" d="M795.29,206.7718 C709.24,216.1018 545.77,236.7318 410,270.8418 C313.13,295.1818 203.63,337.0018 144.5,360.8318 " fill="none" id="Ctrl-Pay" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="289" x="411" y="294.6597">3.2: «create» Payment(bk, depositAmount, paymentType) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="123" x="494" y="307.3086">3.3: processPayment() -&gt;</text><!--MD5=[49502e10815e90984ec953c420ac861d]
+link Pay to PayGW--><path codeLine="95" d="M144.84,379.8418 C232.34,379.8418 428.37,379.8418 522.95,379.8418 " fill="none" id="Pay-PayGW" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="307" x="180.25" y="361.1597">3.3.1: guiYeuCauThanhToan(transactionRef, depositAmount) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="258" x="204.75" y="373.8086">3.3.2: &lt;- ketQuaThanhToan(success, transactionRef)</text><!--MD5=[7fbe47c5523c4ece2e264fc20f2a6214]
+link RT to GMN21--><path d="M1401.24,213.9218 C1432.25,225.0418 1473.43,243.6018 1502,270.8418 C1527.05,294.7318 1544.02,331.6318 1553.11,355.5118 " fill="none" id="RT-GMN21" style="stroke:#334155;stroke-width:1.3;stroke-dasharray:7.0,7.0;"/><!--MD5=[d180c38abd3e479b090655eae8e972e3]
+@startuml
+allowmixing
+title Sơ đồ Cộng tác (CD-01) — Đặt phòng trực tuyến có đặt cọc (Đặng Phú Thành)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 70
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam object<<boundary>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+skinparam object<<control>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam object<<entity>> {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam object<<ValueObject>> {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+}
+
+skinparam object<<External>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' - - - - Khai báo Tác nhân & Đối tượng (khớp SD-01 & Design Class Diagram) - - - -
+actor "Khách" as Guest
+object ":DatPhongUI" as UI <<boundary>>
+object ":BookingController" as Ctrl <<control>>
+object "rt:RoomType" as RT <<entity>>
+object "dr:DateRange" as DR <<ValueObject>>
+object "promo:PromotionCode" as Promo <<entity>>
+object "bk:Booking" as BK <<entity>>
+object "pay:Payment" as Pay <<entity>>
+object "Cổng thanh toán" as PayGW <<External>>
+
+' - - - - Bố cục liên kết & Thông điệp phân cấp - - - -
+Guest -right- UI : 1: chonNgayVaHangPhong(startDate, endDate,\n    roomTypeId, roomQuantity) ->\n1.5: <- hienThiGiaVaDatCoc / baoHetPhong\n2: nhapThongTinVaXacNhan(guestInfo,\n    ratePlan, promoCode?) ->\n2.6: <- hienThiManHinhThanhToan\n3: chonPhuongThucVaThanhToan(paymentType,\n    paymentInfo) ->\n3.6: <- xacNhanDatPhong(bookingCode)
+
+UI -right- Ctrl : 1.1: timPhongTrong(startDate, endDate,\n    roomTypeId, roomQuantity) ->\n1.4: <- hienThiGiaVaDatCoc(baseTotal, depositAmount)\n2.1: taoDatPhong(guestInfo, ratePlan, promoCode?) ->\n2.5: <- chuyenDenThanhToan(bookingCode, depositAmount)\n3.1: thanhToanDatCoc(bookingCode,\n    paymentType, paymentInfo) ->\n3.5: <- xacNhanDatPhong / thongBaoThatBai
+
+Ctrl -up- Promo : 2.2: [co promoCode] isValid(dr, baseTotal) ->\n2.2.1: [valid == true] applyDiscount(baseTotal) ->
+
+Ctrl -right- RT : 1.2: getAvailableCount(dr) ->\n1.3: calculatePrice(dr, ratePlan) ->\n2.3: getAvailableCount(dr) [FOR UPDATE] ->
+
+Ctrl -down- DR : 1.1.1: <<create>> DateRange(startDate, endDate) ->
+
+RT -down- DR : 1.2.1: overlaps(bookingPeriod) ->\n1.3.1: getNights() ->
+
+Ctrl -down- BK : 2.4: <<create>> Booking(rt, dr, roomQuantity,\n    depositAmount, TAM_GIU, holdExpiresAt) ->\n3.4: [success == true] confirmDeposit() ->\n3.4': [success == false] cancel(currentDate) ->
+
+Ctrl -down- Pay : 3.2: <<create>> Payment(bk, depositAmount, paymentType) ->\n3.3: processPayment() ->
+
+Pay -right- PayGW : 3.3.1: guiYeuCauThanhToan(transactionRef, depositAmount) ->\n3.3.2: <- ketQuaThanhToan(success, transactionRef)
+
+note bottom of RT
+  Kiểm tra chồng lấn [a1, b1) & [a2, b2):
+  a1 < b2 AND a2 < b1
+  Khóa SELECT ... FOR UPDATE chống bán trùng.
+end note
+
+@enduml
+
+@startuml
+allowmixing
+title Sơ đồ Cộng tác (CD-01) — Đặt phòng trực tuyến có đặt cọc (Đặng Phú Thành)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 70
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam object<<boundary>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+skinparam object<<control>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam object<<entity>> {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam object<<ValueObject>> {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+}
+
+skinparam object<<External>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+actor "Khách" as Guest
+object ":DatPhongUI" as UI <<boundary>>
+object ":BookingController" as Ctrl <<control>>
+object "rt:RoomType" as RT <<entity>>
+object "dr:DateRange" as DR <<ValueObject>>
+object "promo:PromotionCode" as Promo <<entity>>
+object "bk:Booking" as BK <<entity>>
+object "pay:Payment" as Pay <<entity>>
+object "Cổng thanh toán" as PayGW <<External>>
+
+Guest -right- UI : 1: chonNgayVaHangPhong(startDate, endDate,\n    roomTypeId, roomQuantity) ->\n1.5: <- hienThiGiaVaDatCoc / baoHetPhong\n2: nhapThongTinVaXacNhan(guestInfo,\n    ratePlan, promoCode?) ->\n2.6: <- hienThiManHinhThanhToan\n3: chonPhuongThucVaThanhToan(paymentType,\n    paymentInfo) ->\n3.6: <- xacNhanDatPhong(bookingCode)
+
+UI -right- Ctrl : 1.1: timPhongTrong(startDate, endDate,\n    roomTypeId, roomQuantity) ->\n1.4: <- hienThiGiaVaDatCoc(baseTotal, depositAmount)\n2.1: taoDatPhong(guestInfo, ratePlan, promoCode?) ->\n2.5: <- chuyenDenThanhToan(bookingCode, depositAmount)\n3.1: thanhToanDatCoc(bookingCode,\n    paymentType, paymentInfo) ->\n3.5: <- xacNhanDatPhong / thongBaoThatBai
+
+Ctrl -up- Promo : 2.2: [co promoCode] isValid(dr, baseTotal) ->\n2.2.1: [valid == true] applyDiscount(baseTotal) ->
+
+Ctrl -right- RT : 1.2: getAvailableCount(dr) ->\n1.3: calculatePrice(dr, ratePlan) ->\n2.3: getAvailableCount(dr) [FOR UPDATE] ->
+
+Ctrl -down- DR : 1.1.1: <<create>> DateRange(startDate, endDate) ->
+
+RT -down- DR : 1.2.1: overlaps(bookingPeriod) ->\n1.3.1: getNights() ->
+
+Ctrl -down- BK : 2.4: <<create>> Booking(rt, dr, roomQuantity,\n    depositAmount, TAM_GIU, holdExpiresAt) ->\n3.4: [success == true] confirmDeposit() ->\n3.4': [success == false] cancel(currentDate) ->
+
+Ctrl -down- Pay : 3.2: <<create>> Payment(bk, depositAmount, paymentType) ->\n3.3: processPayment() ->
+
+Pay -right- PayGW : 3.3.1: guiYeuCauThanhToan(transactionRef, depositAmount) ->\n3.3.2: <- ketQuaThanhToan(success, transactionRef)
+
+note bottom of RT
+  Kiểm tra chồng lấn [a1, b1) & [a2, b2):
+  a1 < b2 AND a2 < b1
+  Khóa SELECT ... FOR UPDATE chống bán trùng.
+end note
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
