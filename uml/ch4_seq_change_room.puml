@@ -1,0 +1,100 @@
+@startuml
+title Sơ đồ Tuần tự SD-04 — Đổi phòng trong thời gian lưu trú (Nguyễn Trí Cường)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+
+skinparam sequence {
+  ArrowColor #334155
+  ActorBorderColor #334155
+  ActorBackgroundColor #F8FAFC
+  ParticipantBorderColor #334155
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantFontColor #0F172A
+  LifeLineBorderColor #64748B
+  LifeLineBackgroundColor #F1F5F9
+  BoxBorderColor #94A3B8
+  BoxBackgroundColor #F8FAFC
+  GroupBorderColor #475569
+  GroupBackgroundColor #F1F5F9
+  GroupHeaderFontColor #0F172A
+}
+
+autonumber
+
+actor "Lễ tân" as Receptionist
+participant ":Giao diện\nLễ tân" as UI
+participant "st : Stay" as Stay
+participant "rt : RoomType" as RoomType
+participant "newRoom : Room" as NewRoom
+participant "oldRoom : Room" as OldRoom
+participant "f : Folio" as Folio
+actor "Buồng phòng" as Housekeeping
+
+Receptionist -> UI : Yêu cầu đổi phòng(stayId, reason, targetRoomType)
+activate UI
+
+UI -> Stay : getStayContext(stayId)
+activate Stay
+Stay --> UI : remainingRange, oldRoom, f
+deactivate Stay
+
+group <<include>> Kiểm tra phòng trống
+  UI -> RoomType : getAvailableCount(remainingRange)
+  activate RoomType
+  RoomType -> NewRoom : isAvailable(remainingRange)
+  activate NewRoom
+  NewRoom --> RoomType : available : bool
+  deactivate NewRoom
+  RoomType --> UI : availableCount, availableRooms
+  deactivate RoomType
+end
+
+alt Không còn phòng (availableCount == 0)
+  UI --> Receptionist : Thông báo hết phòng trống\n& gợi ý phương án thay thế
+else Còn phòng (availableCount > 0)
+  UI --> Receptionist : Hiển thị danh sách phòng trống khả dụng
+  Receptionist -> UI : Chọn newRoom & xác nhận với khách
+
+  opt Khác hạng phòng (newRoom.roomType != oldRoom.roomType)
+    UI -> RoomType : calculatePrice(remainingRange, ratePlan)
+    activate RoomType
+    RoomType --> UI : newPrice, priceDiff
+    deactivate RoomType
+    UI --> Receptionist : Thông báo chênh lệch giá & xin xác nhận
+    Receptionist -> UI : Khách đồng ý điều chỉnh giá
+
+    UI -> Folio : addCharge(roomDiffService, 1)
+    activate Folio
+    Folio --> UI : folioCharge
+    UI -> Folio : recalculateTotal()
+    Folio --> UI : updatedBalanceDue
+    deactivate Folio
+  end
+
+  group Giao dịch nguyên tử (ACID Transaction)
+    UI -> Stay : changeRoom(newRoom, reason)
+    activate Stay
+    Stay -> OldRoom : changeStatus(TRONG_BAN)
+    activate OldRoom
+    OldRoom --> Stay : ok
+    deactivate OldRoom
+
+    Stay -> NewRoom : changeStatus(CO_KHACH)
+    activate NewRoom
+    NewRoom --> Stay : ok
+    deactivate NewRoom
+
+    Stay --> UI : Cập nhật Stay thành công
+    deactivate Stay
+  end
+
+  UI ->> Housekeeping : Gửi thông báo dọn phòng cũ (oldRoom)
+  UI --> Receptionist : Xác nhận đổi phòng thành công\n& bàn giao thẻ phòng mới
+end
+
+deactivate UI
+@enduml
