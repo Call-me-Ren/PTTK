@@ -1,0 +1,301 @@
+@startuml
+title Sơ đồ Lớp Mức Phân tích (Analysis Class Diagram) — Hệ thống đặt phòng và quản lý khách sạn
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam nodesep 55
+skinparam ranksep 60
+skinparam packageStyle rectangle
+
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  HeaderBackgroundColor #EFF6FF
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+  AttributeFontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam class<<ValueObject>> {
+  BackgroundColor #FFFBEB
+  HeaderBackgroundColor #FEF3C7
+  BorderColor #D97706
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.2
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' =========================================================
+' 1. ĐỊNH NGHĨA CÁC LỚP MIỀN NGHIỆP VỤ (14 THỰC THỂ + 3 LỚP CON)
+' =========================================================
+
+class DateRange <<ValueObject>> {
+  - startDate: Date
+  - endDate: Date
+  --
+  + includes(date: Date): Boolean
+  + overlaps(other: DateRange): Boolean
+  + getNights(): Integer
+}
+
+class Season {
+  - seasonId: String
+  - name: String
+  - period: DateRange
+  - priceMultiplier: Double
+  --
+  + appliesTo(date: Date): Boolean
+}
+
+class RatePlan {
+  - ratePlanId: String
+  - name: String
+  - weekendMultiplier: Double
+  - isRefundable: Boolean
+  - depositPercent: Double
+  --
+  + getNightlyRate(date: Date, basePrice: Money): Money
+  + isRefundable(): Boolean
+}
+
+class PromotionCode {
+  - promoId: String
+  - code: String
+  - discountType: String
+  - discountValue: Double
+  - validPeriod: DateRange
+  - maxUsage: Integer
+  - usedCount: Integer
+  - minBookingAmount: Money
+  --
+  + isValid(range: DateRange, amount: Money): Boolean
+  + calculateDiscount(amount: Money): Money
+}
+
+class RoomType {
+  - roomTypeId: String
+  - code: String
+  - name: String
+  - maxOccupancy: Integer
+  - area: Double
+  - basePrice: Money
+  - amenities: String
+  - totalActiveRooms: Integer
+  --
+  + getAvailableCount(range: DateRange): Integer
+  + calculatePrice(range: DateRange, ratePlan: RatePlan): Money
+}
+
+class Room {
+  - roomId: String
+  - roomNumber: String
+  - floor: Integer
+  - status: RoomStatus
+  --
+  + isAvailable(range: DateRange): Boolean
+  + changeStatus(newStatus: RoomStatus): void
+}
+
+class Booking {
+  - bookingId: String
+  - bookingCode: String
+  - period: DateRange
+  - roomQuantity: Integer
+  - depositAmount: Money
+  - status: BookingStatus
+  - holdExpiresAt: DateTime
+  --
+  + confirmDeposit(): void
+  + cancel(cancelDate: Date): Money
+  + markNoShow(): void
+  + checkIn(): Stay
+}
+
+class Stay {
+  - stayId: String
+  - actualPeriod: DateRange
+  - checkInTime: DateTime
+  - checkOutTime: DateTime
+  - residenceDeclared: Boolean
+  --
+  + assignRoom(room: Room): void
+  + changeRoom(newRoom: Room, reason: String): void
+  + isActiveStay(): Boolean
+  + completeCheckOut(): Folio
+}
+
+class Guest {
+  - guestId: String
+  - fullName: String
+  - phone: String
+  - email: String
+  - idType: String
+  - idNumber: String
+  - nationality: String
+  - guestType: String
+  --
+  + validateIdentityForPolice(): Boolean
+}
+
+class Folio {
+  - folioId: String
+  - totalRoomCharge: Money
+  - totalServiceCharge: Money
+  - depositDeducted: Money
+  - discountAmount: Money
+  - balanceDue: Money
+  - status: String
+  --
+  + addCharge(service: Service, qty: Integer): FolioCharge
+  + deductDeposit(amount: Money): void
+  + recalculateTotal(): Money
+  + settle(payment: Payment): void
+}
+
+class FolioCharge {
+  - chargeId: String
+  - description: String
+  - quantity: Integer
+  - unitPrice: Money
+  - subTotal: Money
+  - chargedAt: DateTime
+  --
+  + getSubTotal(): Money
+}
+
+class Service {
+  - serviceId: String
+  - serviceCode: String
+  - name: String
+  - category: String
+  - unitPrice: Money
+  - unit: String
+  --
+  + getCurrentPrice(): Money
+}
+
+abstract class Payment {
+  # paymentId: String
+  # amount: Money
+  # paidAt: DateTime
+  # paymentType: String
+  # status: String
+  # transactionRef: String
+  --
+  + {abstract} processPayment(): Boolean
+}
+
+class CardPayment {
+  - cardBrand: String
+  - maskedCardNumber: String
+  - authCode: String
+  --
+  + processPayment(): Boolean
+}
+
+class BankTransferPayment {
+  - bankCode: String
+  - accountNumber: String
+  - qrReference: String
+  --
+  + processPayment(): Boolean
+}
+
+class CashPayment {
+  - receivedAmount: Money
+  - changeAmount: Money
+  - cashierName: String
+  --
+  + processPayment(): Boolean
+}
+
+class Invoice {
+  - invoiceId: String
+  - invoiceNumber: String
+  - issuedAt: DateTime
+  - totalAmount: Money
+  - taxAmount: Money
+  - grandTotal: Money
+  --
+  + generateFromFolio(folio: Folio): Invoice
+  + exportPdf(): File
+}
+
+' =========================================================
+' 2. QUAN HỆ, BỘI SỐ & ĐỊNH HƯỚNG BỐ CỤC PHẲNG
+' =========================================================
+
+' --- Cụm Thời gian & Chính sách giá (Trái & Trên) ---
+Season "1" -down-> "1" DateRange : period >
+Booking "1" -left-> "1" DateRange : period >
+Stay "1" -left-> "1" DateRange : actualPeriod >
+
+Booking "0..*" -up-> "1" RatePlan : áp dụng >
+Booking "0..*" -up-> "0..1" PromotionCode : dùng mã >
+
+' --- Cụm Phòng, Đặt phòng & Lưu trú (Trung tâm) ---
+RoomType "1" -left- "0..*" Booking : giữ chỗ theo >
+RoomType "1" -down- "1..*" Room : gồm >
+Booking "1" -down- "0..*" Stay : hiện thực thành >
+Stay "0..*" -right- "1" Room : gán phòng >
+Stay "1..*" -down- "1..*" Guest : khách lưu trú >
+
+' --- Cụm Tài chính, Dịch vụ, Thanh toán & Hóa đơn (Phải & Dưới) ---
+Stay "1" -right- "1" Folio : có hồ sơ >
+Folio "1" *-right- "0..*" FolioCharge : gồm khoản phí >
+FolioCharge "0..*" -up-> "1" Service : tham chiếu >
+Folio "1" -down- "0..1" Invoice : xuất >
+Folio "1" -down- "0..*" Payment : thanh toán qua >
+
+' --- Kế thừa đa hình Thanh toán ---
+CardPayment -up-|> Payment
+BankTransferPayment -up-|> Payment
+CashPayment -up-|> Payment
+
+' --- Gợi ý căn hàng cho bố cục gọn ---
+Room -[hidden]down- Folio
+Guest -[hidden]right- Invoice
+
+' =========================================================
+' 3. GHI CHÚ NGHIỆP VỤ TRỌNG TÂM
+' =========================================================
+note as NoteDateRange
+  <b>Khoảng nửa mở [startDate, endDate):</b>
+  • Ràng buộc: startDate < endDate
+  • overlaps(other) <=> (a1 < b2) AND (a2 < b1)
+  • Số đêm lưu trú: getNights() = endDate - startDate
+end note
+
+note as NoteEnums
+  <b>Kiểu liệt kê trạng thái (Enums):</b>
+  • <b>RoomStatus:</b> TRONG_SACH, CO_KHACH,
+    TRONG_BAN, DANG_DON, BAO_TRI
+  • <b>BookingStatus:</b> TAM_GIU, DA_XAC_NHAN,
+    DA_NHAN_PHONG, DA_TRA_PHONG,
+    DA_HUY, KHONG_DEN
+end note
+
+DateRange .. NoteDateRange
+NoteDateRange -[hidden]down- NoteEnums
+NoteEnums -[hidden]right- Guest
+
+@enduml
