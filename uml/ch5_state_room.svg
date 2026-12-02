@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="738px" preserveAspectRatio="none" style="width:1251px;height:738px;" version="1.1" viewBox="0 0 1251 738" width="1251px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="411" x="413.5" y="18.1938">SMD-01: Sơ đồ Trạng thái — Phòng vật lý (Room) (Nguyễn Hoài Quân)</text><g id="TrongSach"><rect fill="#ECFDF5" height="84.2466" rx="12.5" ry="12.5" style="stroke:#047857;stroke-width:1.5;" width="247" x="79" y="195.4487"/><line style="stroke:#047857;stroke-width:1.5;" x1="79" x2="326" y1="232.3975" y2="232.3975"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="70" x="167.5" y="218.6426">Trống sạch</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="139" x="90" y="253.7153">Mã trạng thái: TRONG_SACH</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="215" x="90" y="266.3643">entry / Mở khóa gán Stay (isAvailable = true)</text></g><g id="CoKhach"><rect fill="#EFF6FF" height="84.2466" rx="12.5" ry="12.5" style="stroke:#1D4ED8;stroke-width:1.5;" width="272" x="641.5" y="195.4487"/><line style="stroke:#1D4ED8;stroke-width:1.5;" x1="641.5" x2="913.5" y1="232.3975" y2="232.3975"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="59" x="748" y="218.6426">Có khách</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="125" x="652.5" y="253.7153">Mã trạng thái: CO_KHACH</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="240" x="652.5" y="266.3643">entry / Khóa gán Stay mới; liên kết phòng với Stay</text></g><g id="BaoTri"><rect fill="#F1F5F9" height="96.8955" rx="12.5" ry="12.5" style="stroke:#475569;stroke-width:1.5;" width="227" x="259" y="421.9487"/><line style="stroke:#475569;stroke-width:1.5;" x1="259" x2="486" y1="458.8975" y2="458.8975"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="42" x="351.5" y="445.1426">Bảo trì</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="112" x="270" y="480.2153">Mã trạng thái: BAO_TRI</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="177" x="270" y="492.8643">entry / Loại khỏi quỹ phòng khả dụng</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="195" x="270" y="505.5132">do / Kỹ thuật kiểm tra &amp; khắc phục sự cố</text></g><g id="DangDon"><rect fill="#FEFCE8" height="84.2466" rx="12.5" ry="12.5" style="stroke:#B45309;stroke-width:1.5;" width="251" x="7" y="647.9487"/><line style="stroke:#B45309;stroke-width:1.5;" x1="7" x2="258" y1="684.8975" y2="684.8975"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="61" x="102" y="671.1426">Đang dọn</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="126" x="18" y="706.2153">Mã trạng thái: DANG_DON</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="219" x="18" y="718.8643">do / Dọn buồng, thay đồ vải &amp; kiểm tra Minibar</text></g><g id="TrongBan"><rect fill="#FFF7ED" height="84.2466" rx="12.5" ry="12.5" style="stroke:#C2410C;stroke-width:1.5;" width="284" x="480.5" y="647.9487"/><line style="stroke:#C2410C;stroke-width:1.5;" x1="480.5" x2="764.5" y1="684.8975" y2="684.8975"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="590" y="671.1426">Trống bẩn</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="132" x="491.5" y="706.2153">Mã trạng thái: TRONG_BAN</text><text fill="#334155" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="252" x="491.5" y="718.8643">entry / Đưa vào danh sách chờ dọn (Housekeeping)</text></g><ellipse cx="321.5" cy="42.9487" fill="#0F172A" rx="10" ry="10" style="stroke:none;stroke-width:1.0;"/><ellipse cx="83.5" cy="42.9487" fill="none" rx="10" ry="10" style="stroke:#0F172A;stroke-width:1.0;"/><ellipse cx="84" cy="43.4487" fill="#0F172A" rx="6" ry="6" style="stroke:none;stroke-width:1.0;"/><path d="M1009,185.9487 L1009,233.4487 L913.83,237.4487 L1009,241.4487 L1009,288.4912 A4,4 0 0 0 1013,292.4912 L1240,292.4912 A4,4 0 0 0 1244,288.4912 L1244,191.9487 L1234,181.9487 L1013,181.9487 A4,4 0 0 0 1009,185.9487 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><path d="M1234,181.9487 L1234,189.9487 A2,2 0 0 0 1236,191.9487 L1244,191.9487 L1234,181.9487 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><text fill="#78350F" font-family="Arial" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="190" x="1021" y="203.2666">Quy tắc BR-11 &amp; Ngoại lệ UC-07 (3c):</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="174" x="1021" y="215.9155">Không cho phép chuyển trực tiếp từ</text><text fill="#78350F" font-family="Arial" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="51" x="1021" y="228.5645">Có khách</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="24" x="1075" y="228.5645">sang</text><text fill="#78350F" font-family="Arial" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="35" x="1102" y="228.5645">Bảo trì</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="3" x="1137" y="228.5645">.</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="167" x="1021" y="241.2134">Nếu phòng đang có khách bị hỏng,</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="101" x="1021" y="253.8623">Lễ tân phải thực hiện</text><text fill="#78350F" font-family="Arial" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="98" x="1125" y="253.8623">Đổi phòng (UC-04)</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="97" x="1021" y="266.5112">để đưa phòng cũ về</text><text fill="#78350F" font-family="Arial" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="56" x="1121" y="266.5112">Trống bẩn</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="109" x="1021" y="279.1602">trước khi chuyển sang</text><text fill="#78350F" font-family="Arial" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="35" x="1133" y="279.1602">Bảo trì</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="3" x="1168" y="279.1602">.</text><!--MD5=[b170c932be410032e836d2083b09c8c4]
+link *start to TrongSach--><path d="M316.69,51.7287 C302.45,74.7687 259.72,143.8887 230.77,190.7287 " fill="none" id="*start-to-TrongSach" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="228.01,195.1887,236.1418,189.6324,230.6369,190.9344,229.3348,185.4294,228.01,195.1887" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="77" x="300" y="115.2666">Tạo phòng mới /</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="90" x="293.5" y="127.9155">Đưa vào vận hành</text><!--MD5=[663364ac95d4aa5a1b49f3a430d79d04]
+reverse link *end to TrongSach--><path d="M84.52,58.3787 C86.38,77.4287 91.52,111.5187 105.5,136.9487 C117.41,158.6187 135.33,178.8887 152.54,195.3987 " fill="none" id="*end-backto-TrongSach" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="84.04,52.9787,80.8543,62.2981,84.4836,57.959,88.8228,61.5883,84.04,52.9787" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="124" x="112.5" y="121.7666">Ngừng khai thác vĩnh viễn</text><!--MD5=[9536dd82c21085c7e33dcde9aaa45051]
+link TrongSach to CoKhach--><path d="M326.21,237.4487 C417.32,237.4487 541.38,237.4487 636.37,237.4487 " fill="none" id="TrongSach-to-CoKhach" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="641.44,237.4487,632.44,233.4487,636.44,237.4487,632.44,241.4487,641.44,237.4487" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="144" x="411.75" y="212.7666">Khách nhận phòng (Check-in)</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="199" x="384.25" y="225.4155">hoặc Đổi sang phòng này / Gán vào Stay</text><!--MD5=[0d27e2fa6ce87b6c85accbaa9ce26d5f]
+link CoKhach to TrongBan--><path d="M773.06,279.6787 C764.37,349.2487 741.16,493.1087 688.5,602.9487 C681.7,617.1287 672.31,631.2187 662.74,643.7587 " fill="none" id="CoKhach-to-TrongBan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="659.5,647.9487,668.1782,643.2916,662.5658,643.9989,661.8585,638.3864,659.5,647.9487" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="140" x="753.5" y="468.2666">Khách trả phòng (Check-out)</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="129" x="759" y="480.9155">hoặc Đổi sang phòng khác</text><!--MD5=[c079ab5a7fa48222bd4470b7057e1b32]
+reverse link DangDon to TrongBan--><path d="M263.25,689.9487 C330.23,689.9487 411.87,689.9487 480.39,689.9487 " fill="none" id="DangDon-backto-TrongBan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="258.05,689.9487,267.05,693.9487,263.05,689.9487,267.05,685.9487,258.05,689.9487" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="114" x="312.25" y="665.2666">Nhân viên buồng phòng</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="45" x="346.75" y="677.9155">nhận dọn</text><!--MD5=[0ba17983c509e1622ac3e3a25b93774d]
+reverse link TrongSach to DangDon--><path d="M171.12,284.0187 C161.02,300.4187 150.62,319.4487 143.5,337.9487 C102.87,443.4887 115.35,580.3787 125.3,647.7687 " fill="none" id="TrongSach-backto-DangDon" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="173.95,279.4687,165.7964,284.9931,171.3064,283.7127,172.5868,289.2228,173.95,279.4687" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="71" x="129.5" y="468.2666">Hoàn tất dọn &amp;</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="70" x="130" y="480.9155">nghiệm thu đạt</text><!--MD5=[7b3a2378392169d650cafc796119e84c]
+link TrongSach to BaoTri--><path d="M242.34,279.6487 C258.35,297.0387 276.53,317.8887 291.5,337.9487 C310.22,363.0387 328.7,392.5887 343.28,417.3187 " fill="none" id="TrongSach-to-BaoTri" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="345.96,421.8787,344.8601,412.0915,343.4318,417.565,337.9582,416.1366,345.96,421.8787" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="90" x="325.5" y="361.7666">Lịch bảo trì định kỳ</text><!--MD5=[3831ca0a048d5941e8028a8fcc9348ab]
+reverse link TrongSach to BaoTri--><path d="M178.27,284.4187 C166.81,312.9987 159.04,349.4087 176.5,376.9487 C195.38,406.7387 226.72,427.1187 258.86,440.9787 " fill="none" id="TrongSach-backto-BaoTri" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="180.29,279.5487,173.154,286.3368,178.3791,284.1692,180.5467,289.3942,180.29,279.5487" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="78" x="183.5" y="355.2666">Sửa nhẹ xong &amp;</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="75" x="185" y="367.9155">đạt chuẩn ngay</text><!--MD5=[7709003be824b48da00337a44706b87f]
+reverse link BaoTri to DangDon--><path d="M254.05,503.2787 C221.4,517.1687 188.64,536.7187 165.5,563.9487 C145.66,587.2987 137.6,621.2787 134.39,647.9287 " fill="none" id="BaoTri-backto-DangDon" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="258.86,501.2687,249.0136,501.0488,254.2467,503.1969,252.0986,508.43,258.86,501.2687" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="75" x="172.5" y="581.2666">Phát hiện sự cố</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="34" x="193" y="593.9155">khi dọn</text><!--MD5=[645c8a6da8b431a9275058a3e34ee9ce]
+reverse link BaoTri to TrongBan--><path d="M466.46,521.9287 C486.23,534.4387 506.28,548.6887 523.5,563.9487 C551.36,588.6487 577.28,621.8987 595.6,647.8987 " fill="none" id="BaoTri-backto-TrongBan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="461.99,519.1187,467.4946,527.2857,466.2276,521.7726,471.7407,520.5056,461.99,519.1187" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="92" x="566.5" y="581.2666">Phát hiện hỏng hóc</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="84" x="570.5" y="593.9155">[Không có khách]</text><!--MD5=[7b152173526f4b5027ead45f1dce8ea8]
+link BaoTri to TrongBan--><path d="M348.48,518.9587 C338.53,545.9187 332.92,578.9587 350.5,602.9487 C379.79,642.9287 427.74,664.7887 475.28,676.5987 " fill="none" id="BaoTri-to-TrongBan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="#334155" points="480.18,677.7787,472.3687,671.7801,475.3194,676.6065,470.493,679.5572,480.18,677.7787" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="136" x="357.5" y="581.2666">Nghiệm thu sửa chữa xong /</text><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="53" x="399" y="593.9155">Cần dọn lại</text><!--MD5=[63069bb49300abde8493fb3d181cb1a5]
+@startuml
+title SMD-01: Sơ đồ Trạng thái — Phòng vật lý (Room) (Nguyễn Hoài Quân)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam nodesep 95
+skinparam ranksep 90
+skinparam padding 6
+
+hide empty description
+hide stereotype
+
+skinparam state {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #334155
+  AttributeFontSize 11
+  StartColor #0F172A
+  EndColor #0F172A
+  BackgroundColor<<TrongSach>> #ECFDF5
+  BorderColor<<TrongSach>> #047857
+  BackgroundColor<<CoKhach>> #EFF6FF
+  BorderColor<<CoKhach>> #1D4ED8
+  BackgroundColor<<TrongBan>> #FFF7ED
+  BorderColor<<TrongBan>> #C2410C
+  BackgroundColor<<DangDon>> #FEFCE8
+  BorderColor<<DangDon>> #B45309
+  BackgroundColor<<BaoTri>> #F1F5F9
+  BorderColor<<BaoTri>> #475569
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+state "Trống sạch" as TrongSach <<TrongSach>>
+TrongSach : Mã trạng thái: TRONG_SACH
+TrongSach : entry / Mở khóa gán Stay (isAvailable = true)
+
+state "Có khách" as CoKhach <<CoKhach>>
+CoKhach : Mã trạng thái: CO_KHACH
+CoKhach : entry / Khóa gán Stay mới; liên kết phòng với Stay
+
+state "Bảo trì" as BaoTri <<BaoTri>>
+BaoTri : Mã trạng thái: BAO_TRI
+BaoTri : entry / Loại khỏi quỹ phòng khả dụng
+BaoTri : do / Kỹ thuật kiểm tra & khắc phục sự cố
+
+state "Đang dọn" as DangDon <<DangDon>>
+DangDon : Mã trạng thái: DANG_DON
+DangDon : do / Dọn buồng, thay đồ vải & kiểm tra Minibar
+
+state "Trống bẩn" as TrongBan <<TrongBan>>
+TrongBan : Mã trạng thái: TRONG_BAN
+TrongBan : entry / Đưa vào danh sách chờ dọn (Housekeeping)
+
+' - - - - Khởi tạo & Ngừng khai thác - - - -
+[*] -down-> TrongSach : Tạo phòng mới /\nĐưa vào vận hành
+TrongSach -up-> [*] : Ngừng khai thác vĩnh viễn
+
+' - - - - Luồng nghiệp vụ chính (BR-11) - - - -
+TrongSach -right-> CoKhach : Khách nhận phòng (Check-in)\nhoặc Đổi sang phòng này / Gán vào Stay
+CoKhach -down-> TrongBan : Khách trả phòng (Check-out)\nhoặc Đổi sang phòng khác
+TrongBan -left-> DangDon : Nhân viên buồng phòng\nnhận dọn
+DangDon -up-> TrongSach : Hoàn tất dọn &\nnghiệm thu đạt
+
+' - - - - Nhánh Bảo trì (ở tầng giữa để tách luồng) - - - -
+TrongSach -down-> BaoTri : Lịch bảo trì định kỳ
+BaoTri -up-> TrongSach : Sửa nhẹ xong &\nđạt chuẩn ngay
+
+DangDon -up-> BaoTri : Phát hiện sự cố\nkhi dọn
+
+TrongBan -up-> BaoTri : Phát hiện hỏng hóc\n[Không có khách]
+BaoTri -down-> TrongBan : Nghiệm thu sửa chữa xong /\nCần dọn lại
+
+note right of CoKhach
+  <b>Quy tắc BR-11 & Ngoại lệ UC-07 (3c):</b>
+  Không cho phép chuyển trực tiếp từ
+  <b>Có khách</b> sang <b>Bảo trì</b>.
+  Nếu phòng đang có khách bị hỏng,
+  Lễ tân phải thực hiện <b>Đổi phòng (UC-04)</b>
+  để đưa phòng cũ về <b>Trống bẩn</b>
+  trước khi chuyển sang <b>Bảo trì</b>.
+end note
+
+@enduml
+
+@startuml
+title SMD-01: Sơ đồ Trạng thái — Phòng vật lý (Room) (Nguyễn Hoài Quân)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam nodesep 95
+skinparam ranksep 90
+skinparam padding 6
+
+hide empty description
+hide stereotype
+
+skinparam state {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #334155
+  AttributeFontSize 11
+  StartColor #0F172A
+  EndColor #0F172A
+  BackgroundColor<<TrongSach>> #ECFDF5
+  BorderColor<<TrongSach>> #047857
+  BackgroundColor<<CoKhach>> #EFF6FF
+  BorderColor<<CoKhach>> #1D4ED8
+  BackgroundColor<<TrongBan>> #FFF7ED
+  BorderColor<<TrongBan>> #C2410C
+  BackgroundColor<<DangDon>> #FEFCE8
+  BorderColor<<DangDon>> #B45309
+  BackgroundColor<<BaoTri>> #F1F5F9
+  BorderColor<<BaoTri>> #475569
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+state "Trống sạch" as TrongSach <<TrongSach>>
+TrongSach : Mã trạng thái: TRONG_SACH
+TrongSach : entry / Mở khóa gán Stay (isAvailable = true)
+
+state "Có khách" as CoKhach <<CoKhach>>
+CoKhach : Mã trạng thái: CO_KHACH
+CoKhach : entry / Khóa gán Stay mới; liên kết phòng với Stay
+
+state "Bảo trì" as BaoTri <<BaoTri>>
+BaoTri : Mã trạng thái: BAO_TRI
+BaoTri : entry / Loại khỏi quỹ phòng khả dụng
+BaoTri : do / Kỹ thuật kiểm tra & khắc phục sự cố
+
+state "Đang dọn" as DangDon <<DangDon>>
+DangDon : Mã trạng thái: DANG_DON
+DangDon : do / Dọn buồng, thay đồ vải & kiểm tra Minibar
+
+state "Trống bẩn" as TrongBan <<TrongBan>>
+TrongBan : Mã trạng thái: TRONG_BAN
+TrongBan : entry / Đưa vào danh sách chờ dọn (Housekeeping)
+
+[*] -down-> TrongSach : Tạo phòng mới /\nĐưa vào vận hành
+TrongSach -up-> [*] : Ngừng khai thác vĩnh viễn
+
+TrongSach -right-> CoKhach : Khách nhận phòng (Check-in)\nhoặc Đổi sang phòng này / Gán vào Stay
+CoKhach -down-> TrongBan : Khách trả phòng (Check-out)\nhoặc Đổi sang phòng khác
+TrongBan -left-> DangDon : Nhân viên buồng phòng\nnhận dọn
+DangDon -up-> TrongSach : Hoàn tất dọn &\nnghiệm thu đạt
+
+TrongSach -down-> BaoTri : Lịch bảo trì định kỳ
+BaoTri -up-> TrongSach : Sửa nhẹ xong &\nđạt chuẩn ngay
+
+DangDon -up-> BaoTri : Phát hiện sự cố\nkhi dọn
+
+TrongBan -up-> BaoTri : Phát hiện hỏng hóc\n[Không có khách]
+BaoTri -down-> TrongBan : Nghiệm thu sửa chữa xong /\nCần dọn lại
+
+note right of CoKhach
+  <b>Quy tắc BR-11 & Ngoại lệ UC-07 (3c):</b>
+  Không cho phép chuyển trực tiếp từ
+  <b>Có khách</b> sang <b>Bảo trì</b>.
+  Nếu phòng đang có khách bị hỏng,
+  Lễ tân phải thực hiện <b>Đổi phòng (UC-04)</b>
+  để đưa phòng cũ về <b>Trống bẩn</b>
+  trước khi chuyển sang <b>Bảo trì</b>.
+end note
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
