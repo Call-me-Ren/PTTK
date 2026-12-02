@@ -1,0 +1,211 @@
+<mxfile host="Electron" agent="SA-02-Generator">
+  <diagram id="uc-tong-quat" name="Use Case Tong Quat">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1180" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system_boundary" value="Hệ thống đặt phòng và quản lý khách sạn" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontColor=#0F172A;fontFamily=Arial;fontSize=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="320" y="30" width="990" height="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_khach_le" value="Khách lẻ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="45" y="70" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_khach_doan" value="Khách đoàn" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="45" y="200" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_khach" value="Khách" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="135" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_le_tan" value="Lễ tân" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="420" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_buong_phong" value="Nhân viên&lt;br&gt;buồng phòng" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="650" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_quan_ly" value="Quản lý" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="860" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_ke_toan" value="Kế toán" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="1020" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_cong_thanh_toan" value="Cổng thanh toán" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="160" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_ota" value="Kênh bán phòng&lt;br&gt;trực tuyến (OTA)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="330" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_cong_an" value="Hệ thống thông báo lưu trú&lt;br&gt;của cơ quan công an" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="520" width="36" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_tim_phong" value="Tìm phòng trống" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="75" width="180" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sua_huy" value="Sửa / Hủy đặt phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="145" width="195" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_tra_phong" value="Trả phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="215" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dat_phong" value="&lt;b&gt;Đặt phòng&lt;/b&gt;&lt;hr style='margin:3px 0'&gt;&lt;i&gt;&lt;font style='font-size:10px'&gt;extension points: Áp dụng khuyến mãi&lt;/font&gt;&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="280" width="260" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_doi_phong" value="Đổi phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="375" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_nhan_phong" value="Nhận phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="450" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ghi_dich_vu" value="Ghi nhận dịch vụ phát sinh" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="535" width="225" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_buong_phong" value="Cập nhật tình trạng buồng phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="615" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ho_so_khach" value="Quản lý hồ sơ khách lưu trú" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="700" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ql_loai_phong" value="Quản lý loại phòng và phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="785" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cau_hinh_gia" value="Cấu hình giá theo mùa và cuối tuần" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="870" width="255" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_bao_cao" value="Xem báo cáo công suất phòng&lt;br&gt;và doanh thu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="960" width="260" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_xuat_hoa_don" value="Xuất hóa đơn" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="1055" width="175" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_thanh_toan" value="Thanh toán" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="165" width="170" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dong_bo_ota" value="Đồng bộ đặt phòng OTA" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="255" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_khuyen_mai" value="Áp dụng mã khuyến mãi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="335" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kiem_tra_phong" value="Kiểm tra phòng trống" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="420" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_gui_luu_tru" value="Gửi thông báo lưu trú" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="515" width="205" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_tt_the" value="Thanh toán thẻ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="90" width="175" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_tien_mat" value="Tiền mặt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="165" width="155" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_chuyen_khoan" value="Chuyển khoản" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="240" width="175" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gen_khach_le" edge="1" parent="1" source="actor_khach_le" target="actor_khach" style="endArrow=block;endFill=0;endSize=10;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gen_khach_doan" edge="1" parent="1" source="actor_khach_doan" target="actor_khach" style="endArrow=block;endFill=0;endSize=10;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khach_tim" edge="1" parent="1" source="actor_khach" target="uc_tim_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khach_sua" edge="1" parent="1" source="actor_khach" target="uc_sua_huy" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khach_dat" edge="1" parent="1" source="actor_khach" target="uc_dat_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_1" edge="1" parent="1" source="actor_le_tan" target="uc_tim_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_2" edge="1" parent="1" source="actor_le_tan" target="uc_sua_huy" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_3" edge="1" parent="1" source="actor_le_tan" target="uc_tra_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_4" edge="1" parent="1" source="actor_le_tan" target="uc_dat_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_5" edge="1" parent="1" source="actor_le_tan" target="uc_doi_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_6" edge="1" parent="1" source="actor_le_tan" target="uc_nhan_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_7" edge="1" parent="1" source="actor_le_tan" target="uc_ghi_dich_vu" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_letan_8" edge="1" parent="1" source="actor_le_tan" target="uc_ho_so_khach" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bp_dichvu" edge="1" parent="1" source="actor_buong_phong" target="uc_ghi_dich_vu" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bp_trangthai" edge="1" parent="1" source="actor_buong_phong" target="uc_buong_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ql_1" edge="1" parent="1" source="actor_quan_ly" target="uc_ho_so_khach" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ql_2" edge="1" parent="1" source="actor_quan_ly" target="uc_ql_loai_phong" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ql_3" edge="1" parent="1" source="actor_quan_ly" target="uc_cau_hinh_gia" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ql_4" edge="1" parent="1" source="actor_quan_ly" target="uc_bao_cao" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_kt_baocao" edge="1" parent="1" source="actor_ke_toan" target="uc_bao_cao" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_kt_hoadon" edge="1" parent="1" source="actor_ke_toan" target="uc_xuat_hoa_don" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc_traphong_tt" edge="1" parent="1" source="uc_tra_phong" target="uc_thanh_toan" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc_datphong_tt" edge="1" parent="1" source="uc_dat_phong" target="uc_thanh_toan" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc_ota_datphong" edge="1" parent="1" source="uc_dong_bo_ota" target="uc_dat_phong" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ext_km_datphong" edge="1" parent="1" source="uc_khuyen_mai" target="uc_dat_phong" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;extend&gt;&gt;&lt;br&gt;[Khách có nhập mã khuyến mãi]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc_datphong_kt" edge="1" parent="1" source="uc_dat_phong" target="uc_kiem_tra_phong" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc_doiphong_kt" edge="1" parent="1" source="uc_doi_phong" target="uc_kiem_tra_phong" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inc_nhanphong_luutru" edge="1" parent="1" source="uc_nhan_phong" target="uc_gui_luu_tru" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gen_the" edge="1" parent="1" source="uc_tt_the" target="uc_thanh_toan" style="endArrow=block;endFill=0;endSize=10;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gen_tienmat" edge="1" parent="1" source="uc_tien_mat" target="uc_thanh_toan" style="endArrow=block;endFill=0;endSize=10;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gen_chuyenkhoan" edge="1" parent="1" source="uc_chuyen_khoan" target="uc_thanh_toan" style="endArrow=block;endFill=0;endSize=10;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ext_the" edge="1" parent="1" source="uc_tt_the" target="actor_cong_thanh_toan" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ext_chuyenkhoan" edge="1" parent="1" source="uc_chuyen_khoan" target="actor_cong_thanh_toan" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ext_ota" edge="1" parent="1" source="uc_dong_bo_ota" target="actor_ota" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ext_congan" edge="1" parent="1" source="uc_gui_luu_tru" target="actor_cong_an" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
