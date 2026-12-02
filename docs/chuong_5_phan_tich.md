@@ -1,3 +1,49 @@
+# CHƯƠNG 5. PHÂN TÍCH
+
+---
+
+## 5.1. Sơ đồ Lớp Mức Phân tích (Analysis Class Diagram)
+
+Sơ đồ Lớp Mức Phân tích mô hình hóa cấu trúc tĩnh của miền nghiệp vụ **Đặt phòng và Quản lý Khách sạn**, phản ánh đầy đủ các thực thể cốt lõi, đối tượng giá trị (`Value Object`), thuộc tính, phương thức nghiệp vụ, bội số liên kết (`Multiplicity`) và quan hệ kế thừa/cấu thành.
+
+![Sơ đồ Lớp Mức Phân tích (Analysis Class Diagram)](../uml/ch5_class_analysis.png)
+
+### 5.1.1. Tổng quan 17 lớp miền nghiệp vụ và 2 kiểu liệt kê trạng thái
+
+Mô hình phân tích gồm **17 lớp miền** (trong đó có **14 lớp thực thể / đối tượng giá trị cốt lõi** và **3 lớp con** kế thừa từ lớp trừu tượng `Payment`) cùng **2 kiểu liệt kê (`Enumeration`)**:
+
+1. **Nhóm Định giá, Khuyến mãi & Thời gian (4 lớp):**
+   - `DateRange` *(Value Object)*: Biểu diễn khoảng ngày nửa mở $[a, b)$ theo mẫu **Range** của Martin Fowler (`includes()`, `overlaps()`, `getNights()`).
+   - `Season`: Quản lý mùa giá (Cao điểm, Bình thường, Thấp điểm) gắn với `DateRange` (`period`).
+   - `RatePlan`: Chính sách giá theo loại gói (Giá tiêu chuẩn, Không hoàn hủy), hệ số cuối tuần (`weekendMultiplier`) và tỷ lệ đặt cọc (`depositPercent`).
+   - `PromotionCode`: Mã khuyến mãi áp dụng có điều kiện (`<<extend>>` tại `UC-01`), kiểm tra thời hạn `validPeriod`, số lượt dùng và giá trị tối thiểu.
+2. **Nhóm Quỹ phòng & Đặt giữ chỗ / Lưu trú (5 lớp):**
+   - `RoomType`: Hạng phòng (`Standard`, `Superior`, `Deluxe`, `Family Suite`), nắm tổng quỹ phòng hoạt động (`totalActiveRooms`), giá cơ bản (`basePrice`) và tính phòng trống (`getAvailableCount()`).
+   - `Room`: Phòng vật lý cụ thể (`roomNumber`, `floor`), mang trạng thái buồng thực tế (`RoomStatus`) và kiểm tra sẵn sàng gán lưu trú (`isAvailable()`).
+   - `Booking`: Đơn đặt phòng giữ chỗ theo `RoomType`, `roomQuantity` và `DateRange` (`period`), mang trạng thái `BookingStatus` và thời hạn giữ chỗ `holdExpiresAt` (15 phút).
+   - `Stay`: Lượt lưu trú thực tế tại một `Room` cụ thể từ Check-in đến Check-out, lưu `actualPeriod`, `checkInTime`, `checkOutTime` và trạng thái thông báo lưu trú (`residenceDeclared`).
+   - `Guest`: Hồ sơ khách đặt phòng và từng khách thực tế lưu trú tại phòng (CCCD/Hộ chiếu, quốc tịch) phục vụ khai báo lưu trú theo Luật Cư trú.
+3. **Nhóm Tài chính, Dịch vụ & Thanh toán (8 lớp):**
+   - `Folio`: Hồ sơ công nợ của một lượt lưu trú `Stay`, tổng hợp tiền phòng, dịch vụ, tiền cọc đã khấu trừ, giảm giá và số dư `balanceDue`.
+   - `FolioCharge`: Từng dòng khoản mục phí phát sinh trong `Folio` (quan hệ **Composition** `Folio 1 *-- 0..* FolioCharge`), đóng băng đơn giá `unitPrice` tại thời điểm ghi nhận.
+   - `Service`: Danh mục dịch vụ phụ trợ (Minibar, Giặt là, Nhà hàng, Spa/Khác).
+   - `Invoice`: Hóa đơn chính thức xuất từ `Folio` sau khi tất toán (`balanceDue == 0`).
+   - `Payment` *(Abstract)* và **3 lớp con tổng quát hóa**: `CardPayment` (Thanh toán thẻ), `BankTransferPayment` (Chuyển khoản / VietQR), `CashPayment` (Tiền mặt tại quầy).
+4. **Hai kiểu liệt kê trạng thái (`Enumerations`):**
+   - `RoomStatus`: `TRONG_SACH`, `CO_KHACH`, `TRONG_BAN`, `DANG_DON`, `BAO_TRI`.
+   - `BookingStatus`: `TAM_GIU`, `DA_XAC_NHAN`, `DA_NHAN_PHONG`, `DA_TRA_PHONG`, `DA_HUY`, `KHONG_DEN`.
+
+### 5.1.2. Nguyên tắc phân tách `RoomType` vs `Room` và `Booking` vs `Stay`
+
+Theo chuẩn nghiệp vụ khách sạn (`RULE.md` §2.3), mô hình phân tích tách bạch hai cặp khái niệm thường bị gộp nhầm:
+
+| Cặp khái niệm | Bản chất & Phạm vi trách nhiệm | Liên kết trong mô hình |
+| :--- | :--- | :--- |
+| **`RoomType` vs `Room`** | **`RoomType`** đại diện cho *loại/hạng phòng* dùng để niêm yết giá, tính công suất và giữ quỹ đặt phòng theo số lượng.<br>**`Room`** đại diện cho *từng phòng vật lý cụ thể* (VD: `P.301`, `P.302`) có tầng, số phòng và vòng đời dọn buồng/bảo trì độc lập. | `RoomType "1" -- "1..*" Room` *(gồm)* |
+| **`Booking` vs `Stay`** | **`Booking`** là *cam kết giữ chỗ theo `RoomType`* trong khoảng `DateRange` trước khi khách đến (chưa khóa cứng số phòng vật lý, ngoại trừ khi khách check-in).<br>**`Stay`** là *lượt lưu trú thực tế* được tạo khi khách Check-in (`UC-03`), gắn với đúng một `Room` vật lý, danh sách `Guest` lưu trú và một `Folio` công nợ. Một `Booking` đặt nhiều phòng (`Khách đoàn`) có thể hiện thực thành nhiều `Stay`. | `Booking "1" -- "0..*" Stay` *(hiện thực thành)* |
+
+---
+
 ## 5.2. Mô tả chi tiết các Lớp, Ràng buộc Nghiệp vụ & Thảo luận Thiết kế GRASP
 
 Phần này chuẩn hóa đặc tả chi tiết toàn bộ **17 lớp miền nghiệp vụ** (gồm **14 lớp thực thể / giá trị cốt lõi** và **3 lớp con kế thừa từ `Payment`**) dựa trên Sơ đồ Lớp Mức Phân tích (`uml/ch5_class_analysis.puml`) và Từ điển Miền chuẩn (`INSTRUCTION.md` §2), làm rõ cơ sở lựa chọn quan hệ **Composition**, các ràng buộc toàn vẹn nghiệp vụ và bài phân tích phân công trách nhiệm `isAvailable(range: DateRange)` theo nguyên lý **GRASP** (Craig Larman).
@@ -129,3 +175,85 @@ Từ kết quả đối chiếu 4 nguyên lý GRASP ở bảng trên, không th�
 > - Theo nguyên lý **GRASP Information Expert** (kết hợp **Low Coupling** và **High Cohesion**), trách nhiệm kiểm tra phòng trống được phân tách thành **2 cấp độ** tương ứng với hai giai đoạn nghiệp vụ:
 >   1. **Giai đoạn Đặt phòng (`Booking`):** **`RoomType.getAvailableCount(range)`** (phối hợp `AvailabilityService` để khóa dòng transaction `SELECT ... FOR UPDATE`) là Information Expert vì `RoomType` nắm giữ tổng quỹ phòng hoạt động (`totalActiveRooms`) và danh sách các `Booking` đang giữ chỗ có `period.overlaps(range)`.
 >   2. **Giai đoạn Nhận phòng / Đổi phòng (`Stay`):** **`Room.isAvailable(range)`** là Information Expert vì từng đối tượng `Room` cụ thể nắm giữ trực tiếp trạng thái buồng vật lý (`status == TRONG_SACH`) và tập hợp các lượt lưu trú `Stay` gắn với phòng đó (`actualPeriod.overlaps(range)`).
+
+---
+
+## 5.3. Sơ đồ Lớp Mức Thiết kế (Design Class Diagram)
+
+Từ Sơ đồ Lớp Mức Phân tích (Mục 5.1), mô hình được tinh chỉnh sang **Sơ đồ Lớp Mức Thiết kế** (`uml/ch5_class_design.puml`) bằng cách bổ sung kiểu dữ liệu lập trình chuẩn (`UUID`, `LocalDate`, `LocalDateTime`, `BigDecimal`, `boolean`, `int`, `byte[]`), tham số đầy đủ cho các phương thức khởi tạo/nghiệp vụ và phân tách kiến trúc thành **3 tầng rõ rệt** theo nguyên lý **Dependency Inversion (DIP)** và **GRASP Controller / Pure Fabrication / Protected Variations**.
+
+![Sơ đồ Lớp Mức Thiết kế (Design Class Diagram)](../uml/ch5_class_design.png)
+
+### 5.3.1. Phân rã chi tiết 3 tầng trong Sơ đồ Lớp Mức Thiết kế
+
+| Tầng Kiến trúc | Thành phần trong `uml/ch5_class_design.puml` | Trách nhiệm thiết kế & Quy tắc phụ thuộc |
+| :--- | :--- | :--- |
+| **1. Domain Layer** *(Tầng Nghiệp vụ lõi — Cột trái)* | - **17 lớp miền:** `DateRange`, `Season`, `RatePlan`, `PromotionCode`, `RoomType`, `Room`, `Booking`, `Stay`, `Guest`, `Folio`, `FolioCharge`, `Service`, `Payment` (`CardPayment`, `BankTransferPayment`, `CashPayment`), `Invoice`.<br>- **3 Enumerations:** `RoomStatus`, `BookingStatus`, `PaymentStatus` (`PENDING`, `SUCCEEDED`, `FAILED`, `REFUNDED`). | Chứa toàn bộ trạng thái và luật bất biến nghiệp vụ. **Không phụ thuộc** vào tầng Application hay Infrastructure, bảo đảm tính độc lập và dễ kiểm thử đơn vị (Unit Test). |
+| **2. Application / Service Layer** *(Tầng Điều phối Use Case — Cột giữa)* | - **4 Controllers (`<<Controller>>`):** `BookingController`, `StayController`, `FolioController`, `CheckOutController`.<br>- **5 Services (`<<Service>>`):** `PricingService`, `BookingService`, `StayService`, `HousekeepingService`, `FolioService`. | - **Controllers** tiếp nhận yêu cầu từ giao diện Web/Lễ tân (khớp 100% thông điệp khởi phát trong `SD-01` → `SD-06`).<br>- **Services** điều phối giao dịch (Transaction), gọi các phương thức trên Domain Layer và giao tiếp với tầng Infrastructure **chỉ thông qua Interface** (`IBookingRepository`, `IOtaChannelGateway`...). |
+| **3. Infrastructure / Integration Layer** *(Tầng Dữ liệu & Tích hợp ngoài — Cột phải)* | - **4 Repository Interfaces (`<<interface>>`):** `IBookingRepository`, `IRoomRepository`, `IStayRepository`, `IFolioRepository`.<br>- **3 Gateway Interfaces + 4 Adapters (`<<Adapter>>`):**<br>  1. `IOtaChannelGateway` $\leftarrow$ `BookingComOtaAdapter`, `AgodaOtaAdapter`<br>  2. `IResidenceDeclarationGateway` $\leftarrow$ `PoliceResidencePortalAdapter`<br>  3. `IPaymentGateway` $\leftarrow$ `VnPayGatewayAdapter` | - Các Repository chịu trách nhiệm ánh xạ ORM/SQL và thực thi khóa bi quan `lockRoomTypeForUpdate(roomTypeId)` chống bán trùng.<br>- Các Adapter cài đặt **GoF Adapter Pattern** để chuyển đổi dữ liệu giữa mô hình nội bộ và giao thức đặc thù bên ngoài. |
+
+### 5.3.2. Vai trò của 3 bộ Gateway & Adapter tại Tầng Infrastructure
+
+1. **`IOtaChannelGateway` (`BookingComOtaAdapter`, `AgodaOtaAdapter`):**
+   - Chuẩn hóa hai thao tác `syncAvailability(roomTypeId, range, count)` và `pullBookings()`.
+   - Tách biệt định dạng JSON của Booking.com (`mapOtaJsonToBooking()`) và XML của Agoda (`mapAgodaXmlToBooking()`) khỏi `BookingService`, giúp bổ sung kênh OTA mới (như Traveloka, Expedia) mà không sửa mã nguồn tầng nghiệp vụ.
+2. **`IResidenceDeclarationGateway` (`PoliceResidencePortalAdapter`):**
+   - Cung cấp hàm `declareResidence(stay, guests)` / `submitDeclaration(stay, guests)` cho `StayService` khi Lễ tân thực hiện `UC-03`.
+   - `PoliceResidencePortalAdapter` chuyển đổi đối tượng `Stay` và danh sách `Guest` thành gói tin XML chuẩn (`toPoliceXmlPayload()`) gửi tới Cổng thông báo lưu trú của Bộ Công an và trả về mã xác nhận `declarationAckCode`.
+3. **`IPaymentGateway` (`VnPayGatewayAdapter`):**
+   - Cung cấp `requestPayment(amount, transactionRef)` và `refundDeposit(transactionRef, refundAmount)` cho `BookingService` (cọc/hoàn cọc) và `FolioService` (tất toán trả phòng).
+   - `VnPayGatewayAdapter` đóng gói cơ chế ký số bảo mật `signHmacSha512(data)` và giao tiếp HTTP với Cổng thanh toán trực tuyến.
+
+---
+
+## 5.4. Hai Sơ đồ Trạng thái Độc lập (`SMD-01` & `SMD-02`)
+
+Theo quy tắc bắt buộc `RULE.md` §2.4, hệ thống **tách rời hoàn toàn** máy trạng thái của **Phòng vật lý (`Room`)** và máy trạng thái của **Đơn đặt phòng (`Booking`)** thành hai sơ đồ độc lập:
+
+> **Vì sao không được gộp trạng thái của `Room` và `Booking` làm một?**
+> 1. **Khác đối tượng quản lý:** `Booking` quản lý *quyền giữ chỗ theo `RoomType`* (tồn tại từ trước khi khách đến, có trạng thái `Tạm giữ` 15 phút và `Không đến`), trong khi `Room` quản lý *tình trạng vật lý/vệ sinh của từng phòng cụ thể* (như `P.301`).
+> 2. **Xung đột vòng đời khi Đổi phòng và Trả phòng:** Khi khách đang ở `P.301` gặp sự cố điều hòa và được **Đổi phòng (`UC-04`)** sang `P.305`, đơn `Booking` vẫn giữ nguyên trạng thái `Đã nhận phòng`, còn `P.301` chuyển `Có khách` $\rightarrow$ `Trống bẩn` $\rightarrow$ `Bảo trì` và `P.305` chuyển `Trống sạch` $\rightarrow$ `Có khách`. Tương tự, khi khách **Trả phòng (`UC-06`)**, `Booking` chuyển sang trạng thái kết thúc `Đã trả phòng`, nhưng `Room` tiếp tục vòng lặp `Trống bẩn` $\rightarrow$ `Đang dọn` $\rightarrow$ `Trống sạch` để phục vụ lượt khách kế tiếp.
+
+---
+
+### 5.4.1. `SMD-01` — Sơ đồ Trạng thái của Phòng vật lý (`Room`)
+
+![SMD-01: Sơ đồ Trạng thái — Phòng vật lý (Room)](../uml/ch5_state_room.png)
+
+#### Bảng đặc tả chuyển đổi trạng thái của `Room` (`RoomStatus`)
+
+| Trạng thái nguồn | Sự kiện (Event) | Điều kiện chặn (Guard) | Hành động (Action) | Trạng thái đích |
+| :--- | :--- | :--- | :--- | :--- |
+| `[*]` *(Khởi tạo)* | Tạo phòng mới | Phòng đủ điều kiện vận hành | Đưa vào vận hành; mở khóa gán `Stay` (`isAvailable = true`) | **`Trống sạch`** (`TRONG_SACH`) |
+| **`Trống sạch`** | Khách nhận phòng (`UC-03`) hoặc Đổi sang phòng này (`UC-04`) | `Room.isAvailable(range) == true` (`BR-11`) | Gán phòng vào `Stay`; khóa gán `Stay` mới | **`Có khách`** (`CO_KHACH`) |
+| **`Có khách`** | Khách trả phòng (`UC-06`) hoặc Đổi sang phòng khác (`UC-04`) | `Stay` đóng hoặc chuyển sang phòng mới | Giải phóng phòng khỏi `Stay` hiện tại; đưa vào danh sách chờ dọn | **`Trống bẩn`** (`TRONG_BAN`) |
+| **`Trống bẩn`** | Nhân viên buồng phòng nhận dọn (`UC-07`) | Phòng chưa được nhân viên khác nhận | Bắt đầu dọn buồng, thay đồ vải & kiểm tra Minibar | **`Đang dọn`** (`DANG_DON`) |
+| **`Đang dọn`** | Hoàn tất dọn & nghiệm thu đạt (`UC-07`) | Đạt tiêu chuẩn vệ sinh buồng phòng | Cập nhật sẵn sàng đón khách (`isAvailable = true`) | **`Trống sạch`** (`TRONG_SACH`) |
+| **`Trống sạch`** | Lịch bảo trì định kỳ (`UC-07`) | Không có `Stay` đang hoạt động | Loại khỏi quỹ phòng khả dụng; kỹ thuật kiểm tra | **`Bảo trì`** (`BAO_TRI`) |
+| **`Trống bẩn`** | Phát hiện hỏng hóc (`UC-07`) | `[Không có khách]` (`BR-11`) | Loại khỏi quỹ phòng khả dụng; ghi nhận phiếu sửa chữa | **`Bảo trì`** (`BAO_TRI`) |
+| **`Đang dọn`** | Phát hiện sự cố khi dọn (`UC-07`) | Sự cố vượt quá xử lý buồng phòng | Chuyển bộ phận kỹ thuật kiểm tra & khắc phục | **`Bảo trì`** (`BAO_TRI`) |
+| **`Bảo trì`** | Nghiệm thu sửa chữa xong — cần dọn lại | Kỹ thuật xác nhận hết lỗi | Chuyển về danh sách chờ dọn vệ sinh lại | **`Trống bẩn`** (`TRONG_BAN`) |
+| **`Bảo trì`** | Sửa nhẹ xong & đạt chuẩn ngay | Phòng sạch, không cần dọn lại | Đưa trở lại quỹ phòng sẵn sàng đón khách | **`Trống sạch`** (`TRONG_SACH`) |
+| **`Trống sạch`** | Ngừng khai thác vĩnh viễn | Không còn `Booking`/`Stay` gắn phòng | Ngừng vận hành phòng khỏi hệ thống | `[*]` *(Kết thúc)* |
+
+> [!NOTE]
+> **Quy tắc `BR-11` & Ngoại lệ `UC-07 (3c)`:** Hệ thống **nghiêm cấm** chuyển trực tiếp từ `Có khách` sang `Bảo trì`. Nếu phòng đang có khách bị hỏng hóc nghiêm trọng, Lễ tân bắt buộc thực hiện **Đổi phòng (`UC-04`)** để đưa phòng cũ về `Trống bẩn` trước khi chuyển sang `Bảo trì`.
+
+---
+
+### 5.4.2. `SMD-02` — Sơ đồ Trạng thái của Đơn đặt phòng (`Booking`)
+
+![SMD-02: Sơ đồ Trạng thái — Đơn đặt phòng (Booking)](../uml/ch5_state_booking.png)
+
+#### Bảng đặc tả chuyển đổi trạng thái của `Booking` (`BookingStatus`)
+
+| Trạng thái nguồn | Sự kiện (Event) | Điều kiện chặn (Guard) | Hành động (Action) | Trạng thái đích |
+| :--- | :--- | :--- | :--- | :--- |
+| `[*]` *(Khởi tạo)* | Tạo đơn đặt phòng (`UC-01`) | `RoomType.getAvailableCount(range) >= roomQuantity` | Giữ quỹ `RoomType` theo `DateRange` (`BR-02`); đặt hạn `holdExpiresAt = now + 15 phút` (`BR-03`) | **`Tạm giữ`** (`TAM_GIU`) |
+| **`Tạm giữ`** | Thanh toán đặt cọc thành công | Giao dịch thanh toán hợp lệ trong hạn 15 phút | `confirmDeposit()`; ghi nhận tiền cọc (30% hoặc 100% — `BR-03`) | **`Đã xác nhận`** (`DA_XAC_NHAN`) |
+| **`Tạm giữ`** | Khách hủy **hoặc** **Time Event:** `after(15 phút chưa thanh toán cọc)` | `now > holdExpiresAt` và chưa có giao dịch thành công | Giải phóng quỹ phòng `RoomType`; đồng bộ lại số lượng trống lên OTA | **`Đã hủy`** (`DA_HUY`) |
+| **`Đã xác nhận`** | Khách đến Check-in (`UC-03`) | Còn phòng vật lý `TRONG_SACH` cùng hạng | Tạo `Stay`, gán `Room` cụ thể, mở `Folio` & gửi thông báo lưu trú | **`Đã nhận phòng`** (`DA_NHAN_PHONG`) |
+| **`Đã xác nhận`** | Khách báo hủy trước giờ nhận phòng (`UC-02`) | Yêu cầu hủy hợp lệ trước thời điểm Check-in | Tính phí hủy theo bậc `BR-04` (≥7 ngày: 0%; 3–6 ngày: 50%; <3 ngày / không hoàn hủy: 100%); giải phóng quỹ phòng & đồng bộ OTA | **`Đã hủy`** (`DA_HUY`) |
+| **`Đã xác nhận`** | **Time Event:** `after(hết giờ giữ phòng 18:00 ngày đến mà khách chưa nhận phòng)` | `now > 18:00` ngày `period.startDate` và chưa Check-in (`BR-05`) | `markNoShow()`; không hoàn tiền cọc, giải phóng quỹ phòng & đồng bộ OTA | **`Không đến`** (`KHONG_DEN`) |
+| **`Đã nhận phòng`** | Khách Check-out & tất toán `Folio` (`UC-06`) | `Folio.balanceDue == 0` (`BR-12`) | Hoàn tất tất toán `Folio` & xuất hóa đơn `Invoice` | **`Đã trả phòng`** (`DA_TRA_PHONG`) |
+| **`Đã trả phòng` / `Đã hủy` / `Không đến`** | Kết thúc vòng đời đơn đặt phòng | — | Lưu trữ lịch sử phục vụ tra cứu & báo cáo doanh thu (`UC-10`) | `[*]` *(Kết thúc)* |
