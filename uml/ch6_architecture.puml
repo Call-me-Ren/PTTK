@@ -1,0 +1,350 @@
+@startuml
+title Sơ đồ Kiến trúc Tổng thể Phân tầng (Layered Architecture) — Hệ thống đặt phòng và quản lý khách sạn
+
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+skinparam packageStyle rectangle
+skinparam nodesep 24
+skinparam ranksep 40
+
+hide <<LayerPres>> stereotype
+hide <<LayerApp>> stereotype
+hide <<SubApp>> stereotype
+hide <<SubDomain>> stereotype
+hide <<SubPorts>> stereotype
+hide <<LayerInfra>> stereotype
+hide <<SubInfra>> stereotype
+hide <<UI>> stereotype
+hide <<Service>> stereotype
+hide <<DomainCard>> stereotype
+hide <<PortCard>> stereotype
+hide <<RepoBox>> stereotype
+hide <<ExternalZone>> stereotype
+hide <<ExternalSys>> stereotype
+hide <<LegendBox>> stereotype
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 13
+}
+
+skinparam rectangle<<LayerPres>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+  BorderThickness 1.8
+  FontColor #1E3A8A
+  FontSize 14
+}
+
+skinparam rectangle<<LayerApp>> {
+  BackgroundColor #F8FAFC
+  BorderColor #047857
+  BorderThickness 1.8
+  FontColor #064E3B
+  FontSize 14
+}
+
+skinparam rectangle<<SubApp>> {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  BorderThickness 1.4
+  FontColor #065F46
+  FontSize 13
+}
+
+skinparam rectangle<<SubDomain>> {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  BorderThickness 1.4
+  FontColor #78350F
+  FontSize 13
+}
+
+skinparam rectangle<<SubPorts>> {
+  BackgroundColor #F5F3FF
+  BorderColor #6D28D9
+  BorderThickness 1.4
+  FontColor #4C1D95
+  FontSize 13
+}
+
+skinparam rectangle<<LayerInfra>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+  BorderThickness 1.8
+  FontColor #312E81
+  FontSize 14
+}
+
+skinparam rectangle<<SubInfra>> {
+  BackgroundColor #F8FAFC
+  BorderColor #4338CA
+  BorderThickness 1.2
+  FontColor #1E1B4B
+  FontSize 12
+}
+
+skinparam rectangle<<UI>> {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam rectangle<<Service>> {
+  BackgroundColor #FFFFFF
+  BorderColor #047857
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam rectangle<<DomainCard>> {
+  BackgroundColor #FFFFFF
+  BorderColor #B45309
+  BorderThickness 1.2
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam rectangle<<PortCard>> {
+  BackgroundColor #FFFFFF
+  BorderColor #5B21B6
+  BorderThickness 1.2
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam rectangle<<Adapter>> {
+  BackgroundColor #FFFFFF
+  BorderColor #4338CA
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+  StereotypeFontColor #3730A3
+  StereotypeFontSize 10
+}
+
+skinparam rectangle<<RepoBox>> {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam database {
+  BackgroundColor #F1F5F9
+  BorderColor #1E293B
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam rectangle<<ExternalZone>> {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+  BorderThickness 1.6
+  FontColor #7C2D12
+  FontSize 13
+}
+
+skinparam rectangle<<ExternalSys>> {
+  BackgroundColor #FFFFFF
+  BorderColor #EA580C
+  BorderThickness 1.4
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam rectangle<<LegendBox>> {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle plain
+  FontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.25
+  FontColor #1E293B
+  FontSize 11
+}
+
+' =========================================================
+' TÁC NHÂN NGƯỜI DÙNG (END USERS)
+' =========================================================
+actor "Khách\n(Khách lẻ / Khách đoàn)" as Act_Guest
+actor "Lễ tân" as Act_Reception
+actor "Nhân viên\nbuồng phòng" as Act_Housekeeping
+actor "Quản lý & Kế toán" as Act_Manager
+
+Act_Guest -[hidden]right- Act_Reception
+Act_Reception -[hidden]right- Act_Housekeeping
+Act_Housekeeping -[hidden]right- Act_Manager
+
+' =========================================================
+' TẦNG 1: PRESENTATION LAYER
+' =========================================================
+rectangle "1. Presentation Layer (Tầng Trình diễn & Giao diện Người dùng)" as L1_Presentation <<LayerPres>> {
+  rectangle "<b>Website Đặt phòng Khách hàng</b>\n--\n• Tìm phòng trống theo DateRange [a, b)\n• Đặt phòng, áp mã khuyến mãi («extend»)\n• Thanh toán đặt cọc, sửa / hủy đơn" as P_BookingWeb <<UI>>
+  rectangle "<b>Cổng Lễ tân (Front Desk)</b>\n--\n• Sơ đồ phòng theo ngày (Room Rack)\n• Check-in, gán Room & khai báo lưu trú\n• Đổi phòng, ghi Folio, Check-out & hóa đơn" as P_FrontDesk <<UI>>
+  rectangle "<b>Bảng Buồng phòng (Housekeeping)</b>\n--\n• Danh sách phòng cần dọn / bảo trì\n• Cập nhật: Trống bẩn → Đang dọn → Trống sạch\n• Báo sự cố bảo trì & tiêu thụ Minibar" as P_Housekeeping <<UI>>
+  rectangle "<b>Cổng Quản trị & Báo cáo</b>\n--\n• Cấu hình Season, RatePlan, PromotionCode\n• Quản lý RoomType, Room, Service, Guest\n• Báo cáo công suất phòng & doanh thu" as P_AdminReport <<UI>>
+
+  P_BookingWeb -[hidden]right- P_FrontDesk
+  P_FrontDesk -[hidden]right- P_Housekeeping
+  P_Housekeeping -[hidden]right- P_AdminReport
+}
+
+' =========================================================
+' TẦNG 2: APPLICATION & DOMAIN LAYER
+' =========================================================
+rectangle "2. Application & Domain Layer (Tầng Ứng dụng & Miền Nghiệp vụ)" as L2_AppDomain <<LayerApp>> {
+
+  rectangle "2.1. Application Services & REST Controllers (Điều phối Ca sử dụng & RBAC)" as L2A_Application <<SubApp>> {
+    rectangle "<b>BookingService</b>\n<size:10><i>(BookingController)</i></size>\n--\n• searchAvailable()\n• createBooking()\n• processDeposit()\n• cancelBooking()\n• scanExpiredAndNoShowBookings()" as S_Booking <<Service>>
+    rectangle "<b>FolioService</b>\n<size:10><i>(FolioController / CheckOutController)</i></size>\n--\n• previewServiceCharge()\n• addServiceCharge()\n• loadCheckOutSummary()\n• processCheckOut()" as S_Folio <<Service>>
+    rectangle "<b>StayService</b>\n<size:10><i>(StayController)</i></size>\n--\n• findBookingForCheckIn()\n• checkIn()\n• changeRoom()\n• declareResidence()" as S_Stay <<Service>>
+    rectangle "<b>HousekeepingService</b>\n<size:10><i>(API Điều phối Buồng phòng)</i></size>\n--\n• listRoomsByStatus()\n• startCleaning()\n• completeCleaning()\n• reportMaintenance()\n• completeMaintenance()" as S_Housekeeping <<Service>>
+    rectangle "<b>PricingService</b>\n<size:10><i>(API Cấu hình Giá & Báo cáo)</i></size>\n--\n• calculateStayPrice()\n• saveSeason()\n• saveRatePlan()\n• getOccupancyReport()" as S_Pricing <<Service>>
+
+    S_Booking -[hidden]right- S_Folio
+    S_Folio -[hidden]right- S_Stay
+    S_Stay -[hidden]right- S_Housekeeping
+    S_Housekeeping -[hidden]right- S_Pricing
+  }
+
+  rectangle "2.2. Domain Model (Thực thể Miền, Value Objects & Quy tắc Nghiệp vụ)" as L2B_Domain <<SubDomain>> {
+    rectangle "<b>Cụm Đặt phòng & Khoảng ngày</b>\n--\n• <b>DateRange</b> «ValueObject»\n  <size:10>includes(), overlaps(), getNights()</size>\n• <b>RoomType</b> <size:10>(getAvailableCount())</size>\n• <b>Booking</b> <size:10>(BookingStatus)</size>\n• <b>PromotionCode</b> <size:10>(isValid())</size>" as D_BookingGroup <<DomainCard>>
+    rectangle "<b>Cụm Công nợ & Thanh toán</b>\n--\n• <b>Folio</b> *-- <b>FolioCharge</b>\n• <b>Service</b> <size:10>(Minibar, Giặt là, Nhà hàng)</size>\n• <b>Payment</b> <size:10>(Card / BankTransfer / Cash)</size>\n• <b>Invoice</b> <size:10>(generateFromFolio())</size>" as D_BillingGroup <<DomainCard>>
+    rectangle "<b>Cụm Lưu trú & Buồng phòng</b>\n--\n• <b>Stay</b> <size:10>(assignRoom(), changeRoom())</size>\n• <b>Room</b> <size:10>(isAvailable(), RoomStatus:</size>\n  <size:10>TRONG_SACH, CO_KHACH, TRONG_BAN,</size>\n  <size:10>DANG_DON, BAO_TRI)</size>\n• <b>Guest</b> <size:10>(validateIdentityForPolice())</size>" as D_StayRoomGroup <<DomainCard>>
+    rectangle "<b>Cụm Chính sách Giá & Mùa</b>\n--\n• <b>Season</b> <size:10>(period: DateRange,</size>\n  <size:10>priceMultiplier)</size>\n• <b>RatePlan</b> <size:10>(getNightlyRate(),</size>\n  <size:10>weekendMultiplier, depositPercent)</size>" as D_PricingGroup <<DomainCard>>
+
+    D_BookingGroup -[hidden]right- D_BillingGroup
+    D_BillingGroup -[hidden]right- D_StayRoomGroup
+    D_StayRoomGroup -[hidden]right- D_PricingGroup
+  }
+
+  rectangle "2.3. Domain & Integration Interfaces (Dependency Inversion Ports)" as L2C_Ports <<SubPorts>> {
+    rectangle "<b>Repository Interfaces (Cổng Dữ liệu Nội bộ)</b>\n--\n• <b>IBookingRepository</b> <size:10>(lockRoomTypeForUpdate(), countOverlappingBookings())</size>\n• <b>IRoomRepository</b> <size:10>(findAvailableRooms(), findByStatus())</size>\n• <b>IStayRepository</b> <size:10>(findOverlappingStays(), findActiveStayByRoomId())</size>\n• <b>IFolioRepository</b> <size:10>(findByStayId(), saveInvoice())</size>" as I_Repos <<PortCard>>
+    rectangle "<b>Gateway Interfaces (Adapter Ports — Protected Variations)</b>\n--\n• <b>IOtaChannelGateway</b> <size:10>(syncAvailability(), pullBookings())</size>\n• <b>IResidenceDeclarationGateway</b> <size:10>(submitDeclaration(), declareResidence())</size>\n• <b>IPaymentGateway</b> <size:10>(requestPayment(), refundDeposit())</size>" as I_Gateways <<PortCard>>
+
+    I_Repos -[hidden]right- I_Gateways
+  }
+
+  L2A_Application -[hidden]down- L2B_Domain
+  L2B_Domain -[hidden]down- L2C_Ports
+}
+
+' =========================================================
+' TẦNG 3: INFRASTRUCTURE & INTEGRATION LAYER
+' =========================================================
+rectangle "3. Infrastructure & Integration Layer (Tầng Hạ tầng Dữ liệu & Tích hợp Ngoài)" as L3_Infra <<LayerInfra>> {
+
+  rectangle "Persistence & Concurrency Control (Lưu trữ & Chống bán trùng)" as Inf_Persistence <<SubInfra>> {
+    rectangle "<b>Repositories Implementation</b>\n--\n• BookingRepository, RoomRepository, StayRepository, FolioRepository\n• Quản lý ACID Transaction & Pessimistic Locking" as R_Impls <<RepoBox>>
+    database "<b>PostgreSQL Database (14 bảng chuẩn hóa)</b>\n--\n• <b>Chống bán trùng Booking:</b> SELECT ... FOR UPDATE trên <b>room_types</b>\n  (tuần tự hóa yêu cầu đồng thời từ Website, OTA và Lễ tân)\n• <b>Chống chồng lấn phòng vật lý (stays):</b> EXCLUDE USING gist\n  (room_id WITH =, daterange(check_in_date, check_out_date, '[)') WITH &&)\n• <b>Điều kiện khoảng ngày nửa mở [a, b):</b> a1 < b2 AND a2 < b1" as DB_Postgres
+
+    R_Impls -down-> DB_Postgres : JDBC / SQL\n(ACID Transaction)
+  }
+
+  rectangle "External Integration Adapters (Mẫu Thiết kế GoF Adapter)" as Inf_Adapters <<SubInfra>> {
+    rectangle "<b>BookingComOtaAdapter</b>\n<b>AgodaOtaAdapter</b>\n--\n• Triển khai <i>IOtaChannelGateway</i>\n• Đồng bộ quỹ phòng & kéo\n  đơn đặt phòng từ OTA" as A_Ota <<Adapter>>
+    rectangle "<b>PoliceResidencePortalAdapter</b>\n--\n• Triển khai <i>IResidenceDeclarationGateway</i>\n• Chuyển Stay + Guest sang\n  XML/JSON Cổng lưu trú\n• Kiểm soát hạn 23:00 / 08:00" as A_Police <<Adapter>>
+    rectangle "<b>VnPayGatewayAdapter</b>\n--\n• Triển khai <i>IPaymentGateway</i>\n• Thanh toán Thẻ / VietQR\n  (ký số HMAC-SHA512)\n• Hoàn cọc khi hủy hợp lệ" as A_Payment <<Adapter>>
+
+    A_Ota -[hidden]right- A_Police
+    A_Police -[hidden]right- A_Payment
+  }
+
+  Inf_Persistence -[hidden]right- Inf_Adapters
+}
+
+' =========================================================
+' HÀNG DƯỚI CÙNG: GHI CHÚ KIẾN TRÚC (TRÁI) & HỆ THỐNG NGOÀI (PHẢI)
+' =========================================================
+rectangle "<b>Quy chuẩn Kiến trúc & Cơ chế Trọng tâm (NFR-01 & BR-10)</b>\n--\n• <b>Zero Double-Booking (0% trùng phòng):</b> Khóa bi quan FOR UPDATE theo\n  <i>room_type_id</i> lúc đặt chỗ + ràng buộc GiST Exclusion trên <i>stays</i> lúc gán phòng.\n• <b>Dependency Inversion & Adapter:</b> Lõi Domain & Application Services chỉ phụ\n  thuộc Interface Ports; thay đổi API OTA hay Bộ Công an không sửa mã tầng lõi.\n• <b>Thông báo lưu trú (Luật Cư trú):</b> Khách đến trước 23:00 gửi trước 23:00 cùng\n  ngày; khách đến từ 23:00 trở đi gửi trước 08:00 sáng ngày hôm sau." as L4_Notes <<LegendBox>>
+
+rectangle "Hệ thống Ngoài (External Systems)" as L4_External <<ExternalZone>> {
+  rectangle "<b>Kênh OTA</b>\n(Booking.com, Agoda)\n--\n• API quỹ phòng & Webhook" as Ext_Ota <<ExternalSys>>
+  rectangle "<b>Hệ thống thông báo lưu trú</b>\n<b>Bộ Công an</b>\n--\n• Cổng khai báo XML/JSON" as Ext_Police <<ExternalSys>>
+  rectangle "<b>Cổng thanh toán</b>\n(VNPay / VietQR / Thẻ)\n--\n• Thanh toán & Callback IPN" as Ext_Payment <<ExternalSys>>
+
+  Ext_Ota -[hidden]right- Ext_Police
+  Ext_Police -[hidden]right- Ext_Payment
+}
+
+L4_Notes -[hidden]right- L4_External
+
+' =========================================================
+' LIÊN KẾT GIỮA CÁC TẦNG (CLEAN TOP-DOWN DEPENDENCIES)
+' =========================================================
+
+' --- Người dùng -> Presentation ---
+Act_Guest -down-> P_BookingWeb : HTTPS
+Act_Reception -down-> P_FrontDesk : HTTPS
+Act_Housekeeping -down-> P_Housekeeping : HTTPS
+Act_Manager -down-> P_AdminReport : HTTPS
+
+' --- Presentation -> Application Services ---
+P_BookingWeb -down-> S_Booking : HTTPS / REST\n(JSON)
+P_FrontDesk -down-> S_Folio : REST\n(Folio / Check-out)
+P_FrontDesk -down-> S_Stay : REST\n(Check-in / Đổi phòng)
+P_Housekeeping -down-> S_Housekeeping : REST\n(Buồng phòng)
+P_AdminReport -down-> S_Pricing : REST\n(RBAC / JWT)
+
+' --- Application Services -> Domain Model ---
+S_Booking -down-> D_BookingGroup
+S_Folio -down-> D_BillingGroup
+S_Stay -down-> D_StayRoomGroup
+S_Housekeeping -down-> D_StayRoomGroup
+S_Pricing -down-> D_PricingGroup
+
+' --- Application Services -> Ports (Dependency Inversion) ---
+L2A_Application -down-> I_Repos : Truy vấn & khóa giao dịch\n(Dependency Inversion)
+L2A_Application -down-> I_Gateways : Booking / Stay / Folio\ngọi Gateway Ports (Adapter)
+
+' --- Infrastructure implements Ports ---
+R_Impls .up.|> I_Repos : <<implements>>
+A_Ota .up.|> I_Gateways : <<implements>>
+A_Police .up.|> I_Gateways : <<implements>>
+A_Payment .up.|> I_Gateways : <<implements>>
+
+' --- Neo thẳng cột tầng 3 & tầng 4 ---
+DB_Postgres -[hidden]down- L4_Notes
+
+' --- Adapters -> External Systems ---
+A_Ota <-down-> Ext_Ota : HTTPS / REST\n(XML / JSON)
+A_Police -down-> Ext_Police : HTTPS / REST\n(XML / JSON)
+A_Payment <-down-> Ext_Payment : HTTPS / REST\n(HMAC-SHA512)
+
+@enduml
