@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="580px" preserveAspectRatio="none" style="width:672px;height:580px;" version="1.1" viewBox="0 0 672 580" width="672px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="397" x="131" y="12.1938">Sơ đồ Use Case Phân rã Cụm 3 — Dịch vụ, Trả phòng &amp; Thanh toán</text><!--MD5=[b07d4ff0f0d5cb0c1e842c0375a22ec3]
+cluster Hệ thống đặt phòng và quản lý khách sạn\n(Cụm 3: Dịch vụ, Trả phòng & Thanh toán)--><rect fill="#FFFFFF" height="391" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="450" x="216" y="90.4487"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="263" x="309.5" y="104.6426">Hệ thống đặt phòng và quản lý khách sạn</text><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="265" x="308.5" y="119.5913">(Cụm 3: Dịch vụ, Trả phòng &amp; Thanh toán)</text><ellipse cx="325.5699" cy="159.5627" fill="#F8FAFC" rx="93.5699" ry="21.114" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="153" x="249.0699" y="162.2822">Ghi nhận dịch vụ phát sinh</text><ellipse cx="325.4026" cy="222.5434" fill="#F8FAFC" rx="51.9026" ry="13.5947" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="57" x="294.5614" y="225.7701">Trả phòng</text><ellipse cx="325.6142" cy="278.5716" fill="#F8FAFC" rx="61.1142" ry="14.6228" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="77" x="286.7304" y="281.3825">Xuất hóa đơn</text><ellipse cx="593.5349" cy="376.6557" fill="#F8FAFC" rx="56.5349" ry="13.707" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="64" x="558.5349" y="380.0026">Thanh toán</text><ellipse cx="325.6251" cy="391.2738" fill="#F8FAFC" rx="64.6251" ry="15.325" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="86" x="282.6251" y="393.9932">Thanh toán thẻ</text><ellipse cx="325.4393" cy="450.5366" fill="#F8FAFC" rx="63.4393" ry="15.0879" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="83" x="283.9393" y="453.2561">Chuyển khoản</text><ellipse cx="325.3492" cy="334.5212" fill="#F8FAFC" rx="46.8492" ry="13.5724" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="50" x="299.7345" y="337.3889">Tiền mặt</text><!--MD5=[87a04b683345c3cce94ac9a6e159ab2f]
+entity Receptionist--><ellipse cx="43" cy="149.4487" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M43,157.4487 L43,184.4487 M30,165.4487 L56,165.4487 M43,184.4487 L30,199.4487 M43,184.4487 L56,199.4487 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36" x="25" y="214.1426">Lễ tân</text><!--MD5=[c3a4e9a40c36868da594c44ae3d423c9]
+entity Housekeeping--><ellipse cx="43" cy="28.9487" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M43,36.9487 L43,63.9487 M30,44.9487 L56,44.9487 M43,63.9487 L30,78.9487 M43,63.9487 L56,78.9487 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="56" x="6" y="93.6426">Nhân viên</text><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="74" x="6" y="108.5913">buồng phòng</text><!--MD5=[9b296328f29138e7cc3fdc94285f2126]
+entity Accountant--><ellipse cx="43" cy="254.4487" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M43,262.4487 L43,289.4487 M30,270.4487 L56,270.4487 M43,289.4487 L30,304.4487 M43,289.4487 L56,304.4487 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="45" x="20.5" y="319.1426">Kế toán</text><!--MD5=[72a9586c6036bc828fb9ec987b717d65]
+entity PaymentGateway--><ellipse cx="593.5" cy="507.4487" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M593.5,515.4487 L593.5,542.4487 M580.5,523.4487 L606.5,523.4487 M593.5,542.4487 L580.5,557.4487 M593.5,542.4487 L606.5,557.4487 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="95" x="546" y="572.1426">Cổng thanh toán</text><!--MD5=[8b3d10bd03f564980b3b5e76c608e1e7]
+link Receptionist to UC_GhiDichVu--><path d="M61.12,177.2887 C95.14,174.9887 173.34,169.6887 235.74,165.4587 " fill="none" id="Receptionist-UC_GhiDichVu" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[d0b23fdede02c45499e0585f85f2e501]
+link Receptionist to UC_TraPhong--><path d="M61.12,181.1387 C104.06,187.8687 217.39,205.6487 280.49,215.5487 " fill="none" id="Receptionist-UC_TraPhong" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[95d4d120621cbd155bc244f7b2365ec4]
+link Housekeeping to UC_GhiDichVu--><path d="M80.1,77.5487 C129,93.9287 216.61,123.2887 272.57,142.0487 " fill="none" id="Housekeeping-UC_GhiDichVu" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="80" x="116" y="88.7666">Ghi nhận Minibar</text><!--MD5=[4d9eaf0292ef5fcf392e5ef944609d86]
+link Accountant to UC_XuatHoaDon--><path d="M65.54,283.0687 C107.62,282.3187 202.06,280.6287 264.51,279.5187 " fill="none" id="Accountant-UC_XuatHoaDon" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[50e4fae519b2a4df9173cd5e47e53159]
+link UC_TraPhong to UC_ThanhToan--><path d="M366.34,230.8387 C383.09,235.1887 402.49,241.3087 419,249.4487 C481.17,280.0887 544.42,333.0887 574.48,359.8987 " fill="none" id="UC_TraPhong-to-UC_ThanhToan" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="578.33,363.3387,574.2991,354.3525,574.6072,360.001,568.9587,360.3091,578.33,363.3387" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="46" x="455" y="266.7666">«include»</text><!--MD5=[27eb239bfa99a4a690b5a9685c6bc952]
+link UC_TTThe to UC_ThanhToan--><path d="M388.53,387.9487 C427.18,385.7687 477.15,382.9487 517.95,380.6487 " fill="none" id="UC_TTThe-to-UC_ThanhToan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="none" points="517.68,373.6587,538.04,379.5187,518.47,387.6387,517.68,373.6587" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[271612bd0faa4141e4c4555808a1244b]
+link UC_ChuyenKhoan to UC_ThanhToan--><path d="M367.19,439.1287 C412.47,426.5287 485.92,406.0987 536.58,392.0087 " fill="none" id="UC_ChuyenKhoan-to-UC_ThanhToan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="none" points="534.95,385.1987,556.09,386.5787,538.7,398.6787,534.95,385.1987" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[22ae69d7d5a8d1093cefeb83645a20c2]
+link UC_TienMat to UC_ThanhToan--><path d="M367.19,340.8687 C409.43,347.5387 476.2,358.0887 526.1,365.9687 " fill="none" id="UC_TienMat-to-UC_ThanhToan" style="stroke:#334155;stroke-width:1.0;"/><polygon fill="none" points="527.33,359.0687,546,369.1087,525.15,372.8987,527.33,359.0687" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[63a09e90936e47c0f408ad6ab0ab6b56]
+link UC_TTThe to PaymentGateway--><path d="M369.81,402.8287 C385.66,407.6887 403.49,413.9687 419,421.4487 C464.57,443.4287 512.18,475.7587 545.98,500.5487 " fill="none" id="UC_TTThe-PaymentGateway" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[2d3fe74c1a36f2e5b9df8a1cc0d3fb74]
+link UC_ChuyenKhoan to PaymentGateway--><path d="M356.23,463.6487 C381.81,474.6887 419.87,490.3687 454,501.4487 C484.19,511.2587 518.82,520.0087 545.89,526.2987 " fill="none" id="UC_ChuyenKhoan-PaymentGateway" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[817fcf6ddee631169ea295dcaf96e5e1]
+@startuml
+title Sơ đồ Use Case Phân rã Cụm 3 — Dịch vụ, Trả phòng & Thanh toán
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 28
+skinparam ranksep 70
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+' - - - - Tác nhân con người (Bên trái) - - - -
+actor "Lễ tân" as Receptionist
+actor "Nhân viên\nbuồng phòng" as Housekeeping
+actor "Kế toán" as Accountant
+
+' - - - - Ranh giới hệ thống - - - -
+rectangle "Hệ thống đặt phòng và quản lý khách sạn\n(Cụm 3: Dịch vụ, Trả phòng & Thanh toán)" {
+  usecase "Ghi nhận dịch vụ phát sinh" as UC_GhiDichVu
+  usecase "Trả phòng" as UC_TraPhong
+  usecase "Xuất hóa đơn" as UC_XuatHoaDon
+  usecase "Thanh toán" as UC_ThanhToan
+
+  usecase "Thanh toán thẻ" as UC_TTThe
+  usecase "Chuyển khoản" as UC_ChuyenKhoan
+  usecase "Tiền mặt" as UC_TienMat
+}
+
+' - - - - Tác nhân hệ thống ngoài (Bên phải) - - - -
+actor "Cổng thanh toán" as PaymentGateway
+
+' - - - - Liên kết tác nhân con người - - - -
+Receptionist - - UC_GhiDichVu
+Receptionist - - UC_TraPhong
+
+Housekeeping - - UC_GhiDichVu : "Ghi nhận Minibar"
+
+Accountant - - UC_XuatHoaDon
+
+' - - - - Quan hệ <<include>> và Tổng quát hóa - - - -
+UC_TraPhong ..> UC_ThanhToan : <<include>>
+
+UC_TTThe - -|> UC_ThanhToan
+UC_ChuyenKhoan - -|> UC_ThanhToan
+UC_TienMat - -|> UC_ThanhToan
+
+' - - - - Liên kết tác nhân hệ thống ngoài - - - -
+UC_TTThe - - PaymentGateway
+UC_ChuyenKhoan - - PaymentGateway
+
+@enduml
+
+@startuml
+title Sơ đồ Use Case Phân rã Cụm 3 — Dịch vụ, Trả phòng & Thanh toán
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 28
+skinparam ranksep 70
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+actor "Lễ tân" as Receptionist
+actor "Nhân viên\nbuồng phòng" as Housekeeping
+actor "Kế toán" as Accountant
+
+rectangle "Hệ thống đặt phòng và quản lý khách sạn\n(Cụm 3: Dịch vụ, Trả phòng & Thanh toán)" {
+  usecase "Ghi nhận dịch vụ phát sinh" as UC_GhiDichVu
+  usecase "Trả phòng" as UC_TraPhong
+  usecase "Xuất hóa đơn" as UC_XuatHoaDon
+  usecase "Thanh toán" as UC_ThanhToan
+
+  usecase "Thanh toán thẻ" as UC_TTThe
+  usecase "Chuyển khoản" as UC_ChuyenKhoan
+  usecase "Tiền mặt" as UC_TienMat
+}
+
+actor "Cổng thanh toán" as PaymentGateway
+
+Receptionist - - UC_GhiDichVu
+Receptionist - - UC_TraPhong
+
+Housekeeping - - UC_GhiDichVu : "Ghi nhận Minibar"
+
+Accountant - - UC_XuatHoaDon
+
+UC_TraPhong ..> UC_ThanhToan : <<include>>
+
+UC_TTThe - -|> UC_ThanhToan
+UC_ChuyenKhoan - -|> UC_ThanhToan
+UC_TienMat - -|> UC_ThanhToan
+
+UC_TTThe - - PaymentGateway
+UC_ChuyenKhoan - - PaymentGateway
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
