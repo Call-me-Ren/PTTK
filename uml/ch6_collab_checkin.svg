@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="513px" preserveAspectRatio="none" style="width:1483px;height:513px;" version="1.1" viewBox="0 0 1483 513" width="1483px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="563" x="453.75" y="11.2559">Sơ đồ Cộng tác (CD-02) — Nhận phòng, Gán phòng cụ thể &amp; Gửi thông báo lưu trú (Nguyễn Trí Cường)</text><!--MD5=[f9c6637e070ab792605377bad397509c]
+entity Rec--><ellipse cx="23.5" cy="171.3418" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M23.5,179.3418 L23.5,206.3418 M10.5,187.3418 L36.5,187.3418 M23.5,206.3418 L10.5,221.3418 M23.5,206.3418 L36.5,221.3418 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="35" x="6" y="235.0977">Lễ tân</text><rect fill="#EFF6FF" height="47.5977" rx="4" ry="4" style="stroke:#1D4ED8;stroke-width:1.3;" width="77" x="381" y="175.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="67" x="386" y="187.0977">«boundary»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="60" x="389.5" y="202.8965">:CheckInUI</text><line style="stroke:#1D4ED8;stroke-width:1.3;" x1="382" x2="457" y1="207.4395" y2="207.4395"/><rect fill="#ECFDF5" height="47.5977" rx="4" ry="4" style="stroke:#047857;stroke-width:1.3;" width="98" x="787.5" y="175.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="51" x="811" y="187.0977">«control»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="84" x="794.5" y="202.8965">:StayController</text><line style="stroke:#047857;stroke-width:1.3;" x1="788.5" x2="884.5" y1="207.4395" y2="207.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="77" x="1223" y="175.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="1240" y="187.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="63" x="1230" y="202.8965">bk:Booking</text><line style="stroke:#334155;stroke-width:1.3;" x1="1224" x2="1299" y1="207.4395" y2="207.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="55" x="809" y="20.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="815" y="32.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="41" x="816" y="47.8965">r:Room</text><line style="stroke:#334155;stroke-width:1.3;" x1="810" x2="863" y1="52.4395" y2="52.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="57" x="583" y="20.8418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="590" y="32.0977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="43" x="590" y="47.8965">g:Guest</text><line style="stroke:#334155;stroke-width:1.3;" x1="584" x2="639" y1="52.4395" y2="52.4395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="53" x="1264" y="343.3418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="1269" y="354.5977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="39" x="1271" y="370.3965">st:Stay</text><line style="stroke:#334155;stroke-width:1.3;" x1="1265" x2="1316" y1="374.9395" y2="374.9395"/><rect fill="#F8FAFC" height="47.5977" rx="4" ry="4" style="stroke:#334155;stroke-width:1.3;" width="53" x="781" y="343.3418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="43" x="786" y="354.5977">«entity»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="33" x="791" y="370.3965">f:Folio</text><line style="stroke:#334155;stroke-width:1.3;" x1="782" x2="833" y1="374.9395" y2="374.9395"/><rect fill="#EEF2FF" height="47.5977" rx="4" ry="4" style="stroke:#3730A3;stroke-width:1.3;" width="238" x="57.5" y="343.3418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="57" x="148" y="354.5977">«Adapter»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="224" x="64.5" y="370.3965">adapter:IResidenceDeclarationGateway</text><line style="stroke:#3730A3;stroke-width:1.3;" x1="58.5" x2="294.5" y1="374.9395" y2="374.9395"/><rect fill="#F1F5F9" height="47.5977" rx="4" ry="4" style="stroke:#475569;stroke-width:1.3;" width="92" x="618.5" y="343.3418"/><text fill="#000000" font-family="Arial" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="59" x="635" y="354.5977">«External»</text><text fill="#0F172A" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="78" x="625.5" y="370.3965">Cổng Công an</text><line style="stroke:#475569;stroke-width:1.3;" x1="619.5" x2="709.5" y1="374.9395" y2="374.9395"/><path d="M934.5,37.3418 L934.5,51.9907 A4,4 0 0 0 938.5,55.9907 L1222.5,55.9907 A4,4 0 0 0 1226.5,51.9907 L1226.5,43.3418 L1216.5,33.3418 L938.5,33.3418 A4,4 0 0 0 934.5,37.3418 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><path d="M1216.5,33.3418 L1216.5,41.3418 A2,2 0 0 0 1218.5,43.3418 L1226.5,43.3418 L1216.5,33.3418 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="271" x="940.5" y="48.6597">2.5.4: [lỗi kết nối] luuHangDoiThuLai(st, guests, deadline)</text><path d="M1153,462.8418 L1153,502.7886 A4,4 0 0 0 1157,506.7886 L1424,506.7886 A4,4 0 0 0 1428,502.7886 L1428,468.8418 L1418,458.8418 L1294.5,458.8418 L1290.5,391.5818 L1286.5,458.8418 L1157,458.8418 A4,4 0 0 0 1153,462.8418 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><path d="M1418,458.8418 L1418,466.8418 A2,2 0 0 0 1420,468.8418 L1428,468.8418 L1418,458.8418 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="135" x="1159" y="474.1597">BR-10: Hạn khai báo lưu trú:</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="231" x="1159" y="486.8086">- Nhận phòng &lt; 23:00 -&gt; trước 23:00 cùng ngày</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="254" x="1159" y="499.4575">- Nhận phòng &gt;= 23:00 -&gt; trước 08:00 sáng hôm sau</text><!--MD5=[cef543313a12d050e2f52f3dc8ff2f2f]
+link Rec to UI--><path codeLine="80" d="M41.03,199.8418 C100.68,199.8418 296.75,199.8418 380.74,199.8418 " fill="none" id="Rec-UI" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="179" x="121.5" y="156.1597">1: nhapMaDatPhong(bookingCode) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="195" x="113.5" y="168.8086">1.3: &lt;- hienThiBookingVaSoDoPhong(bk)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="268" x="77" y="181.4575">2: chonPhongVaNhapGiayTo(r, guests, checkInTime) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="239" x="91.5" y="194.1064">2.7: &lt;- xacNhanCheckIn(st, f, residenceDeclared)</text><!--MD5=[b1d06fa22b3687f0081b37ed83f36f52]
+link UI to Ctrl--><path codeLine="82" d="M458.36,199.8418 C534.58,199.8418 703.57,199.8418 787.39,199.8418 " fill="none" id="UI-Ctrl" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="211" x="517.25" y="156.1597">1.1: getBookingForCheckIn(bookingCode) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="195" x="525.25" y="168.8086">1.2: &lt;- hienThiBookingVaSoDoPhong(bk)</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="204" x="520.75" y="181.4575">2.1: checkIn(bk, r, guests, checkInTime) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="258" x="493.75" y="194.1064">2.6: &lt;- checkInThanhCong / baoPhongKhongSanSang</text><!--MD5=[09fd7b8155b0d112f388d7938ecd58f8]
+link Room to Ctrl--><path codeLine="84" d="M836.5,69.0818 C836.5,97.8318 836.5,146.5318 836.5,175.3818 " fill="none" id="Room-Ctrl" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="131" x="859.5" y="113.1597">2.1.1: isAvailable(range) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="175" x="837.5" y="125.8086">2.3.2: changeStatus(CO_KHACH) -&gt;</text><!--MD5=[9c289c051807d2ae00d3cb64a3d84773]
+link Guest to Ctrl--><path codeLine="86" d="M622.95,68.9718 C633.03,87.3118 649.25,112.5018 669.5,128.8418 C704.24,156.8718 751.82,175.3418 787.31,186.2418 " fill="none" id="Guest-Ctrl" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="128" x="680.5" y="113.1597">2.2: *[for each g in guests]</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="136" x="682.5" y="125.8086">validateIdentityForPolice() -&gt;</text><!--MD5=[700fe2334e904e9e6ae0b80bd74b265e]
+link Ctrl to BK--><path codeLine="88" d="M885.67,199.8418 C971.1,199.8418 1145.23,199.8418 1222.76,199.8418 " fill="none" id="Ctrl-BK" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="169" x="969.75" y="181.1597">1.1.1: findBooking(bookingCode) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="100" x="1004.25" y="193.8086">2.3: st = checkIn() -&gt;</text><!--MD5=[2de3bea14c644a6d93e3f0c688618bd8]
+link BK to Stay--><path codeLine="90" d="M1265.53,223.8518 C1271.06,255.3818 1280.92,311.6918 1286.46,343.2618 " fill="none" id="BK-Stay" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="195" x="1280.5" y="294.6597">2.3.1: «create» Stay(bk, checkInTime) -&gt;</text><!--MD5=[06080a103276ddd7eabc7bb7f1153788]
+link Ctrl to Stay--><path codeLine="92" d="M864.28,223.9318 C896.11,249.1218 950.81,288.6718 1004.5,309.8418 C1082.61,340.6418 1108.27,325.9018 1190.5,342.8418 C1215.48,347.9918 1243.75,354.7218 1263.85,359.6518 " fill="none" id="Ctrl-Stay" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="114" x="1073.5" y="282.1597">2.3.3: assignRoom(r) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="201" x="1030" y="294.8086">2.5.1: setDeclarationDeadline(deadline) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="250" x="1005.5" y="307.4575">2.5.3: setResidenceDeclared(declared, ackCode) -&gt;</text><!--MD5=[365f4654075a62723a660f29276dce9e]
+link Ctrl to Folio--><path codeLine="94" d="M808.57,224.0918 C795.88,236.4918 782.23,252.8818 775.5,270.8418 C766.36,295.2418 778.7,323.5918 790.61,343.0218 " fill="none" id="Ctrl-Folio" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="119" x="776.5" y="294.6597">2.4: «create» Folio(st) -&gt;</text><!--MD5=[557c4f6510290ce2c49d3b54a471841e]
+link Folio to Folio--><path codeLine="96" d="M834.18,359.5318 C866.29,353.6418 904,356.2418 904,367.3418 C904,378.4418 866.29,381.0418 834.18,375.1518 " fill="none" id="Folio-Folio" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="206" x="952.5" y="359.1597">2.4.1: deductDeposit(bk.depositAmount) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="291" x="910" y="371.8086">2.4.2: [checkInTime &lt; 14:00] addCharge(earlyCheckInFee) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="127" x="992" y="384.4575">2.4.3: recalculateTotal() -&gt;</text><!--MD5=[ecf0e29ec62dabeab2eac50a256fa737]
+link Ctrl to Adapter--><path codeLine="98" d="M787.43,213.1418 C677.57,240.6918 410.35,307.7018 268.49,343.2718 " fill="none" id="Ctrl-Adapter" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="186" x="547.5" y="294.6597">2.5.2: declareResidence(st, guests) -&gt;</text><!--MD5=[5cd0ea4f34d94168f22767a0b635f128]
+link Adapter to Police--><path codeLine="100" d="M295.57,367.3418 C399.54,367.3418 544.96,367.3418 618.3,367.3418 " fill="none" id="Adapter-Police" style="stroke:#334155;stroke-width:1.3;"/><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="205" x="354.5" y="348.6597">2.5.2.1: guiThongBaoLuuTru(st, guests) -&gt;</text><text fill="#0F172A" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="251" x="331.5" y="361.3086">2.5.2.2: &lt;- maXacNhanTiepNhan(ackCode) / Timeout</text><!--MD5=[d6c4ff47879157545a8c118be5836c85]
+link GMN47 to Ctrl--><path d="M1076.75,56.6118 C1070.12,74.1718 1054.68,108.9818 1030.5,128.8418 C988.44,163.3818 927.93,181.5818 885.71,190.6718 " fill="none" id="GMN47-Ctrl" style="stroke:#334155;stroke-width:1.3;stroke-dasharray:7.0,7.0;"/><!--MD5=[64d90e65753515b8441654af14356e03]
+@startuml
+allowmixing
+title Sơ đồ Cộng tác (CD-02) — Nhận phòng, Gán phòng cụ thể & Gửi thông báo lưu trú (Nguyễn Trí Cường)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 70
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam object<<boundary>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+skinparam object<<control>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam object<<entity>> {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam object<<Adapter>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+
+skinparam object<<External>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' - - - - Khai báo Tác nhân & Đối tượng (khớp SD-02 & Design Class Diagram) - - - -
+actor "Lễ tân" as Rec
+object ":CheckInUI" as UI <<boundary>>
+object ":StayController" as Ctrl <<control>>
+object "bk:Booking" as BK <<entity>>
+object "r:Room" as Room <<entity>>
+object "g:Guest" as Guest <<entity>>
+object "st:Stay" as Stay <<entity>>
+object "f:Folio" as Folio <<entity>>
+object "adapter:IResidenceDeclarationGateway" as Adapter <<Adapter>>
+object "Cổng Công an" as Police <<External>>
+
+' - - - - Bố cục liên kết & Thông điệp phân cấp - - - -
+Rec -right- UI : 1: nhapMaDatPhong(bookingCode) ->\n1.3: <- hienThiBookingVaSoDoPhong(bk)\n2: chonPhongVaNhapGiayTo(r, guests, checkInTime) ->\n2.7: <- xacNhanCheckIn(st, f, residenceDeclared)
+
+UI -right- Ctrl : 1.1: getBookingForCheckIn(bookingCode) ->\n1.2: <- hienThiBookingVaSoDoPhong(bk)\n2.1: checkIn(bk, r, guests, checkInTime) ->\n2.6: <- checkInThanhCong / baoPhongKhongSanSang
+
+Ctrl -up- Room : 2.1.1: isAvailable(range) ->\n2.3.2: changeStatus(CO_KHACH) ->
+
+Ctrl -up- Guest : 2.2: *[for each g in guests]\n    validateIdentityForPolice() ->
+
+Ctrl -right- BK : 1.1.1: findBooking(bookingCode) ->\n2.3: st = checkIn() ->
+
+BK -down- Stay : 2.3.1: <<create>> Stay(bk, checkInTime) ->
+
+Ctrl -down- Stay : 2.3.3: assignRoom(r) ->\n2.5.1: setDeclarationDeadline(deadline) ->\n2.5.3: setResidenceDeclared(declared, ackCode) ->
+
+Ctrl -down- Folio : 2.4: <<create>> Folio(st) ->
+
+Folio -down- Folio : 2.4.1: deductDeposit(bk.depositAmount) ->\n2.4.2: [checkInTime < 14:00] addCharge(earlyCheckInFee) ->\n2.4.3: recalculateTotal() ->
+
+Ctrl -down- Adapter : 2.5.2: declareResidence(st, guests) ->
+
+Adapter -right- Police : 2.5.2.1: guiThongBaoLuuTru(st, guests) ->\n2.5.2.2: <- maXacNhanTiepNhan(ackCode) / Timeout
+
+note top of Ctrl
+  2.5.4: [lỗi kết nối] luuHangDoiThuLai(st, guests, deadline)
+end note
+
+note bottom of Stay
+  BR-10: Hạn khai báo lưu trú:
+  - Nhận phòng < 23:00 -> trước 23:00 cùng ngày
+  - Nhận phòng >= 23:00 -> trước 08:00 sáng hôm sau
+end note
+
+@enduml
+
+@startuml
+allowmixing
+title Sơ đồ Cộng tác (CD-02) — Nhận phòng, Gán phòng cụ thể & Gửi thông báo lưu trú (Nguyễn Trí Cường)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 70
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam object<<boundary>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+skinparam object<<control>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam object<<entity>> {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam object<<Adapter>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+
+skinparam object<<External>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+actor "Lễ tân" as Rec
+object ":CheckInUI" as UI <<boundary>>
+object ":StayController" as Ctrl <<control>>
+object "bk:Booking" as BK <<entity>>
+object "r:Room" as Room <<entity>>
+object "g:Guest" as Guest <<entity>>
+object "st:Stay" as Stay <<entity>>
+object "f:Folio" as Folio <<entity>>
+object "adapter:IResidenceDeclarationGateway" as Adapter <<Adapter>>
+object "Cổng Công an" as Police <<External>>
+
+Rec -right- UI : 1: nhapMaDatPhong(bookingCode) ->\n1.3: <- hienThiBookingVaSoDoPhong(bk)\n2: chonPhongVaNhapGiayTo(r, guests, checkInTime) ->\n2.7: <- xacNhanCheckIn(st, f, residenceDeclared)
+
+UI -right- Ctrl : 1.1: getBookingForCheckIn(bookingCode) ->\n1.2: <- hienThiBookingVaSoDoPhong(bk)\n2.1: checkIn(bk, r, guests, checkInTime) ->\n2.6: <- checkInThanhCong / baoPhongKhongSanSang
+
+Ctrl -up- Room : 2.1.1: isAvailable(range) ->\n2.3.2: changeStatus(CO_KHACH) ->
+
+Ctrl -up- Guest : 2.2: *[for each g in guests]\n    validateIdentityForPolice() ->
+
+Ctrl -right- BK : 1.1.1: findBooking(bookingCode) ->\n2.3: st = checkIn() ->
+
+BK -down- Stay : 2.3.1: <<create>> Stay(bk, checkInTime) ->
+
+Ctrl -down- Stay : 2.3.3: assignRoom(r) ->\n2.5.1: setDeclarationDeadline(deadline) ->\n2.5.3: setResidenceDeclared(declared, ackCode) ->
+
+Ctrl -down- Folio : 2.4: <<create>> Folio(st) ->
+
+Folio -down- Folio : 2.4.1: deductDeposit(bk.depositAmount) ->\n2.4.2: [checkInTime < 14:00] addCharge(earlyCheckInFee) ->\n2.4.3: recalculateTotal() ->
+
+Ctrl -down- Adapter : 2.5.2: declareResidence(st, guests) ->
+
+Adapter -right- Police : 2.5.2.1: guiThongBaoLuuTru(st, guests) ->\n2.5.2.2: <- maXacNhanTiepNhan(ackCode) / Timeout
+
+note top of Ctrl
+  2.5.4: [lỗi kết nối] luuHangDoiThuLai(st, guests, deadline)
+end note
+
+note bottom of Stay
+  BR-10: Hạn khai báo lưu trú:
+  - Nhận phòng < 23:00 -> trước 23:00 cùng ngày
+  - Nhận phòng >= 23:00 -> trước 08:00 sáng hôm sau
+end note
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

@@ -1,0 +1,113 @@
+@startuml
+allowmixing
+title Sơ đồ Cộng tác (CD-02) — Nhận phòng, Gán phòng cụ thể & Gửi thông báo lưu trú (Nguyễn Trí Cường)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 70
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam object<<boundary>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+skinparam object<<control>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam object<<entity>> {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam object<<Adapter>> {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+
+skinparam object<<External>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' ---- Khai báo Tác nhân & Đối tượng (khớp SD-02 & Design Class Diagram) ----
+actor "Lễ tân" as Rec
+object ":CheckInUI" as UI <<boundary>>
+object ":StayController" as Ctrl <<control>>
+object "bk:Booking" as BK <<entity>>
+object "r:Room" as Room <<entity>>
+object "g:Guest" as Guest <<entity>>
+object "st:Stay" as Stay <<entity>>
+object "f:Folio" as Folio <<entity>>
+object "adapter:IResidenceDeclarationGateway" as Adapter <<Adapter>>
+object "Cổng Công an" as Police <<External>>
+
+' ---- Bố cục liên kết & Thông điệp phân cấp ----
+Rec -right- UI : 1: nhapMaDatPhong(bookingCode) ->\n1.3: <- hienThiBookingVaSoDoPhong(bk)\n2: chonPhongVaNhapGiayTo(r, guests, checkInTime) ->\n2.7: <- xacNhanCheckIn(st, f, residenceDeclared)
+
+UI -right- Ctrl : 1.1: getBookingForCheckIn(bookingCode) ->\n1.2: <- hienThiBookingVaSoDoPhong(bk)\n2.1: checkIn(bk, r, guests, checkInTime) ->\n2.6: <- checkInThanhCong / baoPhongKhongSanSang
+
+Ctrl -up- Room : 2.1.1: isAvailable(range) ->\n2.3.2: changeStatus(CO_KHACH) ->
+
+Ctrl -up- Guest : 2.2: *[for each g in guests]\n    validateIdentityForPolice() ->
+
+Ctrl -right- BK : 1.1.1: findBooking(bookingCode) ->\n2.3: st = checkIn() ->
+
+BK -down- Stay : 2.3.1: <<create>> Stay(bk, checkInTime) ->
+
+Ctrl -down- Stay : 2.3.3: assignRoom(r) ->\n2.5.1: setDeclarationDeadline(deadline) ->\n2.5.3: setResidenceDeclared(declared, ackCode) ->
+
+Ctrl -down- Folio : 2.4: <<create>> Folio(st) ->
+
+Folio -down- Folio : 2.4.1: deductDeposit(bk.depositAmount) ->\n2.4.2: [checkInTime < 14:00] addCharge(earlyCheckInFee) ->\n2.4.3: recalculateTotal() ->
+
+Ctrl -down- Adapter : 2.5.2: declareResidence(st, guests) ->
+
+Adapter -right- Police : 2.5.2.1: guiThongBaoLuuTru(st, guests) ->\n2.5.2.2: <- maXacNhanTiepNhan(ackCode) / Timeout
+
+note top of Ctrl
+  2.5.4: [lỗi kết nối] luuHangDoiThuLai(st, guests, deadline)
+end note
+
+note bottom of Stay
+  BR-10: Hạn khai báo lưu trú:
+  - Nhận phòng < 23:00 -> trước 23:00 cùng ngày
+  - Nhận phòng >= 23:00 -> trước 08:00 sáng hôm sau
+end note
+
+@enduml
