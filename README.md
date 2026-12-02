@@ -39,7 +39,7 @@ PTTK/
 ├── README.md                 # Trang tổng quan & điều hướng dự án Nhóm 8
 ├── YEU_CAU_DO_AN.md          # Nguyên văn 100% yêu cầu đồ án từ tài liệu giảng viên
 ├── RULE.md                   # Quy tắc bắt buộc về UML, Nghiệp vụ KS, CSDL & Demo
-├── PLAN.md                   # Kế hoạch 14 ngày từ Zero đến Final nộp bài cho 4 thành viên
+├── PLAN.md                   # Kế hoạch 14 ngày từ Zero đến Final nộp bài cho 5 thành viên
 ├── INSTRUCTION.md            # Hướng dẫn vận hành & mẫu chuẩn cho AI Agent
 ├── AGENTS.md                 # Định nghĩa 6 vai trò AI Agent chuyên trách
 ├── nhom_8_de_tai.md          # Thông tin tóm tắt Nhóm 8
@@ -60,7 +60,7 @@ PTTK/
 - [ ] **3. Báo cáo cuối kỳ hoàn chỉnh** (`docs/03_Bao_Cao_Cuoi_Ky.md` / `.docx`):
   - [ ] Chương 1: Tổng quan (Bài toán, mục tiêu, phạm vi, quy trình phát triển Lặp & Tăng trưởng)
   - [ ] Chương 3: Khảo sát hiện trạng (QloApps + Phỏng vấn lễ tân), Yêu cầu CN/PCN, Quy tắc nghiệp vụ (Thông báo lưu trú 23h/8h, Chống bán trùng), Bảng thuật ngữ
-  - [ ] Chương 4: Sơ đồ Use Case tổng quát & 4 phân rã (đủ `<<include>>`, `<<extend>>`, Tổng quát hóa + câu giải thích), 8 Đặc tả Use Case, 4 Activity Diagrams (có sơ đồ 4 làn), 6 Sequence Diagrams
+  - [ ] Chương 4: Sơ đồ Use Case tổng quát & 5 sơ đồ phân rã (đủ `<<include>>`, `<<extend>>`, Tổng quát hóa + câu giải thích), 10 Đặc tả Use Case chính, 4 Activity Diagrams (có sơ đồ 4 làn), 6 Sequence Diagrams
   - [ ] Chương 5: Sơ đồ lớp mức phân tích & thiết kế (`RoomType` 1–n `Room`, `Booking` vs `Stay`, `DateRange.includes/overlaps`, thảo luận `isAvailable(range)`), 2 Sơ đồ trạng thái độc lập (`Room`, `Booking`)
   - [ ] Chương 6: Lược đồ CSDL quan hệ & điều kiện chồng lấn $[a_1, b_1) \cap [a_2, b_2)$, Kiến trúc tổng thể, Component Diagram (có Adapter OTA & Công an), 2 Collaboration Diagrams, Deployment Diagram, 8 Màn hình giao diện (có Sơ đồ phòng theo ngày cho lễ tân)
   - [ ] Kết luận & Bảng phân công, tự đánh giá nhóm (CLO6) + Phụ lục

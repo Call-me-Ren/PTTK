@@ -10,7 +10,7 @@
 Trước khi thực hiện bất kỳ yêu cầu nào từ thành viên trong nhóm, AI Agent **bắt buộc** đọc theo thứ tự ưu tiên sau:
 1. [YEU_CAU_DO_AN.md](file:///d:/Mon_hoc_dai_hoc_sgu/PTTK/YEU_CAU_DO_AN.md) — Nguồn chân lý nguyên văn (Single Source of Truth) về mọi yêu cầu từ giảng viên.
 2. [RULE.md](file:///d:/Mon_hoc_dai_hoc_sgu/PTTK/RULE.md) — Các ràng buộc cứng về UML 2.5.1, mô hình lớp, trạng thái, công thức `DateRange` và định mức sơ đồ.
-3. [PLAN.md](file:///d:/Mon_hoc_dai_hoc_sgu/PTTK/PLAN.md) — Kế hoạch phân công 4 cụm Use Case cho 4 thành viên và tiến độ 14 ngày.
+3. [PLAN.md](file:///d:/Mon_hoc_dai_hoc_sgu/PTTK/PLAN.md) — Kế hoạch phân công 5 cụm Use Case cho 5 thành viên và tiến độ 14 ngày.
 4. [AGENTS.md](file:///d:/Mon_hoc_dai_hoc_sgu/PTTK/AGENTS.md) — Định nghĩa vai trò chuyên trách và giao thức bàn giao giữa các Agent.
 
 ---
@@ -32,14 +32,18 @@ AI Agent **không được tự ý bịa tên lớp khác** với bảng từ đ
 | `Service` | `services` | Danh mục dịch vụ phụ trợ (Minibar, Giặt là, Nhà hàng, Spa) | `serviceId`, `serviceCode`, `name`, `category`, `unitPrice`, `unit` | `getCurrentPrice(): Money` |
 | `RatePlan` | `rate_plans` | Chính sách giá (Giá tiêu chuẩn, Giá không hoàn hủy, Giá cuối tuần) | `ratePlanId`, `name`, `weekendMultiplier`, `isRefundable`, `depositPercent` | `getNightlyRate(date: Date, basePrice: Money): Money` |
 | `Season` | `seasons` | Mùa giá (Mùa cao điểm lễ/Tết, mùa thấp điểm) | `seasonId`, `name`, `period: DateRange`, `priceMultiplier` | `appliesTo(date: Date): bool` |
-| `Payment` *(Abstract)* | `payments` | Giao dịch thanh toán (Tổng quát hóa cho Thẻ, Chuyển khoản, Tiền mặt) | `paymentId`, `amount`, `paidAt`, `paymentType`, `status`, `transactionRef` | `processPayment(): bool` *(đa hình ở `CardPayment`, `BankTransferPayment`, `CashPayment`)* |
+| `Payment` *(Abstract)* | `payments` | Giao dịch thanh toán (Tổng quát hóa cho `CardPayment`, `BankTransferPayment`, `CashPayment`) | `paymentId`, `amount`, `paidAt`, `paymentType`, `status`, `transactionRef` | `processPayment(): bool` *(đa hình ở `CardPayment`, `BankTransferPayment`, `CashPayment`)* |
+| `PromotionCode` | `promotions` | Mã khuyến mãi áp dụng có điều kiện khi đặt phòng (`<<extend>>`) | `promoId`, `code`, `discountType`, `discountValue`, `validPeriod: DateRange`, `maxUsage`, `usedCount`, `minBookingAmount` | `isValid(range: DateRange, amount: Money): bool`, `calculateDiscount(amount: Money): Money` |
+| `Invoice` | `invoices` | Hóa đơn chính thức xuất cho khách hàng khi hoàn tất tất toán `Folio` | `invoiceId`, `invoiceNumber`, `issuedAt: DateTime`, `totalAmount`, `taxAmount`, `grandTotal` | `generateFromFolio(folio: Folio): Invoice`, `exportPdf(): File` |
+| `IOtaChannelGateway` *(Interface)* | *(Adapter tầng Infrastructure)* | Cổng giao tiếp OTA theo mẫu Adapter (triển khai bởi `BookingComOtaAdapter`, `AgodaOtaAdapter`) | — | `syncAvailability(roomTypeId, range: DateRange, count: int): void`, `pullBookings(): List<Booking>` |
+| `IResidenceDeclarationGateway` *(Interface)* | *(Adapter tầng Infrastructure)* | Cổng khai báo lưu trú Công an theo mẫu Adapter (triển khai bởi `PoliceResidencePortalAdapter`) | — | `submitDeclaration(stay: Stay, guests: List<Guest>): String` |
 
 ---
 
 ## 3. MẪU CHUẨN SOẠN THẢO BÁO CÁO CHO AI AGENT (TEMPLATES)
 
 ### 3.1. Mẫu Đặc tả Use Case Đầy đủ (Fully Dressed Use Case — Chương 4)
-Khi thành viên yêu cầu viết đặc tả cho bất kỳ Use Case nào trong 8 Use Case chính, AI Agent **phải** xuất đúng định dạng bảng sau:
+Khi thành viên yêu cầu viết đặc tả cho bất kỳ Use Case nào trong 10 Use Case chính, AI Agent **phải** xuất đúng định dạng bảng sau:
 
 ```markdown
 #### Đặc tả Use Case: [Mã UC] — [Tên Use Case]
@@ -104,11 +108,11 @@ skinparam packageStyle rectangle
 
 Để giúp nhóm đạt **điểm cộng tối đa** ở mục *"Mã nguồn không bắt buộc; bản demo chạy được có thể tính điểm cộng"*, khi xây dựng `demo-web/`, AI Agent tuân thủ kiến trúc sau:
 1. **Đơn giản, chạy ngay lập tức (Zero-Config / Instant Run):**
-   - Thiết kế Web App giao diện hiện đại, có sẵn dữ liệu mẫu (Seed Data) của khách sạn quy mô vừa (VD: 4 hạng phòng `Standard`, `Superior`, `Deluxe`, `Family Suite`, 20 phòng từ tầng 1 đến tầng 4, các booking mẫu, dịch vụ Minibar/Giặt là/Nhà hàng).
+   - Thiết kế Web App giao diện hiện đại, có sẵn dữ liệu mẫu (Seed Data) của khách sạn quy mô vừa (VD: 4 hạng phòng `Standard`, `Superior`, `Deluxe`, `Family Suite`, 20 phòng từ tầng 1 đến tầng 4: `101–106`, `201–206`, `301–305`, `401–403`, các booking mẫu, dịch vụ Minibar/Giặt là/Nhà hàng/Spa).
    - Có thể chạy ngay trên máy tính khi lên bảo vệ mà không phụ thuộc cấu hình server phức tạp.
 2. **Đầy đủ 8 màn hình giao diện khớp 100% với Chương 6 báo cáo:**
    - **Tab 1 (Cổng Khách hàng):** Tìm kiếm phòng trống theo khoảng ngày `DateRange` $[a, b)$ + Đặt phòng trực tuyến + Áp dụng mã khuyến mãi (`<<extend>>`) + Thanh toán đặt cọc.
-   - **Tab 2 (Lễ tân — Sơ đồ phòng theo ngày / Room Rack Calendar):** Lưới lịch trực quan theo ngày và từng số phòng (`101`..`405`), hiển thị màu sắc theo trạng thái `Trống sạch`, `Có khách`, `Trống bẩn`, `Đang dọn`, `Bảo trì`.
+   - **Tab 2 (Lễ tân — Sơ đồ phòng theo ngày / Room Rack Calendar):** Lưới lịch trực quan theo ngày và từng phòng trong 20 phòng (`101–106`, `201–206`, `301–305`, `401–403`), hiển thị màu sắc theo trạng thái `Trống sạch`, `Có khách`, `Trống bẩn`, `Đang dọn`, `Bảo trì`.
    - **Tab 3 (Lễ tân — Nhận phòng & Đổi phòng):** Nhận phòng từ `Booking` đã xác nhận, gán phòng vật lý cụ thể (`Stay`), nhập CCCD khách và bấm **"Gửi thông báo lưu trú Cổng Công an"** (hiển thị trạng thái hạn 23:00 / 08:00 sáng hôm sau).
    - **Tab 4 (Lễ tân / Dịch vụ — Ghi dịch vụ phát sinh vào Folio):** Chọn phòng đang ở, thêm dịch vụ Minibar / Giặt là / Nhà hàng vào `FolioCharge`.
    - **Tab 5 (Lễ tân / Thu ngân — Trả phòng & Thanh toán hóa đơn):** Tổng hợp tiền phòng theo mùa + dịch vụ phát sinh − tiền cọc, chọn 1 trong 3 hình thức thanh toán (`Thanh toán thẻ`, `Chuyển khoản`, `Tiền mặt`) và xuất hóa đơn.

@@ -31,7 +31,7 @@
 | **Sơ đồ Use Case** | Tổng quát + Phân rã | **1** sơ đồ tổng quát + **5** sơ đồ phân rã theo 5 cụm thành viên |
 | **Đặc tả Use Case (Fully Dressed)** | $\ge 6$ use case chính | **10** đặc tả đầy đủ (mỗi thành viên đặc tả **2** use case chính trong cụm của mình) |
 | **Sơ đồ Hoạt động (Activity Diagram)** | $\ge 3$ sơ đồ | **4** sơ đồ (1 sơ đồ tổng thể 4 làn *Nhận phòng → Trả phòng* + 3 sơ đồ nghiệp vụ) |
-| **Sơ đồ Tuần tự (Sequence Diagram)** | $\ge 5$ sơ đồ | **6** sơ đồ (3 sơ đồ bắt buộc của đề tài 8 + 3 sơ đồ mở rộng cho đủ 4 thành viên) |
+| **Sơ đồ Tuần tự (Sequence Diagram)** | $\ge 5$ sơ đồ | **6** sơ đồ (3 sơ đồ bắt buộc của đề tài 8 + 3 sơ đồ mở rộng cho 5 thành viên) |
 | **Sơ đồ Lớp (Class Diagram)** | Phân tích + Thiết kế | **1** sơ đồ lớp mức phân tích (Domain/Analysis) + **1** sơ đồ lớp mức thiết kế (Design Class + Patterns) |
 | **Sơ đồ Trạng thái (State Diagram)** | $\ge 2$ sơ đồ | **2** sơ đồ trạng thái độc lập: **`Room`** và **`Booking`** |
 | **Lược đồ CSDL quan hệ (ERD / Relational Schema)** | 1 lược đồ | **1** lược đồ CSDL quan hệ đầy đủ PK, FK, kiểu dữ liệu, ràng buộc khoảng ngày |
@@ -94,9 +94,12 @@ Sơ đồ lớp phân tích và thiết kế **bắt buộc** tuân thủ cấu 
      - `getNights(): Integer` — trả về số đêm lưu trú ($b - a$).
 4. **Các lớp bắt buộc khác trong Sơ đồ lớp:**
    - `Guest` (Khách lưu trú: thông tin CCCD/Passport để khai báo lưu trú).
+   - `PromotionCode` (Mã khuyến mãi áp dụng có điều kiện cho `Booking`).
    - `Folio` (Hồ sơ công nợ/tài khoản chi phí của lượt lưu trú `Stay`).
    - `FolioCharge` (Khoản mục phí phát sinh trong `Folio` — quan hệ **Composition** `Folio 1 *-- 0..* FolioCharge`).
-   - `Service` (Danh mục dịch vụ: Minibar, Giặt là, Nhà hàng...).
+   - `Service` (Danh mục dịch vụ: Minibar, Giặt là, Nhà hàng, Spa/Khác).
+   - `Payment` (`CardPayment`, `BankTransferPayment`, `CashPayment` — tổng quát hóa giao dịch thanh toán).
+   - `Invoice` (Hóa đơn xuất cho khách khi tất toán `Folio`).
    - `RatePlan` (Chính sách giá) & `Season` (Mùa cao điểm / thấp điểm / cuối tuần — gắn với `DateRange`).
 5. **Lập luận trách nhiệm `isAvailable(range: DateRange)` (Theo GRASP Information Expert):**
    - Phải thảo luận rõ hai cấp độ kiểm tra phòng trống:
@@ -151,7 +154,7 @@ Không được gộp trạng thái của Phòng và Đặt phòng vào làm m�
    - Tên lớp, tên thuộc tính và tên phương thức xuất hiện trong **Sequence Diagram**, **Collaboration Diagram**, **State Diagram** phải **trùng khớp 100%** với **Class Diagram** và ánh xạ đúng sang **Lược đồ CSDL**.
 2. **Quy ước ngôn ngữ trong mô hình UML:**
    - **Use Case, Activity, State Diagram:** Tên trạng thái, hành động và ca sử dụng viết bằng **Tiếng Việt có dấu chuẩn xác** theo đúng từ khóa của thầy (VD: `Đặt phòng`, `Kiểm tra phòng trống`, `Trống sạch`, `Có khách`, `Trống bẩn`, `Đang dọn`, `Bảo trì`).
-   - **Class Diagram, Sequence Diagram (tên lớp & phương thức), CSDL:** Dùng tên lớp và phương thức tiếng Anh chuẩn đúng gợi ý của thầy (`RoomType`, `Room`, `Booking`, `Stay`, `DateRange`, `includes()`, `overlaps()`, `isAvailable(range)`, `Guest`, `Folio`, `FolioCharge`, `Service`, `RatePlan`, `Season`) kèm giải thích tiếng Việt trong bảng mô tả.
+   - **Class Diagram, Sequence Diagram (tên lớp & phương thức), CSDL:** Dùng tên lớp và phương thức tiếng Anh chuẩn đúng gợi ý của thầy (`RoomType`, `Room`, `Booking`, `Stay`, `DateRange`, `includes()`, `overlaps()`, `isAvailable(range)`, `Guest`, `PromotionCode`, `Folio`, `FolioCharge`, `Service`, `RatePlan`, `Season`, `Payment`, `Invoice`, `IOtaChannelGateway`, `IResidenceDeclarationGateway`) kèm giải thích tiếng Việt trong bảng mô tả.
 3. **Quy chuẩn Web Demo (`demo-web/`):**
    - Bản Web Demo phải thể hiện trực quan **8 màn hình giao diện** đã thiết kế ở Chương 6, đặc biệt là:
      1. Màn hình khách tìm phòng trống theo `DateRange` & Đặt phòng trực tuyến (có áp mã khuyến mãi & đặt cọc).
