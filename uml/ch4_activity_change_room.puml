@@ -1,0 +1,74 @@
+@startuml
+title Sơ đồ Hoạt động AD-05 — Quy trình Đổi phòng & cập nhật trạng thái buồng phòng (Nguyễn Trí Cường)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  DiamondBackgroundColor #FEF9C3
+  DiamondBorderColor #334155
+  DiamondFontColor #0F172A
+}
+
+skinparam swimlane {
+  BorderColor #94A3B8
+  TitleBackgroundColor #F1F5F9
+  TitleFontColor #0F172A
+  TitleFontStyle bold
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+}
+
+|Khách|
+start
+:Yêu cầu đổi phòng\n(nêu lý do & hạng phòng mong muốn);
+
+|Lễ tân|
+:Tiếp nhận yêu cầu,\nkiểm tra thông tin Stay hiện tại;
+:Gọi <<include>> "Kiểm tra phòng trống"\ncho khoảng ngày lưu trú còn lại;
+
+|Hệ thống|
+:Lọc phòng trạng thái "Trống sạch"\nvà không chồng lấn lịch Stay;
+
+if (Còn phòng trống phù hợp?) then ([Hết phòng])
+  |Lễ tân|
+  :Thông báo hết phòng,\ngợi ý phương án thay thế;
+  |Khách|
+  :Tiếp nhận thông báo\ntừ chối / gợi ý;
+  stop
+else ([Còn phòng])
+  |Lễ tân|
+  :Chọn phòng mới phù hợp\nvà xác nhận với Khách;
+  if (So sánh hạng phòng?) then ([Cùng hạng])
+    |Hệ thống|
+    :Giữ nguyên đơn giá phòng\ntrên Folio hiện tại;
+  else ([Khác hạng])
+    |Hệ thống|
+    :Tính chênh lệch giá theo số đêm còn lại\nvà cập nhật điều chỉnh vào Folio;
+  endif
+  |Hệ thống|
+  :Gán phòng mới cho Stay\nvà chuyển trạng thái phòng mới -> "Có khách";
+  :Chuyển trạng thái phòng cũ -> "Trống bẩn";
+  :Gửi thông báo yêu cầu dọn phòng cũ;
+  fork
+    |Lễ tân|
+    :Cấp thẻ/chìa khóa phòng mới\nvà bàn giao cho Khách;
+    |Khách|
+    :Nhận phòng mới và tiếp tục lưu trú;
+  fork again
+    |Buồng phòng|
+    :Nhận thông báo cần dọn phòng cũ;
+    :Vệ sinh phòng cũ\n("Đang dọn" -> "Trống sạch");
+  end fork
+  stop
+endif
+@enduml
