@@ -87,6 +87,7 @@ export function bootstrapApp() {
   let simulatedNow = loadSimulatedNow();
   let activeScreenId = parseScreenIdFromHash(window.location.hash);
   let routeParams = {};
+  let preserveRouteParamsOnHashChange = false;
 
   const screenOutlet = document.getElementById('screen-outlet');
   const navContainer = document.getElementById('sidebar-nav');
@@ -262,6 +263,7 @@ export function bootstrapApp() {
       const target = SCREEN_MAP.has(screenId) ? screenId : 'screen-1';
       routeParams = params && typeof params === 'object' ? { ...params } : {};
       if (parseScreenIdFromHash(window.location.hash) !== target) {
+        preserveRouteParamsOnHashChange = true;
         window.location.hash = `#${target}`;
       } else {
         activeScreenId = target;
@@ -304,9 +306,10 @@ export function bootstrapApp() {
 
   function handleHashChange() {
     const nextScreenId = parseScreenIdFromHash(window.location.hash);
-    if (nextScreenId !== activeScreenId) {
+    if (nextScreenId !== activeScreenId && !preserveRouteParamsOnHashChange) {
       routeParams = {};
     }
+    preserveRouteParamsOnHashChange = false;
     activeScreenId = nextScreenId;
     updateActiveNav();
     renderActiveScreen();
