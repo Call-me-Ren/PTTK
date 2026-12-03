@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="SGU Hotel PMS">
+  <title>SGU Hotel — Đặt phòng Khách sạn Trực tuyến</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M8 24V10l8-4v18M24 24V14l-8-4M6 24h20' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="guest-body">
+  <div class="guest-shell">
+    <!-- Topbar Website Khách sạn -->
+    <header class="guest-topbar" id="guest-header">
+      <div class="guest-topbar-inner">
+        <div class="guest-topbar-left">
+          <a href="#book" class="guest-brand" id="guest-brand-link">
+            <span class="brand-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-4"></path>
+                <path d="M9 9v.01"></path>
+                <path d="M9 12v.01"></path>
+                <path d="M9 15v.01"></path>
+                <path d="M9 18v.01"></path>
+              </svg>
+            </span>
+            <span>
+              <span class="guest-brand-title">SGU Hotel</span>
+              <span class="guest-brand-sub">Boutique Hotel &bull; 20 Phòng</span>
+            </span>
+          </a>
+
+          <nav class="guest-nav" id="guest-topbar-nav" aria-label="Điều hướng khách hàng">
+            <a href="#book" class="guest-tab-link is-active" data-guest-tab="book">
+              Tìm &amp; Đặt phòng
+            </a>
+            <a href="#my-bookings" class="guest-tab-link" data-guest-tab="my-bookings">
+              <span>Đơn đặt phòng của tôi</span>
+              <span class="guest-tab-count" id="guest-my-bookings-count" hidden></span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="guest-topbar-right">
+          <div class="customer-auth-controls" id="header-auth-controls" aria-live="polite">
+            <button type="button" id="btn-open-login" class="btn btn-outline btn-xs">Đăng nhập</button>
+            <button type="button" id="btn-open-register" class="btn btn-primary btn-xs">Đăng ký</button>
+          </div>
+
+          <a href="/admin" class="guest-admin-link" id="link-staff-portal" title="Chuyển sang cổng Quản lý &amp; Vận hành nội bộ">
+            Cổng Nhân viên (/admin)
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner Website Khách (chỉ hiện ở tab Tìm & Đặt phòng) -->
+    <section class="guest-hero" id="guest-hero-section">
+      <div class="guest-hero-inner">
+        <div class="guest-hero-copy">
+          <span class="guest-hero-eyebrow">Đặt phòng trực tiếp &bull; Không phí ẩn</span>
+          <h1 class="guest-hero-title">Trải nghiệm lưu trú tinh tế tại SGU Hotel</h1>
+          <p class="guest-hero-subtitle">
+            20 phòng nghỉ chuẩn Boutique từ Standard đến Family Suite. Kiểm tra phòng trống theo thời gian thực, giá minh bạch từng đêm và xác nhận đặt cọc tức thì.
+          </p>
+        </div>
+        <div class="guest-hero-highlights">
+          <div class="guest-highlight-pill">Nhận phòng 14:00 &bull; Trả phòng 12:00</div>
+          <div class="guest-highlight-pill">Hoàn 100% cọc khi báo trước &ge; 7 ngày</div>
+          <div class="guest-highlight-pill">Giữ chỗ an toàn 15 phút</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nội dung Chính -->
+    <main class="guest-main" id="guest-content" tabindex="-1">
+      <div id="guest-outlet"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="guest-footer">
+      <div class="guest-footer-inner">
+        <div>
+          <strong>SGU Hotel</strong> &bull; 273 An Dương Vương, Quận 5, TP. Hồ Chí Minh &bull; Hotline: 028 3835 4409
+        </div>
+        <div class="guest-footer-links">
+          <span>Chính sách hủy phòng linh hoạt</span>
+          <span>&bull;</span>
+          <a href="/admin">Cổng Nhân viên (/admin)</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="/src/guest-app.js"></script>
+</body>
+</html>

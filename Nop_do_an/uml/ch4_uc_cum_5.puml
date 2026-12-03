@@ -1,0 +1,57 @@
+@startuml
+title Sơ đồ Use Case Phân rã Cụm 5 — Giá mùa & Báo cáo (Lê Anh Kiệt)
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 35
+skinparam ranksep 90
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+' ---- Tác nhân con người (Bên trái) ----
+actor "Quản lý" as Manager
+actor "Kế toán" as Accountant
+
+' ---- Ranh giới phân hệ ----
+rectangle "Phân hệ Giá mùa & Báo cáo (Cụm 5)" {
+  usecase "Quản lý loại phòng và phòng" as UC_QLLoaiPhong
+  usecase "Cấu hình giá theo mùa và cuối tuần" as UC_CauHinhGia
+  usecase "Xem báo cáo công suất phòng\nvà doanh thu" as UC_BaoCao
+}
+
+' ---- Liên kết tác nhân - Use Case ----
+Manager -- UC_QLLoaiPhong
+Manager -- UC_CauHinhGia
+Manager -- UC_BaoCao
+
+Accountant -- UC_BaoCao
+
+@enduml

@@ -1,0 +1,139 @@
+@startuml
+title Sơ đồ Hoạt động (AD-01) — Quy trình xuyên suốt từ Nhận phòng đến Trả phòng (Nguyễn Trí Cường)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam padding 6
+
+skinparam swimlane {
+  BorderColor #64748B
+  BorderThickness 1.5
+  TitleBackgroundColor #F1F5F9
+  TitleFontColor #0F172A
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  DiamondBackgroundColor #FFFBEB
+  DiamondBorderColor #B45309
+  DiamondFontColor #0F172A
+  StartColor #0F172A
+  EndColor #0F172A
+  BarColor #334155
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' ---- Đúng 4 swimlanes: Khách | Lễ tân | Buồng phòng | Kế toán ----
+|Khách|
+start
+:Đến quầy làm thủ tục nhận phòng\n(cung cấp mã Booking);
+
+|Lễ tân|
+:Kiểm tra Booking ("Đã xác nhận")\nvà đối chiếu giờ nhận phòng;
+
+if (Nhận sớm trước 14:00?\n(BR-06, phòng sẵn sàng)) then (   [Có])
+  :Áp dụng phụ thu Early Check-in\n(30% / 50% / 100% giá 1 đêm);
+else ([Đúng giờ >= 14:00])
+endif
+
+:Xem Sơ đồ phòng (Room Rack),\nchọn phòng vật lý "Trống sạch";
+:Tạo Stay, gán Room ("Trống sạch" → "Có khách"),\nchuyển Booking → "Đã nhận phòng" & mở Folio;
+
+|Khách|
+:Xuất trình CCCD / Hộ chiếu\ncủa các khách lưu trú;
+
+|Lễ tân|
+:Thu nhận & nhập thông tin định danh\nkhách lưu trú (Guest);
+
+if (Giờ nhận phòng thực tế? (BR-10)) then ([< 23:00])
+  :Gửi Thông báo lưu trú tới Cổng Công an\ntrước 23:00 cùng ngày;
+else ([>= 23:00])
+  :Đặt lịch & gửi Thông báo lưu trú\ntrước 08:00 sáng ngày hôm sau;
+endif
+
+:Bàn giao chìa khóa / thẻ phòng;
+
+|Khách|
+:Nhận chìa khóa & lưu trú tại phòng;
+
+' ---- Nhánh tùy chọn trong thời gian lưu trú ----
+if (Có nhu cầu đổi phòng?) then (   [Có])
+  :Yêu cầu đổi phòng tại quầy;
+  |Lễ tân|
+  :Kiểm tra phòng trống "Trống sạch"\ntheo DateRange (<<include>>);
+  :Gán phòng mới vào Stay ("Có khách"),\nchuyển phòng cũ sang "Trống bẩn";
+  |Buồng phòng|
+  :Dọn phòng cũ\n("Trống bẩn" → "Đang dọn" → "Trống sạch");
+else ([Không])
+endif
+
+|Khách|
+if (Dùng dịch vụ phát sinh?) then (   [Có])
+  :Sử dụng dịch vụ\n(Minibar, Giặt là, Nhà hàng, Spa);
+  |Lễ tân|
+  :Ghi nhận dịch vụ vào Folio\n(tạo dòng FolioCharge);
+else ([Không])
+endif
+
+' ---- Giai đoạn Trả phòng (Check-out) ----
+|Khách|
+:Báo trả phòng & bàn giao chìa khóa;
+
+|Buồng phòng|
+:Kiểm tra phòng & Minibar,\nbáo tiêu hao phát sinh (nếu có);
+
+|Lễ tân|
+:Kiểm tra giờ trả phòng, tính phụ thu\nLate Check-out nếu sau 12:00 (BR-07);
+:Tổng hợp Folio (tiền phòng theo mùa,\ndịch vụ & Minibar, phụ thu Early/Late, trừ cọc);
+
+|Khách|
+:Kiểm tra bảng kê chi phí &\nchọn hình thức thanh toán;
+
+|Kế toán|
+switch (Hình thức thanh toán?)
+case ([Thẻ])
+  :Xác nhận thu qua\nCổng thanh toán\n(CardPayment);
+case ( [Chuyển khoản])
+  :Xác nhận giao dịch\nchuyển khoản\n(BankTransferPayment);
+case ([Tiền mặt])
+  :Thu / đối soát tiền mặt\ntại quầy\n(CashPayment);
+endswitch
+
+:Tất toán Folio (balanceDue = 0 - BR-12)\n& xuất Hóa đơn (Invoice);
+
+|Lễ tân|
+:Hoàn tất Check-out (đóng Stay,\nBooking → "Đã trả phòng", Room → "Trống bẩn");
+
+fork
+  |Khách|
+  :Nhận hóa đơn & rời khách sạn;
+fork again
+  |Buồng phòng|
+  :Tiếp nhận phòng "Trống bẩn",\nchuyển sang "Đang dọn" & vệ sinh phòng;
+  :Kiểm tra đạt chuẩn & cập nhật\ntrạng thái "Trống sạch" (BR-11);
+end fork
+
+|Lễ tân|
+stop
+
+@enduml

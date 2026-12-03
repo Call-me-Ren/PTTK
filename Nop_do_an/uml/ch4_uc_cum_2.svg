@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="246px" preserveAspectRatio="none" style="width:1046px;height:246px;" version="1.1" viewBox="0 0 1046 246" width="1046px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="424" x="304.5" y="12.1938">Sơ đồ Use Case Phân rã Cụm 2 — Nghiệp vụ Lễ tân (Nguyễn Trí Cường)</text><!--MD5=[f86e96e31dcb24751683b7839858ddf1]
+cluster Hệ thống đặt phòng và quản lý khách sạn--><rect fill="#FFFFFF" height="219" rx="4" ry="4" style="stroke:#334155;stroke-width:1.5;" width="642" x="103" y="21.9487"/><text fill="#0F172A" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="263" x="292.5" y="36.1426">Hệ thống đặt phòng và quản lý khách sạn</text><ellipse cx="217.2105" cy="78.9908" fill="#F8FAFC" rx="58.2105" ry="14.0421" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="69" x="180.4315" y="82.2043">Nhận phòng</text><ellipse cx="584.0314" cy="139.055" fill="#F8FAFC" rx="81.0314" ry="18.6063" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="125" x="521.5314" y="141.7745">Gửi thông báo lưu trú</text><ellipse cx="217.1343" cy="137.0483" fill="#F8FAFC" rx="52.6343" ry="13.5996" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="58" x="185.5298" y="140.324">Đổi phòng</text><ellipse cx="583.7817" cy="205.7051" fill="#F8FAFC" rx="79.2817" ry="18.2563" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="121" x="523.2817" y="208.4246">Kiểm tra phòng trống</text><ellipse cx="217.1467" cy="202.9781" fill="#F8FAFC" rx="98.1467" ry="22.0293" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="163" x="135.6467" y="205.6976">Xem sơ đồ phòng theo ngày</text><path d="M439,59.4487 L439,86.7466 A4,4 0 0 0 443,90.7466 L580,90.7466 L584,120.3887 L588,90.7466 L725,90.7466 A4,4 0 0 0 729,86.7466 L729,65.4487 L719,55.4487 L443,55.4487 A4,4 0 0 0 439,59.4487 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><path d="M719,55.4487 L719,63.4487 A2,2 0 0 0 721,65.4487 L729,65.4487 L719,55.4487 " fill="#FFFBEB" style="stroke:#D97706;stroke-width:1.0;"/><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="175" x="445" y="70.7666">BR-10: Khai báo lưu trú trước 23:00;</text><text fill="#78350F" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="269" x="445" y="83.4155">khách đến từ 23:00 trở đi → trước 08:00 sáng hôm sau.</text><!--MD5=[87a04b683345c3cce94ac9a6e159ab2f]
+entity Receptionist--><ellipse cx="24" cy="107.9487" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M24,115.9487 L24,142.9487 M11,123.9487 L37,123.9487 M24,142.9487 L11,157.9487 M24,142.9487 L37,157.9487 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36" x="6" y="172.6426">Lễ tân</text><!--MD5=[72d65b1d4bdd7eba5a40cffe56480225]
+entity PoliceSystem--><ellipse cx="961.5" cy="102.4487" fill="#F8FAFC" rx="8" ry="8" style="stroke:#334155;stroke-width:1.5;"/><path d="M961.5,110.4487 L961.5,137.4487 M948.5,118.4487 L974.5,118.4487 M961.5,137.4487 L948.5,152.4487 M961.5,137.4487 L974.5,152.4487 " fill="none" style="stroke:#334155;stroke-width:1.5;"/><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="155" x="884" y="167.1426">Hệ thống thông báo lưu trú</text><text fill="#0F172A" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="123" x="884" y="182.0913">của cơ quan công an</text><!--MD5=[d8846564e0a71c5bcb046e7d9e86cb11]
+link Receptionist to UC_NhanPhong--><path d="M42.31,129.6287 C53.13,125.0787 67.36,119.1187 80,113.9487 C86.65,111.2287 88.16,110.1287 95,107.9487 C120.22,99.9287 149.01,92.9487 172.18,87.8387 " fill="none" id="Receptionist-UC_NhanPhong" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[3a75b38a9c066d7418012c09ea98660b]
+link Receptionist to UC_DoiPhong--><path d="M42.29,136.9487 C69.56,136.9487 123.64,136.9487 164.26,136.9487 " fill="none" id="Receptionist-UC_DoiPhong" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[308339f9a6bd84f9fffc5a138aafdef4]
+link Receptionist to UC_XemSoDoPhong--><path d="M42.12,144.2187 C56.21,150.0987 76.75,158.4487 95,164.9487 C115.12,172.1187 137.36,179.3087 157.23,185.4787 " fill="none" id="Receptionist-UC_XemSoDoPhong" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[877583f9137bad7ddf3f1f009fc7b9e2]
+link UC_NhanPhong to UC_ThongBaoLuuTru--><path d="M265.34,86.7287 C328.26,97.0687 439.93,115.4287 512.7,127.3887 " fill="none" id="UC_NhanPhong-to-UC_ThongBaoLuuTru" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="517.88,128.2387,509.6524,122.8252,512.9469,127.4237,508.3483,130.7182,517.88,128.2387" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="46" x="354" y="99.2666">«include»</text><!--MD5=[2eee8f42ff07e44f96aa1eb97a5361f9]
+link UC_DoiPhong to UC_KiemTraPhong--><path d="M259.87,144.8687 C322.59,156.7187 441.55,179.2087 516.31,193.3387 " fill="none" id="UC_DoiPhong-to-UC_KiemTraPhong" style="stroke:#334155;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#334155" points="521.62,194.3487,513.5192,188.7473,516.7069,193.4204,512.0338,196.6082,521.62,194.3487" style="stroke:#334155;stroke-width:1.0;"/><text fill="#1E293B" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="46" x="354" y="161.2666">«include»</text><!--MD5=[36488d28e9aa8b5bf7aa3f35f02238cb]
+link UC_ThongBaoLuuTru to PoliceSystem--><path d="M665.09,138.9487 C729.71,138.9487 820.02,138.9487 883.74,138.9487 " fill="none" id="UC_ThongBaoLuuTru-PoliceSystem" style="stroke:#334155;stroke-width:1.0;"/><!--MD5=[8df9177f0fd53a804cfd85a081b51d59]
+@startuml
+title Sơ đồ Use Case Phân rã Cụm 2 — Nghiệp vụ Lễ tân (Nguyễn Trí Cường)
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 30
+skinparam ranksep 75
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' - - - - Tác nhân con người (Bên trái) - - - -
+actor "Lễ tân" as Receptionist
+
+' - - - - Ranh giới hệ thống - - - -
+rectangle "Hệ thống đặt phòng và quản lý khách sạn" {
+  usecase "Nhận phòng" as UC_NhanPhong
+  usecase "Gửi thông báo lưu trú" as UC_ThongBaoLuuTru
+  usecase "Đổi phòng" as UC_DoiPhong
+  usecase "Kiểm tra phòng trống" as UC_KiemTraPhong
+  usecase "Xem sơ đồ phòng theo ngày" as UC_XemSoDoPhong
+
+  note bottom of UC_ThongBaoLuuTru
+    BR-10: Khai báo lưu trú trước 23:00;
+    khách đến từ 23:00 trở đi → trước 08:00 sáng hôm sau.
+  end note
+}
+
+' - - - - Tác nhân hệ thống ngoài (Bên phải) - - - -
+actor "Hệ thống thông báo lưu trú\ncủa cơ quan công an" as PoliceSystem
+
+' - - - - Liên kết tác nhân - Use Case - - - -
+Receptionist - - UC_NhanPhong
+Receptionist - - UC_DoiPhong
+Receptionist - - UC_XemSoDoPhong
+
+' - - - - Quan hệ <<include>> - - - -
+UC_NhanPhong ..> UC_ThongBaoLuuTru : <<include>>
+UC_DoiPhong ..> UC_KiemTraPhong : <<include>>
+
+' - - - - Liên kết tác nhân hệ thống ngoài - - - -
+UC_ThongBaoLuuTru - - - PoliceSystem
+
+@enduml
+
+@startuml
+title Sơ đồ Use Case Phân rã Cụm 2 — Nghiệp vụ Lễ tân (Nguyễn Trí Cường)
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 30
+skinparam ranksep 75
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+actor "Lễ tân" as Receptionist
+
+rectangle "Hệ thống đặt phòng và quản lý khách sạn" {
+  usecase "Nhận phòng" as UC_NhanPhong
+  usecase "Gửi thông báo lưu trú" as UC_ThongBaoLuuTru
+  usecase "Đổi phòng" as UC_DoiPhong
+  usecase "Kiểm tra phòng trống" as UC_KiemTraPhong
+  usecase "Xem sơ đồ phòng theo ngày" as UC_XemSoDoPhong
+
+  note bottom of UC_ThongBaoLuuTru
+    BR-10: Khai báo lưu trú trước 23:00;
+    khách đến từ 23:00 trở đi → trước 08:00 sáng hôm sau.
+  end note
+}
+
+actor "Hệ thống thông báo lưu trú\ncủa cơ quan công an" as PoliceSystem
+
+Receptionist - - UC_NhanPhong
+Receptionist - - UC_DoiPhong
+Receptionist - - UC_XemSoDoPhong
+
+UC_NhanPhong ..> UC_ThongBaoLuuTru : <<include>>
+UC_DoiPhong ..> UC_KiemTraPhong : <<include>>
+
+UC_ThongBaoLuuTru - - - PoliceSystem
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 17:25:05 GMT+07:00 2021)
+(MIT source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

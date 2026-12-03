@@ -1,0 +1,104 @@
+@startuml
+allowmixing
+title Sơ đồ Cộng tác (CD-01) — Đặt phòng trực tuyến có đặt cọc (Đặng Phú Thành)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 70
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.3
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 12
+}
+
+skinparam object<<boundary>> {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+
+skinparam object<<control>> {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+skinparam object<<entity>> {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam object<<ValueObject>> {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+}
+
+skinparam object<<External>> {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.3
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' ---- Khai báo Tác nhân & Đối tượng (khớp SD-01 & Design Class Diagram) ----
+actor "Khách" as Guest
+object ":DatPhongUI" as UI <<boundary>>
+object ":BookingController" as Ctrl <<control>>
+object "rt:RoomType" as RT <<entity>>
+object "dr:DateRange" as DR <<ValueObject>>
+object "promo:PromotionCode" as Promo <<entity>>
+object "bk:Booking" as BK <<entity>>
+object "pay:Payment" as Pay <<entity>>
+object "Cổng thanh toán" as PayGW <<External>>
+
+' ---- Bố cục liên kết & Thông điệp phân cấp ----
+Guest -right- UI : 1: chonNgayVaHangPhong(startDate, endDate,\n    roomTypeId, roomQuantity) ->\n1.5: <- hienThiGiaVaDatCoc / baoHetPhong\n2: nhapThongTinVaXacNhan(guestInfo,\n    ratePlan, promoCode?) ->\n2.6: <- hienThiManHinhThanhToan\n3: chonPhuongThucVaThanhToan(paymentType,\n    paymentInfo) ->\n3.6: <- xacNhanDatPhong(bookingCode)
+
+UI -right- Ctrl : 1.1: timPhongTrong(startDate, endDate,\n    roomTypeId, roomQuantity) ->\n1.4: <- hienThiGiaVaDatCoc(baseTotal, depositAmount)\n2.1: taoDatPhong(guestInfo, ratePlan, promoCode?) ->\n2.5: <- chuyenDenThanhToan(bookingCode, depositAmount)\n3.1: thanhToanDatCoc(bookingCode,\n    paymentType, paymentInfo) ->\n3.5: <- xacNhanDatPhong / thongBaoThatBai
+
+Ctrl -up- Promo : 2.2: [co promoCode] isValid(dr, baseTotal) ->\n2.2.1: [valid == true] applyDiscount(baseTotal) ->
+
+Ctrl -right- RT : 1.2: getAvailableCount(dr) ->\n1.3: calculatePrice(dr, ratePlan) ->\n2.3: getAvailableCount(dr) [FOR UPDATE] ->
+
+Ctrl -down- DR : 1.1.1: <<create>> DateRange(startDate, endDate) ->
+
+RT -down- DR : 1.2.1: overlaps(bookingPeriod) ->\n1.3.1: getNights() ->
+
+Ctrl -down- BK : 2.4: <<create>> Booking(rt, dr, roomQuantity,\n    depositAmount, TAM_GIU, holdExpiresAt) ->\n3.4: [success == true] confirmDeposit() ->\n3.4': [success == false] cancel(currentDate) ->
+
+Ctrl -down- Pay : 3.2: <<create>> Payment(bk, depositAmount, paymentType) ->\n3.3: processPayment() ->
+
+Pay -right- PayGW : 3.3.1: guiYeuCauThanhToan(transactionRef, depositAmount) ->\n3.3.2: <- ketQuaThanhToan(success, transactionRef)
+
+note bottom of RT
+  Kiểm tra chồng lấn [a1, b1) & [a2, b2):
+  a1 < b2 AND a2 < b1
+  Khóa SELECT ... FOR UPDATE chống bán trùng.
+end note
+
+@enduml

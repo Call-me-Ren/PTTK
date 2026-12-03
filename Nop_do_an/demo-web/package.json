@@ -1,0 +1,10 @@
+{
+  "name": "hotel-management-demo-web",
+  "version": "1.0.0",
+  "description": "Web Demo He thong dat phong va quan ly khach san - Do an 8 Nhom 8 PTTK HDT",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

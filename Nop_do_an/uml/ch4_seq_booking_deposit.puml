@@ -1,0 +1,195 @@
+@startuml
+title Sơ đồ Tuần tự SD-01 — Đặt phòng trực tuyến có đặt cọc (Đặng Phú Thành)
+
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam ParticipantPadding 22
+skinparam BoxPadding 10
+skinparam SequenceMessageAlign center
+skinparam ResponseMessageBelowArrow true
+
+skinparam sequence {
+  ArrowColor #334155
+  ArrowFontColor #0F172A
+  ArrowFontSize 11
+  ActorBorderColor #334155
+  ActorBackgroundColor #F8FAFC
+  ActorFontColor #0F172A
+  ActorFontStyle bold
+  ParticipantBorderColor #334155
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantFontColor #0F172A
+  ParticipantFontStyle bold
+  BoundaryBorderColor #334155
+  BoundaryBackgroundColor #F8FAFC
+  BoundaryFontColor #0F172A
+  BoundaryFontStyle bold
+  ControlBorderColor #334155
+  ControlBackgroundColor #F8FAFC
+  ControlFontColor #0F172A
+  ControlFontStyle bold
+  EntityBorderColor #334155
+  EntityBackgroundColor #F8FAFC
+  EntityFontColor #0F172A
+  EntityFontStyle bold
+  LifeLineBorderColor #64748B
+  LifeLineBackgroundColor #F1F5F9
+  GroupBorderColor #475569
+  GroupBackgroundColor #E2E8F0
+  GroupBodyBackgroundColor #FFFFFF
+  GroupHeaderFontColor #0F172A
+  GroupFontColor #0F172A
+  DividerBackgroundColor #E2E8F0
+  DividerBorderColor #475569
+  DividerFontColor #0F172A
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+actor "Khách" as Guest
+boundary ":DatPhongUI" as UI
+control ":BookingController" as Ctrl
+entity "rt:RoomType" as RT
+entity "dr:DateRange" as DR
+entity "promo:PromotionCode" as Promo
+entity "bk:Booking" as BK
+entity "pay:Payment" as Pay
+participant "Cổng thanh toán" as PayGW <<External>>
+
+' ---- Bước 1: Tìm phòng trống & kiểm tra khoảng ngày ----
+Guest -> UI : Chọn ngày (startDate, endDate),\nhạng phòng & số lượng phòng
+activate UI
+
+UI -> Ctrl : timPhongTrong(startDate, endDate,\nroomTypeId, roomQuantity)
+activate Ctrl
+
+Ctrl -> DR : dr = new DateRange(startDate, endDate)
+activate DR
+DR --> Ctrl : dr : DateRange
+deactivate DR
+
+Ctrl -> RT : getAvailableCount(dr)
+activate RT
+RT -> DR : overlaps(bookingPeriod)
+activate DR
+note over RT, DR : Kiểm tra chồng lấn [a1, b1) & [a2, b2):\na1 < b2 AND a2 < b1
+DR --> RT : isOverlap : boolean
+deactivate DR
+RT --> Ctrl : availableCount : int
+deactivate RT
+
+' ---- Nhánh kiểm tra đủ phòng trống ----
+alt Hết phòng
+  Ctrl --> UI : traLoi("Hết phòng (availableCount < roomQuantity)")
+  UI --> Guest : Thông báo lỗi hết phòng &\ngợi ý ngày / hạng phòng khác
+else Còn đủ phòng
+  Ctrl -> RT : calculatePrice(dr, ratePlan)
+  activate RT
+  RT -> DR : getNights()
+  activate DR
+  DR --> RT : nights : int
+  deactivate DR
+  RT --> Ctrl : baseTotal, depositAmount
+  deactivate RT
+
+  Ctrl --> UI : hienThiGiaVaDatCoc(baseTotal, depositAmount)
+  UI --> Guest : Hiển thị chi tiết giá theo mùa,\ntổng tiền & số tiền đặt cọc
+  deactivate Ctrl
+  deactivate UI
+
+  ' ---- Bước 2: Nhập thông tin, áp mã khuyến mãi (<<extend>>) & tạo Booking TAM_GIU ----
+  Guest -> UI : Nhập thông tin khách, gói giá,\nmã khuyến mãi (nếu có) & xác nhận
+  activate UI
+  UI -> Ctrl : taoDatPhong(guestInfo, ratePlan, promoCode?)
+  activate Ctrl
+
+  opt Có mã khuyến mãi
+    Ctrl -> Promo : isValid(dr, baseTotal)
+    activate Promo
+    Promo --> Ctrl : valid : boolean
+    deactivate Promo
+
+    alt valid == true
+      Ctrl -> Promo : applyDiscount(baseTotal)
+      activate Promo
+      Promo --> Ctrl : finalTotal : Money
+      deactivate Promo
+      note right of Ctrl : Cập nhật finalTotal và\ndepositAmount theo RatePlan
+    else valid == false
+      Ctrl --> UI : canhBaoMaKhongHopLe()
+      UI --> Guest : Thông báo mã không hợp lệ,\ngiữ nguyên giá gốc
+    end
+  end
+
+  Ctrl -> RT : getAvailableCount(dr)
+  activate RT
+  note right of RT : Khóa dòng room_types\n(SELECT ... FOR UPDATE)\nchống bán trùng đồng thời
+  RT --> Ctrl : availableCount >= roomQuantity
+  deactivate RT
+
+  Ctrl -> BK : <<create>> Booking(rt, dr, roomQuantity,\ndepositAmount, TAM_GIU, holdExpiresAt)
+  activate BK
+  note right of BK : Trạng thái: TAM_GIU\n(giữ chỗ 15 phút)
+  BK --> Ctrl : bk (bookingCode, TAM_GIU)
+  deactivate BK
+
+  Ctrl --> UI : chuyenDenThanhToan(bookingCode, depositAmount)
+  UI --> Guest : Hiển thị màn hình thanh toán đặt cọc
+  deactivate Ctrl
+  deactivate UI
+
+  ' ---- Bước 3: Thanh toán đặt cọc qua Cổng thanh toán ----
+  Guest -> UI : Chọn phương thức thanh toán &\nxác nhận thanh toán đặt cọc
+  activate UI
+  UI -> Ctrl : thanhToanDatCoc(bookingCode, paymentType, paymentInfo)
+  activate Ctrl
+
+  Ctrl -> Pay : <<create>> Payment(bk, depositAmount, paymentType)
+  activate Pay
+  Pay --> Ctrl : pay : Payment
+  deactivate Pay
+
+  Ctrl -> Pay : processPayment()
+  activate Pay
+  Pay -> PayGW : guiYeuCauThanhToan(transactionRef, depositAmount)
+  activate PayGW
+  note left of PayGW : Xác thực khách hàng\n& xử lý giao dịch
+  PayGW --> Pay : ketQuaThanhToan(success, transactionRef)
+  deactivate PayGW
+  Pay --> Ctrl : paymentSuccess : boolean
+  deactivate Pay
+
+  alt Thành công
+    Ctrl -> BK : confirmDeposit()
+    activate BK
+    BK -> BK : status = DA_XAC_NHAN
+    BK --> Ctrl : status = DA_XAC_NHAN
+    deactivate BK
+
+    Ctrl --> UI : xacNhanDatPhong(bookingCode, DA_XAC_NHAN)
+    UI --> Guest : Thông báo đặt phòng thành công\n& hiển thị mã bookingCode
+  else Thất bại / Quá hạn
+    Ctrl -> BK : cancel(currentDate)
+    activate BK
+    BK -> BK : status = DA_HUY\n(giải phóng quỹ phòng)
+    BK --> Ctrl : status = DA_HUY
+    deactivate BK
+
+    Ctrl --> UI : thongBaoThanhToanThatBai(lyDo)
+    UI --> Guest : Thông báo thanh toán thất bại\n& đơn giữ chỗ đã hủy
+  end
+
+  deactivate Ctrl
+  deactivate UI
+end
+
+@enduml

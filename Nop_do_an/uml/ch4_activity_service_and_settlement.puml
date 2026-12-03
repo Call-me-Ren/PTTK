@@ -1,0 +1,111 @@
+@startuml
+title Sơ đồ Hoạt động AD-03 — Ghi dịch vụ phát sinh & Thanh toán trả phòng (Check-out)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+  DiamondBackgroundColor #FEF9C3
+  DiamondBorderColor #854D0E
+  DiamondFontColor #0F172A
+}
+
+skinparam swimlane {
+  BorderColor #94A3B8
+  TitleBackgroundColor #E2E8F0
+  TitleFontColor #0F172A
+  TitleFontStyle bold
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+' Cố định thứ tự 4 làn: Khách - Lễ tân - Buồng phòng - Hệ thống
+|Khách|
+|Lễ tân|
+|Buồng phòng|
+|Hệ thống|
+
+|Khách|
+start
+:Sử dụng dịch vụ phát sinh\n(Minibar, Giặt là, Nhà hàng);
+
+|Buồng phòng|
+:Kiểm tra tiêu thụ Minibar\nvà báo cáo cho Lễ tân;
+
+|Lễ tân|
+:Nhập dịch vụ phát sinh\n(Minibar, Giặt là, Nhà hàng);
+
+|Hệ thống|
+:Tạo FolioCharge và\ncộng dồn vào Folio của Stay;
+
+|Khách|
+:Yêu cầu trả phòng (Check-out);
+
+|Lễ tân|
+:Tiếp nhận yêu cầu trả phòng\nvà gửi yêu cầu kiểm phòng;
+
+|Buồng phòng|
+:Kiểm tra phòng thực tế\n(Minibar cuối, trang thiết bị);
+
+if (Phát sinh Minibar cuối\nhoặc hư hỏng?) then ([Có])
+  |Lễ tân|
+  :Ghi nhận chi phí phát sinh\nbổ sung vào hệ thống;
+  |Hệ thống|
+  :Thêm FolioCharge bổ sung\nvào Folio;
+else ([Không])
+endif
+
+|Hệ thống|
+if (Giờ trả phòng > 12:00?) then ([Trả muộn (BR-07)])
+  :Tính phụ thu trả muộn\n(30%: 12h-15h | 50%: 15h-18h | 100%: >18h)\nvà thêm FolioCharge;
+else ([Đúng giờ <= 12:00])
+endif
+
+:Tổng hợp Folio (Tiền phòng + Dịch vụ\n+ Phụ thu - Đặt cọc) -> Tính balanceDue;
+
+|Lễ tân|
+:Thông báo bảng kê chi tiết\nvà tổng cần thu (balanceDue);
+
+repeat
+  |Khách|
+  :Chọn phương thức thanh toán\nvà thực hiện thanh toán;
+
+  |Lễ tân|
+  :Xử lý yêu cầu thanh toán\ncho balanceDue;
+
+  if (Phương thức thanh toán?) then ([Thẻ])
+    |Hệ thống|
+    :Kết nối Cổng thanh toán\n(POS / Thẻ ngân hàng);
+  elseif (Chuyển khoản?) then ([Chuyển khoản])
+    |Hệ thống|
+    :Tạo QR / Đối soát\nchuyển khoản ngân hàng;
+  else ([Tiền mặt])
+    |Lễ tân|
+    :Thu tiền mặt trực tiếp\nvà xác nhận đã thu;
+  endif
+
+  |Hệ thống|
+backward :Thông báo lỗi thanh toán,\nyêu cầu thử lại / đổi phương thức;
+repeat while (Kết quả thanh toán?) is ([Lỗi / Thất bại]) not ([Thành công])
+
+:Ghi nhận Payment, tất toán Folio\n(balanceDue = 0);
+:Cập nhật Stay/Booking -> Đã trả phòng\nvà chuyển Room -> Trống bẩn;
+:Xuất hóa đơn thanh toán;
+
+|Lễ tân|
+:Bàn giao hóa đơn và\nhoàn tất thủ tục Check-out;
+
+|Khách|
+:Nhận hóa đơn và\nrời khách sạn;
+stop
+@enduml

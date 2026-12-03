@@ -1,113 +1,119 @@
 <mxfile host="Electron" agent="SA-02-Generator">
   <diagram id="uc-tong-quat" name="Use Case Tong Quat">
-    <mxGraphModel dx="1700" dy="1300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1280" math="0" shadow="0" background="#ffffff">
+    <mxGraphModel dx="1700" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1380" math="0" shadow="0" background="#ffffff">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="system_boundary" value="Hệ thống đặt phòng và quản lý khách sạn" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontColor=#0F172A;fontFamily=Arial;fontSize=14;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="300" y="30" width="1060" height="1220" as="geometry" />
+          <mxGeometry x="300" y="30" width="1060" height="1305" as="geometry" />
         </mxCell>
         <mxCell id="pkg_customer" value="Phân hệ Khách hàng (Đặt phòng Trực tuyến)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FCFDFF;strokeColor=#64748B;strokeWidth=1.5;fontStyle=1;fontColor=#1E293B;fontFamily=Arial;fontSize=13;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="330" y="75" width="660" height="310" as="geometry" />
+          <mxGeometry x="330" y="75" width="660" height="395" as="geometry" />
         </mxCell>
         <mxCell id="pkg_backoffice" value="Phân hệ Quản trị &amp; Vận hành Khách sạn (Back-Office)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FCFDFF;strokeColor=#64748B;strokeWidth=1.5;fontStyle=1;fontColor=#1E293B;fontFamily=Arial;fontSize=13;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="330" y="420" width="1000" height="805" as="geometry" />
+          <mxGeometry x="330" y="505" width="1000" height="805" as="geometry" />
         </mxCell>
         <mxCell id="actor_khach_le" value="Khách lẻ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="95" width="36" height="66" as="geometry" />
+          <mxGeometry x="40" y="85" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_khach_doan" value="Khách đoàn" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="220" width="36" height="66" as="geometry" />
+          <mxGeometry x="40" y="215" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_khach" value="Khách" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="170" y="155" width="36" height="66" as="geometry" />
+          <mxGeometry x="170" y="150" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_le_tan" value="Lễ tân" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="170" y="495" width="36" height="66" as="geometry" />
+          <mxGeometry x="170" y="580" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_buong_phong" value="Nhân viên&lt;br&gt;buồng phòng" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="170" y="760" width="36" height="66" as="geometry" />
+          <mxGeometry x="170" y="845" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_quan_ly" value="Quản lý" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="170" y="960" width="36" height="66" as="geometry" />
+          <mxGeometry x="170" y="1045" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_ke_toan" value="Kế toán" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="170" y="1115" width="36" height="66" as="geometry" />
+          <mxGeometry x="170" y="1200" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_ota" value="Kênh bán phòng&lt;br&gt;trực tuyến (OTA)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="1450" y="165" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_cong_thanh_toan" value="Cổng thanh toán" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1450" y="525" width="36" height="66" as="geometry" />
+          <mxGeometry x="1450" y="610" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="actor_cong_an" value="Hệ thống thông báo lưu trú&lt;br&gt;của cơ quan công an" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1450" y="690" width="36" height="66" as="geometry" />
+          <mxGeometry x="1450" y="775" width="36" height="66" as="geometry" />
         </mxCell>
         <mxCell id="uc_tim_phong" value="Tìm phòng trống" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="120" width="180" height="46" as="geometry" />
+          <mxGeometry x="365" y="195" width="180" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_sua_huy" value="Sửa / Hủy đặt phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="190" width="195" height="46" as="geometry" />
+          <mxGeometry x="365" y="270" width="195" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_dat_phong" value="&lt;b&gt;Đặt phòng&lt;/b&gt;&lt;hr style='margin:3px 0'&gt;&lt;i&gt;&lt;font style='font-size:10px'&gt;extension points: Áp dụng khuyến mãi&lt;/font&gt;&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="360" y="268" width="255" height="72" as="geometry" />
+          <mxGeometry x="360" y="345" width="255" height="72" as="geometry" />
         </mxCell>
         <mxCell id="uc_khuyen_mai" value="Áp dụng mã khuyến mãi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="735" y="110" width="210" height="48" as="geometry" />
+          <mxGeometry x="735" y="330" width="210" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_dong_bo_ota" value="Đồng bộ đặt phòng OTA" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="735" y="175" width="210" height="48" as="geometry" />
+          <mxGeometry x="735" y="200" width="210" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_dat_coc" value="Đặt cọc" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="775" y="242" width="130" height="44" as="geometry" />
+          <mxGeometry x="775" y="266" width="130" height="44" as="geometry" />
         </mxCell>
         <mxCell id="uc_kiem_tra_phong" value="Kiểm tra phòng trống" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="740" y="308" width="200" height="48" as="geometry" />
+          <mxGeometry x="740" y="396" width="200" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_doi_phong" value="Đổi phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="465" width="160" height="46" as="geometry" />
+          <mxGeometry x="365" y="550" width="160" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_tra_phong" value="Trả phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="535" width="160" height="46" as="geometry" />
+          <mxGeometry x="365" y="620" width="160" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_nhan_phong" value="Nhận phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="615" width="160" height="46" as="geometry" />
+          <mxGeometry x="365" y="700" width="160" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_ghi_dich_vu" value="Ghi nhận dịch vụ phát sinh" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="695" width="225" height="48" as="geometry" />
+          <mxGeometry x="365" y="780" width="225" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_ho_so_khach" value="Quản lý hồ sơ khách lưu trú" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="770" width="230" height="48" as="geometry" />
+          <mxGeometry x="365" y="855" width="230" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_buong_phong" value="Cập nhật tình trạng buồng phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="845" width="240" height="48" as="geometry" />
+          <mxGeometry x="365" y="930" width="240" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_ql_loai_phong" value="Quản lý loại phòng và phòng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="920" width="230" height="48" as="geometry" />
+          <mxGeometry x="365" y="1005" width="230" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_cau_hinh_gia" value="Cấu hình giá theo mùa và cuối tuần" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="995" width="255" height="50" as="geometry" />
+          <mxGeometry x="365" y="1080" width="255" height="50" as="geometry" />
         </mxCell>
         <mxCell id="uc_bao_cao" value="Xem báo cáo công suất phòng&lt;br&gt;và doanh thu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="1072" width="260" height="58" as="geometry" />
+          <mxGeometry x="365" y="1157" width="260" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc_xuat_hoa_don" value="Xuất hóa đơn" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="365" y="1155" width="175" height="46" as="geometry" />
+          <mxGeometry x="365" y="1240" width="175" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_thanh_toan" value="Thanh toán" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="875" y="535" width="165" height="46" as="geometry" />
+          <mxGeometry x="875" y="620" width="165" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_gui_luu_tru" value="Gửi thông báo lưu trú" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="740" y="615" width="205" height="48" as="geometry" />
+          <mxGeometry x="740" y="700" width="205" height="48" as="geometry" />
         </mxCell>
         <mxCell id="uc_tt_the" value="Thanh toán thẻ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1125" y="465" width="170" height="46" as="geometry" />
+          <mxGeometry x="1125" y="550" width="170" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_tien_mat" value="Tiền mặt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1135" y="535" width="150" height="46" as="geometry" />
+          <mxGeometry x="1135" y="620" width="150" height="46" as="geometry" />
         </mxCell>
         <mxCell id="uc_chuyen_khoan" value="Chuyển khoản" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1125" y="605" width="170" height="46" as="geometry" />
+          <mxGeometry x="1125" y="690" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dang_ky" value="Đăng ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="365" y="110" width="155" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dang_nhap" value="Đăng nhập" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="130" width="160" height="46" as="geometry" />
         </mxCell>
         <mxCell id="e_gen_khach_le" edge="1" parent="1" source="actor_khach_le" target="actor_khach" style="endArrow=block;endFill=0;endSize=10;html=1;rounded=1;strokeColor=#334155;">
           <mxGeometry relative="1" as="geometry" />
@@ -182,7 +188,11 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_inc_datcoc_tt" edge="1" parent="1" source="uc_dat_coc" target="uc_thanh_toan" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
-          <mxGeometry relative="1" as="geometry" />
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="350" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e_inc_traphong_tt" edge="1" parent="1" source="uc_tra_phong" target="uc_thanh_toan" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
           <mxGeometry relative="1" as="geometry" />
@@ -215,6 +225,19 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_ext_congan" edge="1" parent="1" source="uc_gui_luu_tru" target="actor_cong_an" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khach_dangky" edge="1" parent="1" source="actor_khach" target="uc_dang_ky" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khach_dangnhap" edge="1" parent="1" source="actor_khach" target="uc_dang_nhap" style="endArrow=none;html=1;rounded=1;strokeColor=#334155;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_inc_suahuy_dangnhap" edge="1" parent="1" source="uc_sua_huy" target="uc_dang_nhap" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#334155;fontColor=#1E293B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" value="&lt;&lt;include&gt;&gt;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

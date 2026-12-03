@@ -1,0 +1,312 @@
+@startuml
+title Lược đồ Cơ sở dữ liệu Quan hệ (ERD 16 bảng chuẩn 3NF) — Hệ thống đặt phòng và quản lý khách sạn
+
+hide circle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam linetype ortho
+skinparam nodesep 52
+skinparam ranksep 58
+skinparam padding 4
+
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.25
+  HeaderBackgroundColor #EFF6FF
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+  AttributeFontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.25
+  HeaderBackgroundColor #EFF6FF
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+  AttributeFontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.2
+  FontColor #0F172A
+  FontSize 11
+}
+
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D97706
+  FontColor #78350F
+  FontSize 11
+}
+
+' =========================================================
+' 1. NHÓM CẤU HÌNH GIÁ & PHÒNG (5 BẢNG)
+' =========================================================
+
+entity "seasons" as seasons {
+  * season_id : UUID <<PK, NOT NULL>>
+  --
+  * name : VARCHAR(100) <<NOT NULL>>
+  * start_date : DATE <<NOT NULL>>
+  * end_date : DATE <<NOT NULL>>
+  * price_multiplier : NUMERIC(5,2) <<NOT NULL>>
+}
+
+entity "rate_plans" as rate_plans {
+  * rate_plan_id : UUID <<PK, NOT NULL>>
+  --
+  * name : VARCHAR(100) <<UNIQUE, NOT NULL>>
+  * weekend_multiplier : NUMERIC(5,2) <<NOT NULL>>
+  * is_refundable : BOOLEAN <<NOT NULL>>
+  * deposit_percent : NUMERIC(5,2) <<NOT NULL>>
+}
+
+entity "promotions" as promotions {
+  * promo_id : UUID <<PK, NOT NULL>>
+  --
+  * code : VARCHAR(30) <<UNIQUE, NOT NULL>>
+  * discount_type : VARCHAR(20) <<NOT NULL>>
+  * discount_value : NUMERIC(12,2) <<NOT NULL>>
+  * start_date : DATE <<NOT NULL>>
+  * end_date : DATE <<NOT NULL>>
+  * max_usage : INT <<NOT NULL>>
+  * used_count : INT <<NOT NULL>>
+  * min_booking_amount : NUMERIC(12,2) <<NOT NULL>>
+}
+
+entity "room_types" as room_types {
+  * room_type_id : UUID <<PK, NOT NULL>>
+  --
+  * code : VARCHAR(20) <<UNIQUE, NOT NULL>>
+  * name : VARCHAR(100) <<NOT NULL>>
+  * max_occupancy : INT <<NOT NULL>>
+  * area : NUMERIC(6,2) <<NOT NULL>>
+  * base_price : NUMERIC(12,2) <<NOT NULL>>
+  amenities : TEXT
+  * total_active_rooms : INT <<NOT NULL>>
+}
+
+entity "rooms" as rooms {
+  * room_id : UUID <<PK, NOT NULL>>
+  --
+  * room_type_id : UUID <<FK, NOT NULL>>
+  * room_number : VARCHAR(10) <<UNIQUE, NOT NULL>>
+  * floor : INT <<NOT NULL>>
+  * status : VARCHAR(20) <<NOT NULL>>
+  * updated_at : TIMESTAMP <<NOT NULL>>
+}
+
+entity "housekeeping_logs" as housekeeping_logs {
+  * log_id : UUID <<PK, NOT NULL>>
+  --
+  * room_id : UUID <<FK, NOT NULL>>
+  * previous_status : VARCHAR(20) <<NOT NULL>>
+  * new_status : VARCHAR(20) <<NOT NULL>>
+  * staff_name : VARCHAR(100) <<NOT NULL>>
+  note : TEXT
+  * logged_at : TIMESTAMP <<NOT NULL>>
+}
+
+' =========================================================
+' 2. NHÓM KHÁCH, ĐẶT PHÒNG, LƯU TRÚ & CÔNG AN (5 BẢNG)
+' =========================================================
+
+entity "guests" as guests {
+  * guest_id : UUID <<PK, NOT NULL>>
+  --
+  * full_name : VARCHAR(120) <<NOT NULL>>
+  * phone : VARCHAR(20) <<NOT NULL>>
+  email : VARCHAR(120)
+  * id_type : VARCHAR(20) <<NOT NULL>>
+  * id_number : VARCHAR(30) <<UNIQUE, NOT NULL>>
+  * nationality : VARCHAR(50) <<NOT NULL>>
+  * guest_type : VARCHAR(20) <<NOT NULL>>
+}
+
+entity "bookings" as bookings {
+  * booking_id : UUID <<PK, NOT NULL>>
+  --
+  * booking_code : VARCHAR(30) <<UNIQUE, NOT NULL>>
+  * guest_id : UUID <<FK, NOT NULL>>
+  * room_type_id : UUID <<FK, NOT NULL>>
+  * rate_plan_id : UUID <<FK, NOT NULL>>
+  promo_id : UUID <<FK>>
+  * check_in_date : DATE <<NOT NULL>>
+  * check_out_date : DATE <<NOT NULL>>
+  * room_quantity : INT <<NOT NULL>>
+  * deposit_amount : NUMERIC(12,2) <<NOT NULL>>
+  * status : VARCHAR(20) <<NOT NULL>>
+  * source_channel : VARCHAR(20) <<NOT NULL>>
+  hold_expires_at : TIMESTAMP
+  * created_at : TIMESTAMP <<NOT NULL>>
+}
+
+entity "stays" as stays {
+  * stay_id : UUID <<PK, NOT NULL>>
+  --
+  * booking_id : UUID <<FK, NOT NULL>>
+  * room_id : UUID <<FK, NOT NULL>>
+  * check_in_date : DATE <<NOT NULL>>
+  * check_out_date : DATE <<NOT NULL>>
+  * check_in_time : TIMESTAMP <<NOT NULL>>
+  check_out_time : TIMESTAMP
+  room_change_reason : VARCHAR(255)
+  * residence_declared : BOOLEAN <<NOT NULL>>
+}
+
+entity "stay_guests" as stay_guests {
+  * stay_id : UUID <<PK, FK, NOT NULL>>
+  * guest_id : UUID <<PK, FK, NOT NULL>>
+  --
+  * is_primary_guest : BOOLEAN <<NOT NULL>>
+  * added_at : TIMESTAMP <<NOT NULL>>
+}
+
+entity "residence_declarations" as residence_declarations {
+  * declaration_id : UUID <<PK, NOT NULL>>
+  --
+  * stay_id : UUID <<FK, NOT NULL>>
+  * declaration_deadline : TIMESTAMP <<NOT NULL>>
+  declared_at : TIMESTAMP
+  * status : VARCHAR(20) <<NOT NULL>>
+  ack_code : VARCHAR(60)
+  * guest_count : INT <<NOT NULL>>
+  error_message : VARCHAR(255)
+}
+
+' =========================================================
+' 3. NHÓM HỒ SƠ THANH TOÁN, DỊCH VỤ & HÓA ĐƠN (5 BẢNG)
+' =========================================================
+
+entity "folios" as folios {
+  * folio_id : UUID <<PK, NOT NULL>>
+  --
+  * stay_id : UUID <<FK, UNIQUE, NOT NULL>>
+  * total_room_charge : NUMERIC(12,2) <<NOT NULL>>
+  * total_service_charge : NUMERIC(12,2) <<NOT NULL>>
+  * deposit_deducted : NUMERIC(12,2) <<NOT NULL>>
+  * discount_amount : NUMERIC(12,2) <<NOT NULL>>
+  * balance_due : NUMERIC(12,2) <<NOT NULL>>
+  * status : VARCHAR(20) <<NOT NULL>>
+}
+
+entity "services" as services {
+  * service_id : UUID <<PK, NOT NULL>>
+  --
+  * service_code : VARCHAR(20) <<UNIQUE, NOT NULL>>
+  * name : VARCHAR(120) <<NOT NULL>>
+  * category : VARCHAR(40) <<NOT NULL>>
+  * unit_price : NUMERIC(12,2) <<NOT NULL>>
+  * unit : VARCHAR(30) <<NOT NULL>>
+  * is_active : BOOLEAN <<NOT NULL>>
+}
+
+entity "folio_charges" as folio_charges {
+  * charge_id : UUID <<PK, NOT NULL>>
+  --
+  * folio_id : UUID <<FK, NOT NULL>>
+  service_id : UUID <<FK>>
+  * charge_type : VARCHAR(20) <<NOT NULL>>
+  * description : VARCHAR(255) <<NOT NULL>>
+  * quantity : INT <<NOT NULL>>
+  * unit_price : NUMERIC(12,2) <<NOT NULL>>
+  * sub_total : NUMERIC(12,2) <<NOT NULL>>
+  * charged_at : TIMESTAMP <<NOT NULL>>
+}
+
+entity "payments" as payments {
+  * payment_id : UUID <<PK, NOT NULL>>
+  --
+  booking_id : UUID <<FK>>
+  folio_id : UUID <<FK>>
+  * amount : NUMERIC(12,2) <<NOT NULL>>
+  * paid_at : TIMESTAMP <<NOT NULL>>
+  * payment_type : VARCHAR(20) <<NOT NULL>>
+  * payment_purpose : VARCHAR(20) <<NOT NULL>>
+  * status : VARCHAR(20) <<NOT NULL>>
+  transaction_ref : VARCHAR(80) <<UNIQUE>>
+  card_brand : VARCHAR(30)
+  masked_card_number : VARCHAR(25)
+  auth_code : VARCHAR(30)
+  bank_code : VARCHAR(30)
+  account_number : VARCHAR(40)
+  qr_reference : VARCHAR(80)
+  received_amount : NUMERIC(12,2)
+  change_amount : NUMERIC(12,2)
+  cashier_name : VARCHAR(100)
+}
+
+entity "invoices" as invoices {
+  * invoice_id : UUID <<PK, NOT NULL>>
+  --
+  * folio_id : UUID <<FK, UNIQUE, NOT NULL>>
+  * invoice_number : VARCHAR(40) <<UNIQUE, NOT NULL>>
+  * issued_at : TIMESTAMP <<NOT NULL>>
+  * total_amount : NUMERIC(12,2) <<NOT NULL>>
+  * tax_amount : NUMERIC(12,2) <<NOT NULL>>
+  * grand_total : NUMERIC(12,2) <<NOT NULL>>
+  pdf_url : VARCHAR(500)
+}
+
+' =========================================================
+' 4. QUAN HỆ KHÓA NGOẠI (CROW'S FOOT NOTATION)
+' =========================================================
+
+' Nhóm phòng & bảo trì
+room_types ||--o{ rooms : "gồm"
+rooms ||--o{ housekeeping_logs : "ghi nhận"
+
+' Nhóm đặt phòng
+room_types ||--o{ bookings : "giữ chỗ theo"
+rate_plans ||--o{ bookings : "áp dụng"
+promotions |o--o{ bookings : "áp dụng mã"
+guests ||--o{ bookings : "đặt bởi"
+
+' Quan hệ logic khoảng ngày giữa seasons và bookings (không FK cứng)
+seasons }o..o{ bookings : "tính giá theo ngày\n(logic DateRange)"
+
+' Nhóm lưu trú & khai báo công an
+bookings ||--o{ stays : "hiện thực thành"
+rooms ||--o{ stays : "gán phòng"
+stays ||--|{ stay_guests : "có khách"
+guests ||--o{ stay_guests : "lưu trú"
+stays ||--o{ residence_declarations : "khai báo lưu trú"
+
+' Nhóm công nợ, dịch vụ, thanh toán & hóa đơn
+stays ||--|| folios : "có hồ sơ"
+folios ||--o{ folio_charges : "gồm khoản phí (CASCADE)"
+services |o--o{ folio_charges : "tham chiếu"
+folios ||--o| invoices : "xuất"
+bookings |o--o{ payments : "đặt cọc"
+folios |o--o{ payments : "tất toán qua"
+
+' =========================================================
+' 5. GHI CHÚ RÀNG BUỘC TOÀN VẸN & CHỐNG BÁN TRÙNG (RULE 2.5)
+' =========================================================
+note as NoteConstraints
+  <b>Ràng buộc Toàn vẹn & Chống bán trùng (NFR-01 / RULE §2.5):</b>
+  • <b>DateRange [a, b):</b> CHECK (check_in_date < check_out_date) trên bookings & stays;
+    CHECK (start_date < end_date) trên seasons & promotions.
+  • <b>Chồng lấn khoảng ngày:</b> (:req_in < check_out_date AND check_in_date < :req_out).
+  • <b>Chống bán trùng 2 lớp:</b>
+    1) Khóa bi quan dòng: SELECT ... FROM room_types WHERE room_type_id = :id FOR UPDATE.
+    2) PostgreSQL Exclusion Constraint trên stays:
+       EXCLUDE USING gist (room_id WITH =, daterange(check_in_date, check_out_date, '[)') WITH &&).
+  • <b>Kế thừa payments (STI):</b> Gộp CardPayment, BankTransferPayment, CashPayment
+    theo payment_type IN ('CARD', 'BANK_TRANSFER', 'CASH').
+end note
+
+@enduml

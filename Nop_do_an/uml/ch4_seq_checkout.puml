@@ -1,0 +1,164 @@
+@startuml
+title Sơ đồ Tuần tự SD-03 — Trả phòng, tổng hợp chi phí Folio, thanh toán & xuất hóa đơn (Võ Huỳnh Thanh Tâm)
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+skinparam participantPadding 14
+skinparam boxPadding 10
+
+skinparam sequence {
+  ArrowColor #334155
+  ArrowFontColor #0F172A
+  ArrowFontSize 11
+  ActorBorderColor #334155
+  ActorBackgroundColor #F8FAFC
+  ActorFontColor #0F172A
+  ParticipantBorderColor #334155
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantFontColor #0F172A
+  StereotypeFontColor #475569
+  LifeLineBorderColor #64748B
+  LifeLineBackgroundColor #F1F5F9
+  BoxBorderColor #94A3B8
+  BoxBackgroundColor #F8FAFC
+  GroupBorderColor #475569
+  GroupBackgroundColor #F8FAFC
+  GroupHeaderFontColor #0F172A
+  GroupBodyBackgroundColor #FFFFFF
+  DividerBorderColor #94A3B8
+  DividerBackgroundColor #E2E8F0
+  NoteBackgroundColor #FFFBEB
+  NoteBorderColor #D97706
+  NoteFontColor #78350F
+  NoteFontSize 11
+}
+
+autonumber
+
+actor "Lễ tân" as Receptionist
+boundary ":CheckOutUI" as UI
+control ":CheckOutController" as Ctrl
+entity "st:Stay" as Stay
+entity "f:Folio" as Folio
+entity "r:Room" as Room
+entity "bk:Booking" as Booking
+entity "pay:Payment" as Payment
+entity "inv:Invoice" as Invoice
+participant "Cổng thanh toán" as Gateway <<External>>
+
+' ---- Bước 1: Kiểm tra thông tin Stay, phụ thu trả phòng muộn (BR-07) & tổng hợp Folio ----
+Receptionist -> UI : Chọn phòng cần trả (stayId)\n& nhập thời điểm check-out
+activate UI
+
+UI -> Ctrl : loadCheckOutSummary(stayId, checkOutTime)
+activate Ctrl
+
+Ctrl -> Stay : getStayContext(stayId)
+activate Stay
+Stay --> Ctrl : st (actualPeriod, r, bk, f)
+deactivate Stay
+
+opt Kiểm phòng cuối có phát sinh Minibar / bồi thường (UC-05)
+  Ctrl -> Folio : addCharge(extraService, qty)
+  activate Folio
+  Folio --> Ctrl : folioCharge
+  deactivate Folio
+end
+
+Ctrl -> Ctrl : Kiểm tra trả phòng muộn so với 12:00 (BR-07)\n(12h–15h: +30% | 15h–18h: +50% | >18h: +100% giá 1 đêm)
+
+opt Trả phòng muộn sau 12:00 (BR-07)
+  Ctrl -> Folio : addCharge(lateCheckOutFee, 1)
+  activate Folio
+  Folio --> Ctrl : lateFeeCharge
+  deactivate Folio
+end
+
+Ctrl -> Folio : recalculateTotal()
+activate Folio
+note right of Folio
+  Tiền phòng + Dịch vụ & Phụ thu - Cọc - Giảm giá:
+  balanceDue = totalRoomCharge + totalServiceCharge
+  - depositDeducted - discountAmount
+end note
+Folio --> Ctrl : balanceDue, folioDetails
+deactivate Folio
+
+Ctrl --> UI : Trả về bảng kê chi tiết Folio & balanceDue
+deactivate Ctrl
+
+UI --> Receptionist : Hiển thị bảng kê chi tiết\n& số tiền cần thanh toán (balanceDue)
+
+' ---- Bước 2: Chọn phương thức thanh toán & xử lý Payment (<<include>> Thanh toán) ----
+Receptionist -> UI : Xác nhận bảng kê & chọn phương thức thanh toán\n(CardPayment / BankTransferPayment / CashPayment)
+
+UI -> Ctrl : processCheckOut(stayId, paymentType, balanceDue, paymentInfo)
+activate Ctrl
+
+Ctrl -> Payment : <<create>> khởi tạo Payment theo loại\n(CardPayment / BankTransferPayment / CashPayment)
+activate Payment
+Payment --> Ctrl : pay
+deactivate Payment
+
+group <<include>> Thanh toán (Đa hình processPayment)
+  Ctrl -> Payment : processPayment()
+  activate Payment
+
+  opt Thẻ/Chuyển khoản
+    Payment -> Gateway : requestPayment(balanceDue, transactionInfo)
+    activate Gateway
+    Gateway --> Payment : transactionResult(status, transactionRef)
+    deactivate Gateway
+  end
+
+  Payment --> Ctrl : paymentSuccess : bool
+  deactivate Payment
+end
+
+' ---- Bước 3: Xử lý kết quả thanh toán (BR-12 & BR-11) ----
+alt Thành công (paymentSuccess == true)
+  group Giao dịch tất toán nguyên tử (ACID Transaction — BR-12)
+    Ctrl -> Folio : settle(pay)
+    activate Folio
+    Folio --> Ctrl : status = SETTLED, balanceDue = 0
+    deactivate Folio
+
+    Ctrl -> Stay : completeCheckOut()
+    activate Stay
+    Stay --> Ctrl : checkOutTime đã lưu, đóng Stay
+    deactivate Stay
+
+    Ctrl -> Room : changeStatus(TRONG_BAN)
+    activate Room
+    Room --> Ctrl : status = TRONG_BAN (BR-11)
+    deactivate Room
+
+    Ctrl -> Booking : setStatus(DA_TRA_PHONG)
+    activate Booking
+    Booking --> Ctrl : bk -> DA_TRA_PHONG
+    deactivate Booking
+
+    Ctrl -> Invoice : generateFromFolio(f)
+    activate Invoice
+    Invoice --> Ctrl : inv (invoiceNumber, grandTotal)
+    deactivate Invoice
+  end
+
+  Ctrl -> Invoice : exportPdf()
+  activate Invoice
+  Invoice --> Ctrl : invoicePdf
+  deactivate Invoice
+
+  Ctrl --> UI : Hoàn tất Check-out & trả về hóa đơn (inv)
+  UI --> Receptionist : Thông báo trả phòng thành công,\nxuất/in hóa đơn & cập nhật phòng "Trống bẩn"
+else Thất bại (paymentSuccess == false)
+  Ctrl --> UI : Báo lỗi thanh toán & giữ nguyên Folio chưa tất toán
+  UI --> Receptionist : Hiển thị lỗi thanh toán (balanceDue > 0),\ngiữ nguyên Stay/Room/Booking & cho phép thử lại / đổi phương thức
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

@@ -1,0 +1,603 @@
+@startuml
+title Sơ đồ Lớp Mức Thiết kế (Design Class Diagram) — Hệ thống đặt phòng và quản lý khách sạn
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam nodesep 42
+skinparam ranksep 48
+skinparam packageStyle rectangle
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 14
+  FontStyle bold
+}
+
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  BorderThickness 1.25
+  HeaderBackgroundColor #EFF6FF
+  FontColor #0F172A
+  FontStyle bold
+  AttributeFontColor #1E293B
+  AttributeFontSize 11
+  StereotypeFontColor #475569
+  StereotypeFontSize 11
+}
+
+skinparam class<<ValueObject>> {
+  BackgroundColor #FFFBEB
+  HeaderBackgroundColor #FEF3C7
+  BorderColor #D97706
+}
+
+skinparam class<<enumeration>> {
+  BackgroundColor #FFF7ED
+  HeaderBackgroundColor #FFEDD5
+  BorderColor #C2410C
+}
+
+skinparam class<<Controller>> {
+  BackgroundColor #F0F9FF
+  HeaderBackgroundColor #E0F2FE
+  BorderColor #0369A1
+}
+
+skinparam class<<Service>> {
+  BackgroundColor #ECFDF5
+  HeaderBackgroundColor #D1FAE5
+  BorderColor #047857
+}
+
+skinparam class<<interface>> {
+  BackgroundColor #F5F3FF
+  HeaderBackgroundColor #EDE9FE
+  BorderColor #5B21B6
+}
+
+skinparam class<<Adapter>> {
+  BackgroundColor #EEF2FF
+  HeaderBackgroundColor #E0E7FF
+  BorderColor #3730A3
+}
+
+skinparam arrow {
+  Color #334155
+  Thickness 1.2
+  FontColor #0F172A
+  FontSize 11
+}
+
+' =========================================================
+' 1. DOMAIN LAYER (LEFT — 17 LỚP PHÂN TÍCH + 3 ENUMS)
+' =========================================================
+package "Domain Layer" <<Rectangle>> #FFFFFF {
+
+  enum RoomStatus <<enumeration>> {
+    TRONG_SACH
+    CO_KHACH
+    TRONG_BAN
+    DANG_DON
+    BAO_TRI
+  }
+
+  enum BookingStatus <<enumeration>> {
+    TAM_GIU
+    DA_XAC_NHAN
+    DA_NHAN_PHONG
+    DA_TRA_PHONG
+    DA_HUY
+    KHONG_DEN
+  }
+
+  enum PaymentStatus <<enumeration>> {
+    PENDING
+    SUCCEEDED
+    FAILED
+    REFUNDED
+  }
+
+  class DateRange <<ValueObject>> {
+    - startDate: LocalDate
+    - endDate: LocalDate
+    --
+    + DateRange(startDate: LocalDate, endDate: LocalDate)
+    + includes(date: LocalDate): boolean
+    + overlaps(other: DateRange): boolean
+    + getNights(): int
+  }
+
+  class Season {
+    - seasonId: UUID
+    - name: String
+    - period: DateRange
+    - priceMultiplier: BigDecimal
+    --
+    + appliesTo(date: LocalDate): boolean
+    + getPriceMultiplier(): BigDecimal
+  }
+
+  class RatePlan {
+    - ratePlanId: UUID
+    - name: String
+    - weekendMultiplier: BigDecimal
+    - isRefundable: boolean
+    - depositPercent: BigDecimal
+    --
+    + getNightlyRate(date: LocalDate,\n    basePrice: BigDecimal): BigDecimal
+    + isRefundable(): boolean
+    + getDepositPercent(): BigDecimal
+  }
+
+  class PromotionCode {
+    - promoId: UUID
+    - code: String
+    - discountType: String
+    - discountValue: BigDecimal
+    - validPeriod: DateRange
+    - maxUsage: int
+    - usedCount: int
+    - minBookingAmount: BigDecimal
+    --
+    + isValid(range: DateRange, amount: BigDecimal): boolean
+    + calculateDiscount(amount: BigDecimal): BigDecimal
+    + applyDiscount(baseTotal: BigDecimal): BigDecimal
+  }
+
+  class RoomType {
+    - roomTypeId: UUID
+    - code: String
+    - name: String
+    - maxOccupancy: int
+    - area: double
+    - basePrice: BigDecimal
+    - amenities: String
+    - totalActiveRooms: int
+    --
+    + getAvailableCount(range: DateRange): int
+    + calculatePrice(range: DateRange,\n    ratePlan: RatePlan): BigDecimal
+  }
+
+  class Room {
+    - roomId: UUID
+    - roomNumber: String
+    - floor: int
+    - status: RoomStatus
+    --
+    + isAvailable(range: DateRange): boolean
+    + changeStatus(newStatus: RoomStatus): void
+    + getStatus(): RoomStatus
+  }
+
+  class Booking {
+    - bookingId: UUID
+    - bookingCode: String
+    - period: DateRange
+    - roomQuantity: int
+    - depositAmount: BigDecimal
+    - status: BookingStatus
+    - holdExpiresAt: LocalDateTime
+    --
+    + Booking(rt: RoomType, dr: DateRange, qty: int,\n    deposit: BigDecimal, status: BookingStatus, exp: LocalDateTime)
+    + confirmDeposit(): void
+    + cancel(cancelDate: LocalDate): BigDecimal
+    + markNoShow(): void
+    + checkIn(): Stay
+    + setStatus(status: BookingStatus): void
+  }
+
+  class Stay {
+    - stayId: UUID
+    - actualPeriod: DateRange
+    - checkInTime: LocalDateTime
+    - checkOutTime: LocalDateTime
+    - residenceDeclared: boolean
+    - declarationDeadline: LocalDateTime
+    - declarationAckCode: String
+    --
+    + Stay(booking: Booking, checkInTime: LocalDateTime)
+    + assignRoom(room: Room): void
+    + changeRoom(newRoom: Room, reason: String): void
+    + isActiveStay(): boolean
+    + completeCheckOut(): Folio
+    + setDeclarationDeadline(deadline: LocalDateTime): void
+    + setResidenceDeclared(declared: boolean, ackCode: String): void
+  }
+
+  class Guest {
+    - guestId: UUID
+    - fullName: String
+    - phone: String
+    - email: String
+    - idType: String
+    - idNumber: String
+    - nationality: String
+    - guestType: String
+    --
+    + validateIdentityForPolice(): boolean
+  }
+
+  class Folio {
+    - folioId: UUID
+    - totalRoomCharge: BigDecimal
+    - totalServiceCharge: BigDecimal
+    - depositDeducted: BigDecimal
+    - discountAmount: BigDecimal
+    - balanceDue: BigDecimal
+    - status: String
+    --
+    + Folio(stay: Stay)
+    + addCharge(service: Service, qty: int): FolioCharge
+    + deductDeposit(amount: BigDecimal): void
+    + recalculateTotal(): BigDecimal
+    + settle(payment: Payment): void
+  }
+
+  class FolioCharge {
+    - chargeId: UUID
+    - description: String
+    - quantity: int
+    - unitPrice: BigDecimal
+    - subTotal: BigDecimal
+    - chargedAt: LocalDateTime
+    --
+    + FolioCharge(desc: String, qty: int,\n    unitPrice: BigDecimal, chargedAt: LocalDateTime)
+    + getSubTotal(): BigDecimal
+  }
+
+  class Service {
+    - serviceId: UUID
+    - serviceCode: String
+    - name: String
+    - category: String
+    - unitPrice: BigDecimal
+    - unit: String
+    --
+    + getCurrentPrice(): BigDecimal
+  }
+
+  abstract class Payment {
+    # paymentId: UUID
+    # amount: BigDecimal
+    # paidAt: LocalDateTime
+    # paymentType: String
+    # status: PaymentStatus
+    # transactionRef: String
+    --
+    + {abstract} processPayment(): boolean
+    + markSucceeded(ref: String): void
+    + markFailed(): void
+  }
+
+  class CardPayment {
+    - cardBrand: String
+    - maskedCardNumber: String
+    - authCode: String
+    --
+    + processPayment(): boolean
+  }
+
+  class BankTransferPayment {
+    - bankCode: String
+    - accountNumber: String
+    - qrReference: String
+    --
+    + processPayment(): boolean
+  }
+
+  class CashPayment {
+    - receivedAmount: BigDecimal
+    - changeAmount: BigDecimal
+    - cashierName: String
+    --
+    + processPayment(): boolean
+  }
+
+  class Invoice {
+    - invoiceId: UUID
+    - invoiceNumber: String
+    - issuedAt: LocalDateTime
+    - totalAmount: BigDecimal
+    - taxAmount: BigDecimal
+    - grandTotal: BigDecimal
+    --
+    + {static} generateFromFolio(folio: Folio): Invoice
+    + exportPdf(): byte[]
+  }
+
+  ' --- Quan hệ nội tại Domain Layer (Bố cục phẳng, không đè nhãn) ---
+  Season "1" -down-> "1" DateRange : period >
+  Booking "1" -left-> "1" DateRange : period >
+  Stay "1" -left-> "1" DateRange : actualPeriod >
+
+  Booking "0..*" -up-> "1" RatePlan : áp dụng >
+  Booking "0..*" -up-> "0..1" PromotionCode : dùng mã >
+
+  RoomType "1" -- "0..*" Booking : giữ chỗ theo >
+  RoomType "1" -down- "1..*" Room : gồm >
+  Booking "1" -down- "0..*" Stay : hiện thực thành >
+  Stay "0..*" -right- "1" Room : gán phòng >
+  Stay "1..*" -down- "1..*" Guest : khách lưu trú >
+
+  Stay "1" -down- "1" Folio : có hồ sơ >
+  Folio "1" *-right- "0..*" FolioCharge : gồm khoản phí >
+  FolioCharge "0..*" -up-> "1" Service : tham chiếu >
+  Folio "1" -down- "0..1" Invoice : xuất >
+  Folio "1" -down- "0..*" Payment : thanh toán qua >
+
+  CardPayment -up-|> Payment
+  BankTransferPayment -up-|> Payment
+  CashPayment -up-|> Payment
+
+  ' --- Liên kết Enum tại vị trí thoáng ---
+  Booking .right.> BookingStatus
+  Room .up.> RoomStatus
+  Payment .right.> PaymentStatus
+
+  ' --- Căn hàng nội bộ Domain để tách vùng Folio/FolioCharge/Service & RatePlan/Promo ---
+  RatePlan -[hidden]right- PromotionCode
+  PromotionCode -[hidden]down- RoomType
+  BookingStatus -[hidden]down- RoomStatus
+  Room -[hidden]right- Service
+  Room -[hidden]down- Folio
+  Folio -[hidden]right- FolioCharge
+  FolioCharge -[hidden]right- Guest
+  Folio -[hidden]down- Invoice
+  Invoice -[hidden]right- Payment
+  Payment -[hidden]right- PaymentStatus
+}
+
+' =========================================================
+' 2. APPLICATION / SERVICE LAYER (CENTER COLUMN)
+' =========================================================
+package "Application / Service Layer" <<Rectangle>> #F8FAFC {
+
+  class PricingService <<Service>> {
+    - bookingRepo: IBookingRepository
+    - stayRepo: IStayRepository
+    - roomRepo: IRoomRepository
+    --
+    + calculateStayPrice(rt: RoomType,\n    range: DateRange, rp: RatePlan): BigDecimal
+    + saveSeason(season: Season): Season
+    + saveRatePlan(ratePlan: RatePlan): RatePlan
+    + getOccupancyReport(range: DateRange): Map<String, Object>
+  }
+
+  class BookingController <<Controller>> {
+    - bookingService: BookingService
+    --
+    + timPhongTrong(startDate: LocalDate, endDate: LocalDate,\n    roomTypeId: UUID, roomQuantity: int): List<RoomType>
+    + taoDatPhong(guestInfo: Guest, ratePlanId: UUID,\n    promoCode: String): Booking
+    + thanhToanDatCoc(bookingCode: String,\n    paymentType: String, paymentInfo: String): Booking
+    + cancelBooking(bookingCode: String, cancelDate: LocalDate): BigDecimal
+  }
+
+  class BookingService <<Service>> {
+    - bookingRepo: IBookingRepository
+    - roomRepo: IRoomRepository
+    - pricingService: PricingService
+    - paymentGateway: IPaymentGateway
+    - otaGateway: IOtaChannelGateway
+    --
+    + searchAvailable(range: DateRange, roomTypeId: UUID, qty: int): int
+    + createBooking(guest: Guest, rtId: UUID, range: DateRange,\n    qty: int, rpId: UUID, promoCode: String): Booking
+    + processDeposit(bookingCode: String,\n    paymentType: String, paymentInfo: String): Booking
+    + cancelBooking(bookingCode: String, cancelDate: LocalDate): BigDecimal
+    + scanExpiredAndNoShowBookings(now: LocalDateTime): void
+  }
+
+  class StayController <<Controller>> {
+    - stayService: StayService
+    --
+    + getBookingForCheckIn(bookingCode: String): Booking
+    + checkIn(bk: Booking, r: Room,\n    guests: List<Guest>, checkInTime: LocalDateTime): Stay
+    + changeRoom(stayId: UUID, newRoomId: UUID, reason: String): Stay
+  }
+
+  class StayService <<Service>> {
+    - stayRepo: IStayRepository
+    - bookingRepo: IBookingRepository
+    - roomRepo: IRoomRepository
+    - folioRepo: IFolioRepository
+    - residenceGateway: IResidenceDeclarationGateway
+    --
+    + findBookingForCheckIn(bookingCode: String): Booking
+    + checkIn(bk: Booking, r: Room, guests: List<Guest>,\n    checkInTime: LocalDateTime): Stay
+    + changeRoom(stayId: UUID, newRoomId: UUID, reason: String): Stay
+    + declareResidence(stay: Stay, guests: List<Guest>): String
+  }
+
+  class HousekeepingService <<Service>> {
+    - roomRepo: IRoomRepository
+    --
+    + listRoomsByStatus(status: RoomStatus): List<Room>
+    + startCleaning(roomId: UUID): Room
+    + completeCleaning(roomId: UUID): Room
+    + reportMaintenance(roomId: UUID, reason: String): Room
+    + completeMaintenance(roomId: UUID): Room
+  }
+
+  class FolioController <<Controller>> {
+    - folioService: FolioService
+    --
+    + requestAddService(roomId: UUID, serviceId: UUID, qty: int): FolioCharge
+    + confirmAddCharge(stayId: UUID, serviceId: UUID, qty: int): Folio
+  }
+
+  class CheckOutController <<Controller>> {
+    - folioService: FolioService
+    --
+    + loadCheckOutSummary(stayId: UUID,\n    checkOutTime: LocalDateTime): Folio
+    + processCheckOut(stayId: UUID, paymentType: String,\n    balanceDue: BigDecimal, paymentInfo: String): Invoice
+  }
+
+  class FolioService <<Service>> {
+    - folioRepo: IFolioRepository
+    - stayRepo: IStayRepository
+    - roomRepo: IRoomRepository
+    - bookingRepo: IBookingRepository
+    - paymentGateway: IPaymentGateway
+    --
+    + previewServiceCharge(roomId: UUID,\n    serviceId: UUID, qty: int): FolioCharge
+    + addServiceCharge(stayId: UUID, serviceId: UUID, qty: int): Folio
+    + loadCheckOutSummary(stayId: UUID, checkOutTime: LocalDateTime): Folio
+    + processCheckOut(stayId: UUID, paymentType: String,\n    balanceDue: BigDecimal, paymentInfo: String): Invoice
+  }
+
+  BookingController -down-> BookingService
+  StayController -left-> StayService
+  FolioController -left-> FolioService
+  CheckOutController -left-> FolioService
+  BookingService -up-> PricingService
+
+  PricingService -[hidden]down- BookingService
+  BookingService -[hidden]down- StayService
+  StayService -[hidden]down- HousekeepingService
+  HousekeepingService -[hidden]down- FolioService
+
+  PricingService -[hidden]right- BookingController
+  BookingController -[hidden]down- StayController
+  StayController -[hidden]down- FolioController
+  FolioController -[hidden]down- CheckOutController
+}
+
+' =========================================================
+' 3. INFRASTRUCTURE / INTEGRATION LAYER (RIGHT COLUMN)
+' =========================================================
+package "Infrastructure / Integration Layer" <<Rectangle>> #F8FAFC {
+
+  interface IBookingRepository <<interface>> {
+    + findByCode(bookingCode: String): Booking
+    + lockRoomTypeForUpdate(roomTypeId: UUID): RoomType
+    + countOverlappingBookings(roomTypeId: UUID, range: DateRange): int
+    + findExpiredHoldsAndNoShows(now: LocalDateTime): List<Booking>
+    + save(booking: Booking): Booking
+  }
+
+  interface IRoomRepository <<interface>> {
+    + findById(roomId: UUID): Room
+    + findAvailableRooms(roomTypeId: UUID, range: DateRange): List<Room>
+    + findByStatus(status: RoomStatus): List<Room>
+    + save(room: Room): Room
+  }
+
+  interface IStayRepository <<interface>> {
+    + findById(stayId: UUID): Stay
+    + findActiveStayByRoomId(roomId: UUID): Stay
+    + findOverlappingStays(roomId: UUID, range: DateRange): List<Stay>
+    + save(stay: Stay): Stay
+  }
+
+  interface IFolioRepository <<interface>> {
+    + findByStayId(stayId: UUID): Folio
+    + save(folio: Folio): Folio
+    + saveInvoice(invoice: Invoice): Invoice
+  }
+
+  interface IOtaChannelGateway <<interface>> {
+    + syncAvailability(roomTypeId: UUID,\n    range: DateRange, count: int): void
+    + pullBookings(): List<Booking>
+  }
+
+  class BookingComOtaAdapter <<Adapter>> {
+    - apiEndpoint: String
+    - hotelCode: String
+    --
+    + syncAvailability(roomTypeId: UUID,\n    range: DateRange, count: int): void
+    + pullBookings(): List<Booking>
+    - mapOtaJsonToBooking(payload: String): Booking
+  }
+
+  class AgodaOtaAdapter <<Adapter>> {
+    - apiEndpoint: String
+    - apiKey: String
+    --
+    + syncAvailability(roomTypeId: UUID,\n    range: DateRange, count: int): void
+    + pullBookings(): List<Booking>
+    - mapAgodaXmlToBooking(payload: String): Booking
+  }
+
+  interface IResidenceDeclarationGateway <<interface>> {
+    + submitDeclaration(stay: Stay, guests: List<Guest>): String
+    + declareResidence(stay: Stay, guests: List<Guest>): String
+  }
+
+  class PoliceResidencePortalAdapter <<Adapter>> {
+    - portalEndpoint: String
+    - facilityCode: String
+    --
+    + submitDeclaration(stay: Stay, guests: List<Guest>): String
+    + declareResidence(stay: Stay, guests: List<Guest>): String
+    - toPoliceXmlPayload(stay: Stay, guests: List<Guest>): String
+  }
+
+  interface IPaymentGateway <<interface>> {
+    + requestPayment(amount: BigDecimal,\n    transactionRef: String): boolean
+    + refundDeposit(transactionRef: String,\n    refundAmount: BigDecimal): String
+  }
+
+  class VnPayGatewayAdapter <<Adapter>> {
+    - merchantCode: String
+    - hashSecret: String
+    --
+    + requestPayment(amount: BigDecimal,\n    transactionRef: String): boolean
+    + refundDeposit(transactionRef: String,\n    refundAmount: BigDecimal): String
+    - signHmacSha512(data: String): String
+  }
+
+  BookingComOtaAdapter .left.|> IOtaChannelGateway
+  AgodaOtaAdapter .left.|> IOtaChannelGateway
+  PoliceResidencePortalAdapter .left.|> IResidenceDeclarationGateway
+  VnPayGatewayAdapter .left.|> IPaymentGateway
+
+  IBookingRepository -[hidden]down- IOtaChannelGateway
+  IOtaChannelGateway -[hidden]down- IStayRepository
+  IStayRepository -[hidden]down- IResidenceDeclarationGateway
+  IResidenceDeclarationGateway -[hidden]down- IRoomRepository
+  IRoomRepository -[hidden]down- IFolioRepository
+  IFolioRepository -[hidden]down- IPaymentGateway
+}
+
+' =========================================================
+' 4. LIÊN KẾT GIỮA CÁC TẦNG (DOMAIN <- APP -> INFRA)
+' =========================================================
+
+' --- Application -> Domain (Left) ---
+PricingService .left.> Season
+PricingService .left.> RatePlan
+BookingService .left.> RoomType
+BookingService .left.> Booking
+BookingService .left.> PromotionCode
+StayService .left.> Stay
+StayService .left.> Guest
+HousekeepingService .left.> Room
+FolioService .left.> Folio
+FolioService .left.> Service
+FolioService .left.> Payment
+FolioService .left.> Invoice
+
+' --- Application -> Infrastructure (Right) ---
+PricingService .right.> IBookingRepository
+BookingService .right.> IBookingRepository
+BookingService .right.> IOtaChannelGateway
+BookingService .right.> IPaymentGateway
+
+StayService .right.> IStayRepository
+StayService .right.> IBookingRepository
+StayService .right.> IResidenceDeclarationGateway
+
+HousekeepingService .right.> IRoomRepository
+
+FolioService .right.> IFolioRepository
+FolioService .right.> IStayRepository
+FolioService .right.> IPaymentGateway
+
+@enduml

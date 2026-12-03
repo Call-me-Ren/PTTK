@@ -1,0 +1,84 @@
+@startuml
+title Sơ đồ Use Case phân rã Cụm 1 — Đặt phòng, Khuyến mãi & Đặt cọc (Đặng Phú Thành)
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 28
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+' ---- Tác nhân con người (Bên trái) ----
+actor "Khách lẻ" as IndividualGuest
+actor "Khách đoàn" as GroupGuest
+actor "Khách" as Guest
+actor "Lễ tân" as Receptionist
+
+IndividualGuest --|> Guest
+GroupGuest --|> Guest
+
+' ---- Ranh giới hệ thống (Cụm 1) ----
+rectangle "Cụm 1: Đặt phòng, Khuyến mãi & Đặt cọc" {
+  usecase "Tìm phòng trống" as UC_TimPhong
+  usecase "Sửa / Hủy đặt phòng" as UC_SuaHuy
+  usecase UC_DatPhong as "<b>Đặt phòng</b>\n--\n<size:11><i>extension points:</i> Áp dụng khuyến mãi</size>"
+  usecase "Kiểm tra phòng trống" as UC_KiemTraPhong
+  usecase "Áp dụng mã khuyến mãi" as UC_KhuyenMai
+  usecase "Thanh toán" as UC_ThanhToan
+  usecase "Đồng bộ đặt phòng OTA" as UC_DongBoOTA
+}
+
+' ---- Tác nhân hệ thống ngoài (Bên phải) ----
+together {
+  actor "Cổng thanh toán" as PaymentGateway
+  actor "Kênh bán phòng\ntrực tuyến (OTA)" as OtaChannel
+}
+
+' ---- Liên kết tác nhân con người ----
+Guest -- UC_TimPhong
+Guest -- UC_DatPhong
+Guest -- UC_SuaHuy
+
+Receptionist -- UC_TimPhong
+Receptionist -- UC_DatPhong
+Receptionist -- UC_SuaHuy
+
+' ---- Quan hệ <<include>> và <<extend>> ----
+UC_DatPhong ..> UC_KiemTraPhong : <<include>>
+UC_DatPhong ..> UC_ThanhToan : <<include>>
+UC_DatPhong <.. UC_KhuyenMai : <<extend>>\n[Khách có nhập mã khuyến mãi]
+UC_DatPhong <.. UC_DongBoOTA : <<include>>
+
+' ---- Liên kết tác nhân hệ thống ngoài ----
+UC_ThanhToan -- PaymentGateway
+UC_DongBoOTA -- OtaChannel
+
+@enduml
