@@ -254,6 +254,46 @@ export class LocalStore {
   }
 
   /**
+   * Gọi API xác thực khách hàng (/api/auth/register, /api/auth/login, /api/auth/logout)
+   * tuần tự trong hàng đợi đồng bộ rồi tải lại state nhất quán từ SQLite Backend.
+   * @param {'/api/auth/register' | '/api/auth/login' | '/api/auth/logout'} endpoint
+   * @param {Object} [payload]
+   * @param {Object} [options]
+   * @param {string} [options.apiBase]
+   * @returns {Promise<{ data: Object, state: Object }>}
+   */
+  authBackend(endpoint, payload = {}, { apiBase = this.apiBase } = {}) {
+    const task = this._syncQueue.then(async () => {
+      const res = await fetch(`${apiBase}${endpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload || {}),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const msg = data?.error?.message || `Lỗi xác thực tài khoản (HTTP ${res.status}).`;
+        const err = new Error(msg);
+        err.code = data?.error?.code || 'AUTH_ERROR';
+        err.field = data?.error?.field ?? null;
+        err.statusCode = res.status;
+        err.details = data?.error?.details || {};
+        if (data?.error?.details?.fieldErrors) {
+          err.fieldErrors = data.error.details.fieldErrors;
+        }
+        throw err;
+      }
+      const state = await this.loadFromBackend({ apiBase });
+      return { data, state };
+    });
+
+    this._syncQueue = task.catch(() => {});
+    return task;
+  }
+
+  /**
    * Đợi toàn bộ tác vụ đồng bộ Backend đang xếp hàng hoàn tất.
    * @returns {Promise<void>}
    */
@@ -279,6 +319,13 @@ export class LocalStore {
       try {
         const parsed = JSON.parse(raw);
         if (isValidStateShape(parsed)) {
+          if (!Array.isArray(parsed.customerAccounts)) {
+            const seed = createSeedData();
+            parsed.customerAccounts = seed.customerAccounts;
+          }
+          if (parsed.currentCustomerId === undefined) {
+            parsed.currentCustomerId = null;
+          }
           return parsed;
         }
       } catch {

@@ -32,6 +32,11 @@ import { FolioService } from '../src/domain/FolioService.js';
 import { HousekeepingService } from '../src/domain/HousekeepingService.js';
 import { GuestService } from '../src/domain/GuestService.js';
 import { ReportService } from '../src/domain/ReportService.js';
+import {
+  registerCustomer,
+  loginCustomer,
+  logoutCustomer,
+} from '../src/domain/AuthService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -67,6 +72,8 @@ const NOT_FOUND_CODES = new Set([
   'API_ROUTE_NOT_FOUND',
 ]);
 
+const UNAUTHORIZED_CODES = new Set(['INVALID_CREDENTIALS']);
+
 const BAD_REQUEST_CODES = new Set([
   'INVALID_JSON',
   'INVALID_PAYLOAD',
@@ -91,6 +98,13 @@ const BAD_REQUEST_CODES = new Set([
   'INVALID_MULTIPLIER',
   'INVALID_SEASON_RANGE',
   'INVALID_RATE_PLAN_INPUT',
+  'INVALID_FULL_NAME',
+  'INVALID_EMAIL',
+  'INVALID_PHONE',
+  'WEAK_PASSWORD',
+  'INVALID_ID_TYPE',
+  'INVALID_ID_NUMBER',
+  'INVALID_AUTH_INPUT',
   'VALIDATION_ERROR',
   'INVALID_STATE',
 ]);
@@ -122,10 +136,16 @@ function classifyHttpError(err) {
 
   if (err instanceof DomainError) {
     let statusCode = 409;
-    if (NOT_FOUND_CODES.has(err.code)) {
+    if (UNAUTHORIZED_CODES.has(err.code)) {
+      statusCode = 401;
+    } else if (NOT_FOUND_CODES.has(err.code)) {
       statusCode = 404;
     } else if (BAD_REQUEST_CODES.has(err.code)) {
       statusCode = 400;
+    }
+    const details = { ...(err.details || {}) };
+    if (err.fieldErrors && !details.fieldErrors) {
+      details.fieldErrors = err.fieldErrors;
     }
     return {
       statusCode,
@@ -133,7 +153,7 @@ function classifyHttpError(err) {
         code: err.code,
         field: err.field ?? null,
         message: err.message,
-        details: err.details || {},
+        details,
       },
     };
   }
@@ -424,6 +444,32 @@ export function createAppServer({ dbPath = DEFAULT_DB_PATH, port = 8080 } = {}) 
 
       // Parse JSON body for write endpoints
       const body = await readJsonBody(req);
+
+      // 2b. Customer Auth endpoints
+      if (method === 'POST' && pathname === '/api/auth/register') {
+        const { result, state } = executeStateMutation(db, (draft) =>
+          registerCustomer(draft, body, body?.now)
+        );
+        return sendJson(res, 201, {
+          ...result,
+          currentCustomerId: state.currentCustomerId,
+        });
+      }
+
+      if (method === 'POST' && pathname === '/api/auth/login') {
+        const { result, state } = executeStateMutation(db, (draft) =>
+          loginCustomer(draft, body)
+        );
+        return sendJson(res, 200, {
+          ...result,
+          currentCustomerId: state.currentCustomerId,
+        });
+      }
+
+      if (method === 'POST' && pathname === '/api/auth/logout') {
+        const { result } = executeStateMutation(db, (draft) => logoutCustomer(draft));
+        return sendJson(res, 200, result);
+      }
 
       // 3. Bookings & OTA endpoints
       if (method === 'POST' && pathname === '/api/bookings/scan-noshow') {
@@ -787,6 +833,6 @@ if (isExecutedDirectly()) {
     console.log(
       `[SGU Hotel PMS] Full-Stack SQLite Backend đang chạy tại http://localhost:${actualPort}`
     );
-    console.log(`[SGU Hotel PMS] SQLite DB: ${dbPath} (16 bảng 3NF, node:sqlite)`);
+    console.log(`[SGU Hotel PMS] SQLite DB: ${dbPath} (17 bảng, node:sqlite)`);
   });
 }

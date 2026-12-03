@@ -62,12 +62,12 @@ async function apiRequest(baseUrl, method, path, body = undefined) {
   return { status: res.status, headers: res.headers, data: json };
 }
 
-describe('SQLite Database Layer (node:sqlite — 16 bảng 3NF & ràng buộc toàn vẹn)', () => {
-  it('tạo đủ đúng 16 bảng SQLite khớp schema.sql, bật PRAGMA foreign_keys = ON và nạp SeedData nguyên bản', () => {
+describe('SQLite Database Layer (node:sqlite — 17 bảng 3NF & ràng buộc toàn vẹn)', () => {
+  it('tạo đủ đúng 17 bảng SQLite (16 bảng nghiệp vụ + customer_accounts), bật PRAGMA foreign_keys = ON và nạp SeedData nguyên bản', () => {
     const db = openDatabase(':memory:');
     try {
       initSchema(db);
-      assert.equal(getTableCount(db), 16);
+      assert.equal(getTableCount(db), 17);
 
       const fkPragma = db.prepare('PRAGMA foreign_keys').get();
       assert.equal(fkPragma.foreign_keys, 1);
@@ -167,7 +167,7 @@ describe('REST API & Full-Stack Server (node:http + node:sqlite)', () => {
       // 1. GET /api/health
       const health = await apiRequest(app.baseUrl, 'GET', '/api/health');
       assert.equal(health.status, 200);
-      assert.deepEqual(health.data, { ok: true, engine: 'node:sqlite', tables: 16 });
+      assert.deepEqual(health.data, { ok: true, engine: 'node:sqlite', tables: 17 });
 
       // 2. GET /api/state & kiểm tra phục vụ Static files
       const stateRes = await apiRequest(app.baseUrl, 'GET', '/api/state');

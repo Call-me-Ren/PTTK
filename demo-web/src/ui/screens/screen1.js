@@ -6,6 +6,7 @@
 
 import { DateRange } from '../../domain/DateRange.js';
 import * as BookingService from '../../domain/BookingService.js';
+import { getCurrentCustomer } from '../../domain/AuthService.js';
 import {
   DomainError,
   createPricingEngineFromState,
@@ -49,7 +50,56 @@ const uiState = {
   selectedPaymentType: PaymentType.CARD,
   activeBookingId: null,
   confirmedBookingId: null,
+  syncedCustomerId: null,
 };
+
+function buildGuestFormFromCustomer(currentCustomer) {
+  if (!currentCustomer) {
+    return { fullName: '', phone: '', email: '', idNumber: '' };
+  }
+  const { account, guest } = currentCustomer;
+  return {
+    fullName: guest?.fullName || '',
+    phone: guest?.phone || account?.phone || '',
+    email: account?.email || guest?.email || '',
+    idNumber: guest?.idNumber || '',
+  };
+}
+
+function renderCustomerAuthBanner(currentCustomer, ui) {
+  if (currentCustomer) {
+    const displayName = currentCustomer.guest?.fullName || currentCustomer.account.email;
+    return `
+      <div class="s1-auth-banner is-logged-in" id="s1-customer-auth-banner">
+        <div class="s1-auth-banner-main">
+          <div class="s1-auth-banner-title">
+            Tài khoản khách: <strong>${ui.escapeHtml(displayName)}</strong>
+          </div>
+          <div class="s1-auth-banner-sub">
+            ${ui.escapeHtml(currentCustomer.account.email)} &bull; Đã tự động điền thông tin từ hồ sơ
+          </div>
+        </div>
+        <div class="s1-auth-banner-actions">
+          <button type="button" class="btn btn-outline btn-xs" data-action="refill-customer-info">Điền lại</button>
+          <button type="button" class="btn btn-outline btn-xs" data-action="s1-logout">Đăng xuất</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="s1-auth-banner is-guest" id="s1-customer-auth-banner">
+      <div class="s1-auth-banner-main">
+        <div class="s1-auth-banner-title">Đặt phòng với tư cách Khách vãng lai</div>
+        <div class="s1-auth-banner-sub">Đăng nhập để tự động điền sẵn họ tên, SĐT, email &amp; CCCD</div>
+      </div>
+      <div class="s1-auth-banner-actions">
+        <button type="button" class="btn btn-outline btn-xs" data-action="s1-open-login">Đăng nhập</button>
+        <button type="button" class="btn btn-primary btn-xs" data-action="s1-open-register">Đăng ký</button>
+      </div>
+    </div>
+  `;
+}
 
 function getSafeRange(checkInDate, checkOutDate) {
   try {
@@ -406,6 +456,7 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
         <span class="badge badge-primary">UC-01</span>
       </div>
       <div class="card-body">
+        ${renderCustomerAuthBanner(getCurrentCustomer(state), ui)}
         <div id="s1-booking-error-banner" hidden></div>
 
         <form id="s1-booking-form" novalidate>
@@ -633,6 +684,25 @@ function openOtaSimulationModal(container, ctx) {
 export function render(container, ctx) {
   const ui = ctx.ui;
   const state = ctx.getState();
+  const currentCustomer = getCurrentCustomer(state);
+  const currentAccountId = currentCustomer?.account?.accountId || null;
+
+  if (currentAccountId !== uiState.syncedCustomerId) {
+    if (currentCustomer) {
+      uiState.guestForm = buildGuestFormFromCustomer(currentCustomer);
+    } else if (uiState.syncedCustomerId !== null) {
+      uiState.guestForm = { fullName: '', phone: '', email: '', idNumber: '' };
+    }
+    uiState.syncedCustomerId = currentAccountId;
+  } else if (
+    currentCustomer &&
+    !uiState.guestForm.fullName &&
+    !uiState.guestForm.phone &&
+    !uiState.guestForm.email &&
+    !uiState.guestForm.idNumber
+  ) {
+    uiState.guestForm = buildGuestFormFromCustomer(currentCustomer);
+  }
 
   if (
     uiState.activeBookingId &&
@@ -995,7 +1065,39 @@ export function render(container, ctx) {
       uiState.confirmedBookingId = null;
       uiState.promoCodeInput = '';
       uiState.appliedPromoCode = '';
-      uiState.guestForm = { fullName: '', phone: '', email: '', idNumber: '' };
+      uiState.guestForm = buildGuestFormFromCustomer(getCurrentCustomer(ctx.getState()));
+      render(container, ctx);
+    });
+  }
+
+  const s1LoginBtn = container.querySelector('[data-action="s1-open-login"]');
+  if (s1LoginBtn) {
+    s1LoginBtn.addEventListener('click', () => {
+      syncGuestInputsFromDom(container.querySelector('#s1-booking-panel'));
+      ctx.openAuthModal?.('login');
+    });
+  }
+
+  const s1RegisterBtn = container.querySelector('[data-action="s1-open-register"]');
+  if (s1RegisterBtn) {
+    s1RegisterBtn.addEventListener('click', () => {
+      syncGuestInputsFromDom(container.querySelector('#s1-booking-panel'));
+      ctx.openAuthModal?.('register');
+    });
+  }
+
+  const s1LogoutBtn = container.querySelector('[data-action="s1-logout"]');
+  if (s1LogoutBtn) {
+    s1LogoutBtn.addEventListener('click', () => {
+      ctx.logoutCustomer?.();
+    });
+  }
+
+  const refillBtn = container.querySelector('[data-action="refill-customer-info"]');
+  if (refillBtn) {
+    refillBtn.addEventListener('click', () => {
+      const latestCustomer = getCurrentCustomer(ctx.getState());
+      uiState.guestForm = buildGuestFormFromCustomer(latestCustomer);
       render(container, ctx);
     });
   }

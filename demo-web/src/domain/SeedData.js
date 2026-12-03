@@ -1,5 +1,5 @@
 /**
- * SeedData.js — Dữ liệu khởi tạo chuẩn khớp 100% với Chương 3, Chương 5 & Chương 6 (ERD 16 bảng).
+ * SeedData.js — Dữ liệu khởi tạo chuẩn khớp 100% với Chương 3, Chương 5 & Chương 6 (ERD 16 bảng + customer_accounts).
  * Bao gồm:
  * - Enums trạng thái chuẩn UML (RoomStatus, BookingStatus, PaymentStatus, PaymentType, SourceChannel)
  * - 4 hạng phòng: Standard (600k), Superior (850k), Deluxe (1.200k), Family Suite (1.800k)
@@ -8,8 +8,10 @@
  * - Mùa giá (Seasons: Cao điểm 1.30, Bình thường 1.00, Thấp điểm 0.85) không chồng lấn DateRange
  * - Chính sách giá (RatePlans: Tiêu chuẩn deposit 30% + cuối tuần 1.20, Không hoàn hủy deposit 100%)
  * - Mã khuyến mãi (Promotions: WELCOME10, VIP20, GIAM200K, mẫu hết hạn / hết lượt)
- * - Dữ liệu mẫu: guests, bookings, stays, stayGuests, residenceDeclarations, folios, folioCharges, payments, invoices, housekeepingLogs
+ * - Dữ liệu mẫu: guests, customerAccounts, bookings, stays, stayGuests, residenceDeclarations, folios, folioCharges, payments, invoices, housekeepingLogs
  */
+
+import { hashPassword } from './DomainUtils.js';
 
 export const RoomStatus = Object.freeze({
   TRONG_SACH: 'TRONG_SACH',
@@ -811,6 +813,25 @@ export const HOUSEKEEPING_LOGS = Object.freeze([
   },
 ]);
 
+export const CUSTOMER_ACCOUNTS = Object.freeze([
+  {
+    accountId: 'ACC-01',
+    guestId: 'G-01',
+    email: 'minh.nguyen@example.com',
+    phone: '0901234567',
+    passwordHash: hashPassword('123456'),
+    createdAt: '2026-11-25T09:00:00',
+  },
+  {
+    accountId: 'ACC-02',
+    guestId: 'G-02',
+    email: 'lan.tran@example.com',
+    phone: '0912345678',
+    passwordHash: hashPassword('123456'),
+    createdAt: '2026-11-26T14:00:00',
+  },
+]);
+
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
@@ -827,6 +848,8 @@ export function createSeedData() {
     ratePlans: deepClone(RATE_PLANS),
     promotions: deepClone(PROMOTIONS),
     guests: deepClone(GUESTS),
+    customerAccounts: deepClone(CUSTOMER_ACCOUNTS),
+    currentCustomerId: null,
     bookings: deepClone(BOOKINGS),
     stays: deepClone(STAYS),
     stayGuests: deepClone(STAY_GUESTS),

@@ -27,6 +27,7 @@ export const TABLE_NAMES = Object.freeze([
   'rooms',
   'housekeeping_logs',
   'guests',
+  'customer_accounts',
   'bookings',
   'stays',
   'stay_guests',
@@ -141,6 +142,18 @@ CREATE TABLE IF NOT EXISTS guests (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_guests_unique_id_number
   ON guests(id_number) WHERE id_number <> '';
+
+-- 7b. Tài khoản đăng nhập khách hàng (AuthService)
+CREATE TABLE IF NOT EXISTS customer_accounts (
+  account_id    TEXT PRIMARY KEY,
+  guest_id      TEXT NOT NULL REFERENCES guests(guest_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  email         TEXT NOT NULL UNIQUE,
+  phone         TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  created_at    TEXT NOT NULL,
+  is_current    INTEGER NOT NULL DEFAULT 0,
+  CHECK (is_current IN (0, 1))
+);
 
 -- 8. Đơn đặt phòng theo RoomType & khoảng nửa mở [check_in_date, check_out_date)
 CREATE TABLE IF NOT EXISTS bookings (
@@ -380,6 +393,7 @@ CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments (booking_id);
 CREATE INDEX IF NOT EXISTS idx_payments_folio ON payments (folio_id);
 CREATE INDEX IF NOT EXISTS idx_residence_decl_stay ON residence_declarations (stay_id, status);
 CREATE INDEX IF NOT EXISTS idx_housekeeping_logs_room ON housekeeping_logs (room_id, logged_at DESC);
+CREATE INDEX IF NOT EXISTS idx_customer_accounts_guest ON customer_accounts (guest_id);
 `;
 
 const DELETE_ORDER_TABLES = [
@@ -392,6 +406,7 @@ const DELETE_ORDER_TABLES = [
   'stay_guests',
   'stays',
   'bookings',
+  'customer_accounts',
   'guests',
   'housekeeping_logs',
   'rooms',
@@ -454,11 +469,15 @@ export function openDatabase(dbPath = DEFAULT_DB_PATH) {
 }
 
 /**
- * Tạo đủ 16 bảng, triggers và indexes chuẩn 3NF trên SQLite.
+ * Tạo đủ 17 bảng (16 bảng 3NF + customer_accounts), triggers và indexes trên SQLite.
  * @param {DatabaseSync} db
  */
 export function initSchema(db) {
   db.exec(SCHEMA_SQL);
+  const accountCols = db.prepare('PRAGMA table_info(customer_accounts)').all();
+  if (!accountCols.some((c) => c.name === 'is_current')) {
+    db.exec('ALTER TABLE customer_accounts ADD COLUMN is_current INTEGER NOT NULL DEFAULT 0;');
+  }
 }
 
 /**
@@ -617,6 +636,23 @@ function writeFullStateWithinTransaction(db, state) {
       String(g.idNumber ?? ''),
       g.nationality || 'Việt Nam',
       g.guestType || 'KHACH_LE'
+    );
+  }
+
+  const insertCustomerAccount = db.prepare(`
+    INSERT INTO customer_accounts (
+      account_id, guest_id, email, phone, password_hash, created_at, is_current
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const acc of state.customerAccounts || []) {
+    insertCustomerAccount.run(
+      acc.accountId,
+      acc.guestId,
+      String(acc.email).trim().toLowerCase(),
+      String(acc.phone ?? '').trim(),
+      String(acc.passwordHash ?? ''),
+      acc.createdAt,
+      state.currentCustomerId && state.currentCustomerId === acc.accountId ? 1 : 0
     );
   }
 
@@ -933,6 +969,24 @@ export function loadFullStateFromDb(db) {
       guestType: g.guest_type,
     }));
 
+  let currentCustomerId = null;
+  const customerAccounts = db
+    .prepare('SELECT * FROM customer_accounts ORDER BY rowid ASC')
+    .all()
+    .map((acc) => {
+      if (Number(acc.is_current) === 1) {
+        currentCustomerId = acc.account_id;
+      }
+      return {
+        accountId: acc.account_id,
+        guestId: acc.guest_id,
+        email: acc.email,
+        phone: acc.phone,
+        passwordHash: acc.password_hash,
+        createdAt: acc.created_at,
+      };
+    });
+
   const bookings = db
     .prepare('SELECT * FROM bookings ORDER BY rowid ASC')
     .all()
@@ -1111,6 +1165,8 @@ export function loadFullStateFromDb(db) {
     ratePlans,
     promotions,
     guests,
+    customerAccounts,
+    currentCustomerId,
     bookings,
     stays,
     stayGuests,
