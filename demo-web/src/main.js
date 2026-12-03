@@ -121,18 +121,22 @@ export function bootstrapApp() {
   function updateStorageIndicator() {
     if (!storageBadge) return;
     const mode = localStore.getStorageMode();
+    const isSqlite = mode === 'sqlite';
     const isLocal = mode === 'localStorage';
     const roomCount = Array.isArray(appState.rooms) ? appState.rooms.length : 0;
     const bookingCount = Array.isArray(appState.bookings) ? appState.bookings.length : 0;
 
-    storageBadge.classList.toggle('is-local', isLocal);
-    storageBadge.classList.toggle('is-memory', !isLocal);
-    storageBadge.title = isLocal
-      ? `Đang lưu bền vững trong LocalStorage (${localStore.storageKey})`
-      : 'LocalStorage không khả dụng — đang dùng bộ nhớ tạm (Memory Fallback)';
+    storageBadge.classList.toggle('is-local', isSqlite || isLocal);
+    storageBadge.classList.toggle('is-memory', !isSqlite && !isLocal);
+    storageBadge.title = isSqlite
+      ? 'Đang kết nối SQLite Backend thật (node:sqlite • 16 bảng 3NF)'
+      : isLocal
+        ? `Đang lưu bền vững trong LocalStorage (${localStore.storageKey})`
+        : 'LocalStorage không khả dụng — đang dùng bộ nhớ tạm (Memory Fallback)';
+    const modeLabel = isSqlite ? 'SQLite Backend' : isLocal ? 'LocalStorage' : 'Bộ nhớ tạm';
     storageBadge.innerHTML = `
       <span class="storage-dot" aria-hidden="true"></span>
-      <span>${isLocal ? 'LocalStorage' : 'Bộ nhớ tạm'} • ${roomCount}P/${bookingCount}Đ</span>
+      <span>${modeLabel} • ${roomCount}P/${bookingCount}Đ</span>
     `;
   }
 
@@ -191,9 +195,60 @@ export function bootstrapApp() {
     }
   }
 
+  function syncStateToBackendAsync(nextState) {
+    if (!localStore.isBackendMode()) return;
+    localStore
+      .syncToBackend(nextState)
+      .then((savedState) => {
+        appState = savedState;
+        updateStorageIndicator();
+        updateSidebarRoomLegend();
+      })
+      .catch(async (err) => {
+        UiUtils.showToast(err.message, 'error', {
+          title: 'Lỗi đồng bộ SQLite Backend',
+        });
+        try {
+          appState = await localStore.loadFromBackend();
+          updateStorageIndicator();
+          updateSidebarRoomLegend();
+          renderActiveScreen();
+        } catch {
+          // Bỏ qua nếu mất kết nối tạm thời
+        }
+      });
+  }
+
+  const backendReadyPromise = (async () => {
+    const probe = await localStore.detectBackend({ timeoutMs: 600 });
+    if (!probe.available) {
+      localStore.setBackendMode(false);
+      updateStorageIndicator();
+      return false;
+    }
+    try {
+      const remoteState = await localStore.loadFromBackend();
+      appState = remoteState;
+      updateStorageIndicator();
+      updateSidebarRoomLegend();
+      renderActiveScreen();
+      return true;
+    } catch {
+      localStore.setBackendMode(false);
+      updateStorageIndicator();
+      return false;
+    }
+  })();
+
   const ctx = {
     localStore,
     ui: UiUtils,
+    whenReady() {
+      return backendReadyPromise;
+    },
+    whenSynced() {
+      return localStore.waitForPendingSync();
+    },
     getState() {
       return appState;
     },
@@ -205,6 +260,7 @@ export function bootstrapApp() {
       if (rerender) {
         renderActiveScreen();
       }
+      syncStateToBackendAsync(state);
       return result;
     },
     replaceState(nextState, { rerender = true } = {}) {
@@ -214,6 +270,7 @@ export function bootstrapApp() {
       if (rerender) {
         renderActiveScreen();
       }
+      syncStateToBackendAsync(appState);
       return appState;
     },
     resetToSeed() {
@@ -226,11 +283,34 @@ export function bootstrapApp() {
       updateSidebarRoomLegend();
       updateActiveNav();
       renderActiveScreen();
-      UiUtils.showToast(
-        'Đã khôi phục dữ liệu mẫu chuẩn (20 phòng, 13 dịch vụ, đồng hồ 02/12/2026 14:35).',
-        'success',
-        { title: 'Khôi phục dữ liệu mẫu' }
-      );
+
+      if (localStore.isBackendMode()) {
+        localStore
+          .resetBackend()
+          .then((freshState) => {
+            appState = freshState;
+            updateStorageIndicator();
+            updateSidebarRoomLegend();
+            updateActiveNav();
+            renderActiveScreen();
+            UiUtils.showToast(
+              'Đã khôi phục SQLite Backend về dữ liệu mẫu chuẩn (20 phòng, 13 dịch vụ, đồng hồ 02/12/2026 14:35).',
+              'success',
+              { title: 'Khôi phục dữ liệu mẫu' }
+            );
+          })
+          .catch((err) => {
+            UiUtils.showToast(err.message, 'error', {
+              title: 'Lỗi khôi phục SQLite Backend',
+            });
+          });
+      } else {
+        UiUtils.showToast(
+          'Đã khôi phục dữ liệu mẫu chuẩn (20 phòng, 13 dịch vụ, đồng hồ 02/12/2026 14:35).',
+          'success',
+          { title: 'Khôi phục dữ liệu mẫu' }
+        );
+      }
       return appState;
     },
     getNow() {
@@ -280,6 +360,17 @@ export function bootstrapApp() {
       updateStorageIndicator();
       updateSidebarRoomLegend();
       renderActiveScreen();
+      if (localStore.isBackendMode()) {
+        localStore
+          .loadFromBackend()
+          .then((freshState) => {
+            appState = freshState;
+            updateStorageIndicator();
+            updateSidebarRoomLegend();
+            renderActiveScreen();
+          })
+          .catch(() => {});
+      }
     },
   };
 

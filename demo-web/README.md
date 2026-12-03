@@ -1,15 +1,36 @@
 # SGU Hotel PMS — Bản Web Demo (Đồ án 8 • Nhóm 8)
 
-Ứng dụng Web Demo **Hệ thống Đặt phòng và Quản lý Khách sạn** (`20 phòng`, `4 hạng phòng`, `13 dịch vụ phụ trợ`), cài đặt thuần **HTML/CSS + ES Modules (Vanilla JS)** và lưu trữ bền vững trên **LocalStorage** (không cần Internet, không cần cài đặt CSDL hay backend khi mang laptop lên lớp bảo vệ).
+Ứng dụng Web Demo **Hệ thống Đặt phòng và Quản lý Khách sạn** (`20 phòng`, `4 hạng phòng`, `13 dịch vụ phụ trợ`), cài đặt thuần **HTML/CSS + ES Modules (Vanilla JS)** và hỗ trợ **2 chế độ chạy**:
+1. **Chế độ Full-Stack (Node.js + SQLite 16 bảng thật):** Không cần `npm install` (dùng `node:http` & `node:sqlite` tích hợp sẵn), tự động lưu bền vững vào `data/hotel.db` với transaction `BEGIN IMMEDIATE`.
+2. **Chế độ Offline (LocalStorage):** Chạy qua `python -m http.server`, lưu trữ ngay trên trình duyệt mà không cần backend.
 
 ---
 
-## 1. Cách khởi động & mở trên trình duyệt (100% Offline/Local)
+## 1. Cách khởi động & mở trên trình duyệt
 
 > [!IMPORTANT]
-> **Không mở trực tiếp file `index.html` bằng giao thức `file://`** (nhấp đúp file), vì trình duyệt sẽ chặn tải các tệp `<script type="module">` theo chính sách CORS. Hãy khởi động một HTTP server cục bộ ngay trong thư mục `demo-web/` theo **1 trong 2 cách** dưới đây:
+> **Không mở trực tiếp file `index.html` bằng giao thức `file://`** (nhấp đúp file), vì trình duyệt sẽ chặn tải các tệp `<script type="module">` theo chính sách CORS.
 
-### Cách 1: Dùng Python (có sẵn trên hầu hết máy Windows / macOS / Linux)
+### Chế độ A (Khuyên dùng): Full-Stack Node.js + SQLite Backend (16 bảng 3NF)
+Yêu cầu **Node.js >= 22.5 / 26** (không cần `npm install`). Mở Terminal / PowerShell tại thư mục `demo-web/` và chạy **1 trong 2 lệnh**:
+
+```bash
+npm start
+```
+
+hoặc:
+
+```bash
+node server/server.js
+```
+
+Server khởi động mặc định tại cổng `8080` (có thể đổi bằng biến môi trường `PORT=3000 node server/server.js`), tự tạo CSDL SQLite `demo-web/data/hotel.db` với đủ **16 bảng quan hệ 3NF** khớp `../database/schema.sql`, phục vụ cả giao diện lẫn REST API `/api/*`.
+- Mở trình duyệt tại `http://localhost:8080` — badge trên thanh Topbar sẽ tự động hiển thị **`SQLite Backend • 20P/7Đ`**.
+- Mọi thao tác trên 8 màn hình và nút `Reset Dữ liệu Mẫu` đều đồng bộ nguyên tử (`BEGIN IMMEDIATE ... COMMIT`) xuống SQLite.
+
+### Chế độ B: Offline hoàn toàn (LocalStorage trên trình duyệt)
+
+#### Cách 1: Dùng Python (có sẵn trên hầu hết máy Windows / macOS / Linux)
 Mở Terminal / PowerShell tại thư mục `demo-web/` và chạy:
 
 ```bash
@@ -18,15 +39,16 @@ python -m http.server 8080
 
 Sau đó mở trình duyệt (Microsoft Edge / Google Chrome / Firefox) và truy cập:
 - **URL chính:** `http://localhost:8080` (hoặc `http://127.0.0.1:8080/#screen-1`)
+- Khi không có Backend Node.js, ứng dụng tự động giữ chế độ Offline và badge Topbar hiển thị **`LocalStorage • 20P/7Đ`**.
 
-### Cách 2: Dùng Node.js (`npx serve`)
+#### Cách 2: Dùng Node.js (`npx serve`)
 Mở Terminal / PowerShell tại thư mục `demo-web/` và chạy:
 
 ```bash
 npx serve . -l 8080
 ```
 
-*(Hoặc nếu máy chưa từng tải `serve` và đang không có mạng: có thể dùng `python -m http.server 8080` hoặc câu lệnh HTTP server 1 dòng bằng Node.js `node -e ...` / Live Server trên VS Code).*
+*(Hoặc nếu máy chưa từng tải `serve` và đang không có mạng: có thể dùng `python -m http.server 8080` hoặc Live Server trên VS Code).*
 
 Sau khi mở trình duyệt, truy cập `http://localhost:8080/#screen-1` (nếu muốn mở trực tiếp **Sơ đồ phòng theo ngày cho lễ tân**, truy cập `http://localhost:8080/#screen-3`).
 
@@ -52,6 +74,7 @@ Bộ kiểm thử bao gồm:
 - `tests/folio_housekeeping.test.js`: `FolioService` (`UC-05`, `UC-06`, `BR-07`, `BR-12`), `HousekeepingService` (`UC-07`, `SMD-01`, `BR-11`), `GuestService` (`UC-08`), `ReportService` (`UC-10`), `LocalStore`.
 - `tests/e2e_lifecycle.test.js`: Kiểm thử E2E trọn vòng đời từ `UC-01` → `UC-03` → `UC-04` → `UC-05` → `UC-06` → `UC-07` → `UC-10`.
 - `tests/ui_shell.test.js` & `tests/screen3_rack.test.js`: Kiểm thử router 8 màn hình, `UiUtils` và ma trận Room Rack.
+- `tests/backend_api.test.js`: Kiểm thử CSDL SQLite 16 bảng (`node:sqlite`), ràng buộc `CHECK`/`FOREIGN KEY`, toàn bộ REST API `/api/*`, đồng bộ `LocalStore` và kiểm thử 10 request đặt phòng đồng thời (`Promise.all`) chống overbooking (`201` vs `409 Conflict`).
 
 ---
 
@@ -80,4 +103,4 @@ Bộ kiểm thử bao gồm:
      - `23:20` → kiểm chứng hạn thông báo lưu trú chuyển sang `08:00` sáng hôm sau (`BR-10`).
    - Bấm **`+16p`** để tua nhanh 16 phút kiểm thử tự động hủy đơn `Tạm giữ` quá 15 phút (`BR-03`).
 2. **Nút `Reset Dữ liệu Mẫu`:**
-   - Bấm để khôi phục ngay toàn bộ `LocalStorage` về trạng thái mẫu ban đầu (20 phòng chuẩn, 7 đơn đặt phòng, 5 lượt lưu trú, đồng hồ `02/12/2026 14:35`) trước khi bắt đầu phiên demo mới.
+   - Bấm để khôi phục ngay toàn bộ SQLite Backend (hoặc `LocalStorage` khi chạy Offline) về trạng thái mẫu ban đầu (20 phòng chuẩn, 7 đơn đặt phòng, 5 lượt lưu trú, đồng hồ `02/12/2026 14:35`) trước khi bắt đầu phiên demo mới.

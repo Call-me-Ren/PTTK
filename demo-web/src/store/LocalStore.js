@@ -1,8 +1,10 @@
 /**
  * LocalStore.js — Lớp lưu trữ trạng thái ứng dụng (State Persistence).
- * - Khi chạy trên trình duyệt: lưu & tải dữ liệu JSON từ `localStorage`.
+ * - Khi có SQLite Backend (`node server/server.js`): tự động phát hiện `/api/health`,
+ *   tải state từ `GET /api/state`, đồng bộ ghi xuống SQLite qua `PUT /api/state`
+ *   và khôi phục mẫu qua `POST /api/reset`.
+ * - Khi chạy offline (`python -m http.server`): lưu & tải dữ liệu JSON từ `localStorage`.
  * - Khi chạy trên Node.js (hoặc trình duyệt chặn storage): tự động fallback sang bộ nhớ in-memory.
- * - Hỗ trợ `resetToSeedData()` để khôi phục dữ liệu chuẩn 20 phòng & 13 dịch vụ.
  *
  * Chạy thuần ES Module trên cả Node.js và trình duyệt offline.
  */
@@ -80,21 +82,183 @@ export class LocalStore {
    * @param {Object} [options]
    * @param {string} [options.storageKey]
    * @param {Storage | null} [options.storage] - Có thể truyền mock Storage khi kiểm thử
+   * @param {string} [options.apiBase] - Base URL cho REST API khi kết nối SQLite Backend
    */
-  constructor({ storageKey = DEFAULT_STORAGE_KEY, storage = undefined } = {}) {
+  constructor({ storageKey = DEFAULT_STORAGE_KEY, storage = undefined, apiBase = '' } = {}) {
     this.storageKey = storageKey;
+    this.apiBase = apiBase;
     const candidateStorage =
       storage !== undefined ? storage : resolveDefaultStorage();
 
     this._backend = isValidStorageBackend(candidateStorage) ? candidateStorage : null;
+    this._sqliteBackendActive = false;
+    this._syncQueue = Promise.resolve();
   }
 
   /**
-   * Trả về chế độ lưu trữ hiện hành ('localStorage' hoặc 'memory').
-   * @returns {'localStorage' | 'memory'}
+   * Trả về chế độ lưu trữ hiện hành ('sqlite', 'localStorage' hoặc 'memory').
+   * @returns {'sqlite' | 'localStorage' | 'memory'}
    */
   getStorageMode() {
+    if (this._sqliteBackendActive) {
+      return 'sqlite';
+    }
     return this._backend ? 'localStorage' : 'memory';
+  }
+
+  /**
+   * Cho biết store có đang kết nối với SQLite Backend hay không.
+   * @returns {boolean}
+   */
+  isBackendMode() {
+    return this._sqliteBackendActive;
+  }
+
+  /**
+   * Bật/tắt cờ chế độ SQLite Backend.
+   * @param {boolean} enabled
+   */
+  setBackendMode(enabled) {
+    this._sqliteBackendActive = Boolean(enabled);
+  }
+
+  /**
+   * Kiểm tra xem Node.js SQLite Backend có đang chạy tại `/api/health` hay không (timeout mặc định 600ms).
+   * @param {Object} [options]
+   * @param {number} [options.timeoutMs=600]
+   * @param {string} [options.apiBase]
+   * @returns {Promise<{ available: boolean, info: Object | null }>}
+   */
+  async detectBackend({ timeoutMs = 600, apiBase = this.apiBase } = {}) {
+    if (typeof fetch !== 'function') {
+      return { available: false, info: null };
+    }
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    try {
+      const res = await fetch(`${apiBase}/api/health`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!res.ok) {
+        return { available: false, info: null };
+      }
+      const contentType = res.headers?.get?.('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        return { available: false, info: null };
+      }
+      const data = await res.json();
+      if (data && data.ok === true && data.engine === 'node:sqlite') {
+        return { available: true, info: data };
+      }
+      return { available: false, info: null };
+    } catch {
+      return { available: false, info: null };
+    } finally {
+      if (timer !== null) {
+        clearTimeout(timer);
+      }
+    }
+  }
+
+  /**
+   * Tải toàn bộ state từ SQLite Backend (`GET /api/state`) và đồng bộ vào bộ nhớ đệm cục bộ.
+   * @param {Object} [options]
+   * @param {string} [options.apiBase]
+   * @returns {Promise<Object>}
+   */
+  async loadFromBackend({ apiBase = this.apiBase } = {}) {
+    const res = await fetch(`${apiBase}/api/state`, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) {
+      throw new Error(`Không thể tải dữ liệu từ SQLite Backend (HTTP ${res.status}).`);
+    }
+    const remoteState = await res.json();
+    if (!isValidStateShape(remoteState)) {
+      throw new Error('Dữ liệu state trả về từ Backend không hợp lệ.');
+    }
+    this._sqliteBackendActive = true;
+    return this.save(remoteState);
+  }
+
+  /**
+   * Đồng bộ state xuống SQLite Backend (`PUT /api/state`) tuần tự theo hàng đợi.
+   * @param {Object} state
+   * @param {Object} [options]
+   * @param {string} [options.apiBase]
+   * @returns {Promise<Object>}
+   */
+  syncToBackend(state, { apiBase = this.apiBase } = {}) {
+    const payload = cloneJson(state);
+    const task = this._syncQueue.then(async () => {
+      const res = await fetch(`${apiBase}/api/state`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        const msg = body?.error?.message || `Lỗi lưu SQLite Backend (HTTP ${res.status}).`;
+        const err = new Error(msg);
+        err.code = body?.error?.code || 'BACKEND_SYNC_ERROR';
+        err.field = body?.error?.field ?? null;
+        err.statusCode = res.status;
+        err.details = body?.error?.details || {};
+        throw err;
+      }
+
+      if (isValidStateShape(body)) {
+        return this.save(body);
+      }
+      return payload;
+    });
+
+    this._syncQueue = task.catch(() => {});
+    return task;
+  }
+
+  /**
+   * Yêu cầu SQLite Backend khôi phục dữ liệu về SeedData (`POST /api/reset`).
+   * @param {Object} [options]
+   * @param {string} [options.apiBase]
+   * @returns {Promise<Object>}
+   */
+  resetBackend({ apiBase = this.apiBase } = {}) {
+    const task = this._syncQueue.then(async () => {
+      const res = await fetch(`${apiBase}/api/reset`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !isValidStateShape(body)) {
+        throw new Error(
+          body?.error?.message || `Không thể khôi phục dữ liệu mẫu trên Backend (HTTP ${res.status}).`
+        );
+      }
+      return this.save(body);
+    });
+
+    this._syncQueue = task.catch(() => {});
+    return task;
+  }
+
+  /**
+   * Đợi toàn bộ tác vụ đồng bộ Backend đang xếp hàng hoàn tất.
+   * @returns {Promise<void>}
+   */
+  waitForPendingSync() {
+    return this._syncQueue;
   }
 
   /**
