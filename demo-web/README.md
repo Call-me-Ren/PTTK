@@ -1,7 +1,11 @@
 # SGU Hotel PMS — Bản Web Demo (Đồ án 8 • Nhóm 8)
 
-Ứng dụng Web Demo **Hệ thống Đặt phòng và Quản lý Khách sạn** (`20 phòng`, `4 hạng phòng`, `13 dịch vụ phụ trợ`), cài đặt thuần **HTML/CSS + ES Modules (Vanilla JS)** và hỗ trợ **2 chế độ chạy**:
-1. **Chế độ Full-Stack (Node.js + SQLite 16 bảng thật):** Không cần `npm install` (dùng `node:http` & `node:sqlite` tích hợp sẵn), tự động lưu bền vững vào `data/hotel.db` với transaction `BEGIN IMMEDIATE`.
+Ứng dụng Web Demo **Hệ thống Đặt phòng và Quản lý Khách sạn** (`20 phòng`, `4 hạng phòng`, `13 dịch vụ phụ trợ`), cài đặt thuần **HTML/CSS + ES Modules (Vanilla JS)** và tách thành **2 giao diện riêng biệt như web chạy thật** dùng chung CSDL & Domain Engine:
+- **Trang Khách (`/` — `index.html`):** Website đặt phòng khách sạn thực thụ với 2 tab (**Tìm & Đặt phòng** | **Đơn đặt phòng của tôi**), Đăng nhập / Đăng ký tài khoản khách hàng, tra cứu & sửa/hủy đặt phòng theo `BR-04`, kèm liên kết nhỏ `Cổng Nhân viên (/admin)`.
+- **Trang Quản lý & Vận hành Nội bộ (`/admin` — `admin.html`):** Cổng Back-Office đầy đủ cho Lễ tân, Buồng phòng, Kế toán, Quản lý (`#screen-2`..`#screen-8`, link nhanh `#screen-1` Đặt tại quầy, **Đồng hồ mô phỏng kiểm thử** `+16p`, **Reset Dữ liệu Mẫu**).
+
+Hỗ trợ **2 chế độ chạy**:
+1. **Chế độ Full-Stack (Node.js + SQLite 17 bảng thật):** Không cần `npm install` (dùng `node:http` & `node:sqlite` tích hợp sẵn), tự động lưu bền vững vào `data/hotel.db` với transaction `BEGIN IMMEDIATE`.
 2. **Chế độ Offline (LocalStorage):** Chạy qua `python -m http.server`, lưu trữ ngay trên trình duyệt mà không cần backend.
 
 ---
@@ -9,9 +13,9 @@
 ## 1. Cách khởi động & mở trên trình duyệt
 
 > [!IMPORTANT]
-> **Không mở trực tiếp file `index.html` bằng giao thức `file://`** (nhấp đúp file), vì trình duyệt sẽ chặn tải các tệp `<script type="module">` theo chính sách CORS.
+> **Không mở trực tiếp file `index.html` hoặc `admin.html` bằng giao thức `file://`** (nhấp đúp file), vì trình duyệt sẽ chặn tải các tệp `<script type="module">` theo chính sách CORS.
 
-### Chế độ A (Khuyên dùng): Full-Stack Node.js + SQLite Backend (16 bảng 3NF)
+### Chế độ A (Khuyên dùng): Full-Stack Node.js + SQLite Backend (17 bảng 3NF)
 Yêu cầu **Node.js >= 22.5 / 26** (không cần `npm install`). Mở Terminal / PowerShell tại thư mục `demo-web/` và chạy **1 trong 2 lệnh**:
 
 ```bash
@@ -24,9 +28,10 @@ hoặc:
 node server/server.js
 ```
 
-Server khởi động mặc định tại cổng `8080` (có thể đổi bằng biến môi trường `PORT=3000 node server/server.js`), tự tạo CSDL SQLite `demo-web/data/hotel.db` với đủ **16 bảng quan hệ 3NF** khớp `../database/schema.sql`, phục vụ cả giao diện lẫn REST API `/api/*`.
-- Mở trình duyệt tại `http://localhost:8080` — badge trên thanh Topbar sẽ tự động hiển thị **`SQLite Backend • 20P/7Đ`**.
-- Mọi thao tác trên 8 màn hình và nút `Reset Dữ liệu Mẫu` đều đồng bộ nguyên tử (`BEGIN IMMEDIATE ... COMMIT`) xuống SQLite.
+Server khởi động mặc định tại cổng `8080` (có thể đổi bằng biến môi trường `PORT=3000 node server/server.js`), tự tạo CSDL SQLite `demo-web/data/hotel.db` với đủ **17 bảng quan hệ 3NF** (16 bảng nghiệp vụ khớp `../database/schema.sql` + `customer_accounts`), phục vụ cả 2 giao diện lẫn REST API `/api/*`:
+- **Trang chính cho Khách (Website Đặt phòng):** `http://localhost:8080/`
+- **Trang Quản lý & Vận hành Nội bộ (Back-Office):** `http://localhost:8080/admin` (hoặc `http://localhost:8080/admin#screen-3` để mở thẳng Sơ đồ phòng theo ngày Room Rack).
+- Badge trên thanh Topbar trang Quản lý tự động hiển thị **`SQLite Backend • 20P/7Đ`**, mọi thao tác đặt phòng từ Trang Khách (`/`) và vận hành từ Trang Quản lý (`/admin`) đều đồng bộ nguyên tử (`BEGIN IMMEDIATE ... COMMIT`) trên cùng CSDL SQLite.
 
 ### Chế độ B: Offline hoàn toàn (LocalStorage trên trình duyệt)
 
@@ -38,8 +43,9 @@ python -m http.server 8080
 ```
 
 Sau đó mở trình duyệt (Microsoft Edge / Google Chrome / Firefox) và truy cập:
-- **URL chính:** `http://localhost:8080` (hoặc `http://127.0.0.1:8080/#screen-1`)
-- Khi không có Backend Node.js, ứng dụng tự động giữ chế độ Offline và badge Topbar hiển thị **`LocalStorage • 20P/7Đ`**.
+- **Trang chính cho Khách:** `http://localhost:8080/`
+- **Trang Quản lý & Vận hành (Offline static):** `http://localhost:8080/admin.html` (hoặc `http://127.0.0.1:8080/admin.html#screen-3`)
+- Khi không có Backend Node.js, ứng dụng tự động giữ chế độ Offline và badge Topbar trang Quản lý hiển thị **`LocalStorage • 20P/7Đ`**.
 
 #### Cách 2: Dùng Node.js (`npx serve`)
 Mở Terminal / PowerShell tại thư mục `demo-web/` và chạy:
@@ -50,7 +56,7 @@ npx serve . -l 8080
 
 *(Hoặc nếu máy chưa từng tải `serve` và đang không có mạng: có thể dùng `python -m http.server 8080` hoặc Live Server trên VS Code).*
 
-Sau khi mở trình duyệt, truy cập `http://localhost:8080/#screen-1` (nếu muốn mở trực tiếp **Sơ đồ phòng theo ngày cho lễ tân**, truy cập `http://localhost:8080/#screen-3`).
+Sau khi mở trình duyệt, truy cập `http://localhost:8080/` (Trang Khách) hoặc `http://localhost:8080/admin.html#screen-3` (Sơ đồ phòng theo ngày cho lễ tân).
 
 ---
 
@@ -78,22 +84,29 @@ Bộ kiểm thử bao gồm:
 
 ---
 
-## 3. Danh sách 8 Màn hình Giao diện khi Trình diễn Bảo vệ
+## 3. Hai Giao diện & 8 Màn hình Nghiệp vụ khi Trình diễn Bảo vệ
 
-| STT | URL Hash | Tên màn hình | Cụm Use Case & Thành viên trình bày |
+### A. Giao diện Khách hàng (`http://localhost:8080/`)
+- **Tab 1 (`#book`) — Tìm & Đặt phòng:** Tìm phòng trống theo `DateRange [a, b)`, xem chi tiết giá từng đêm, áp mã khuyến mãi (`<<extend>>`), đăng nhập tự động điền thông tin, giữ chỗ 15p & đặt cọc.
+- **Tab 2 (`#my-bookings`) — Đơn đặt phòng của tôi:** Xem toàn bộ đơn của khách đang đăng nhập (hoặc tra cứu nhanh theo Mã đặt phòng / SĐT), xác nhận cọc, sửa ngày/hạng phòng hoặc hủy đặt phòng theo bậc phí `BR-04`.
+- **Liên kết nhanh:** `Cổng Nhân viên (/admin)` trên thanh Topbar và Footer.
+
+### B. Giao diện Quản lý & Vận hành Nội bộ (`http://localhost:8080/admin`)
+
+| STT | Đường dẫn | Tên màn hình | Cụm Use Case & Thành viên trình bày |
 | :---: | :--- | :--- | :--- |
-| **01** | `#screen-1` | **Tìm & Đặt phòng Trực tuyến** | Cụm 1 (`UC-01`: `DateRange [a, b)`, `<<extend>>` mã KM, đặt cọc `BR-03`, mô phỏng anti-overbooking Web/OTA/Quầy) — *Đặng Phú Thành* |
-| **02** | `#screen-2` | **Quản lý Đặt phòng (Sửa/Hủy/No-show)** | Cụm 1 (`UC-02`: Sửa lịch loại trừ đơn hiện tại, hủy tính phí `BR-04`, quét quá hạn 15p & `18:00` No-show `BR-05`) — *Đặng Phú Thành* |
-| **03** | `#screen-3` | **Sơ đồ Phòng theo Ngày (Room Rack)** *(Trọng tâm)* | Cụm 2 (Tape Chart 20 phòng `101–403` phân tầng 1–4, 5 màu `RoomStatus`, khoảng nửa mở `[a, b)`) — *Nguyễn Trí Cường* |
-| **04** | `#screen-4` | **Nhận phòng, Đổi phòng & Lưu trú** | Cụm 2 (`UC-03`, `UC-04`: Gán phòng `TRONG_SACH`, phụ thu Early Check-in `BR-06`, đổi phòng `ROOM_DIFF`, khai báo lưu trú Công an `23:00 / 08:00` `BR-10`) — *Nguyễn Trí Cường* |
-| **05** | `#screen-5` | **Ghi Dịch vụ Phát sinh (Folio)** | Cụm 3 (`UC-05`: Thêm Minibar, Giặt là, Nhà hàng, Spa từ 13 dịch vụ vào `FolioCharge`, đóng băng `unitPrice`) — *Võ Huỳnh Thanh Tâm* |
-| **06** | `#screen-6` | **Trả phòng, Thanh toán & Hóa đơn** | Cụm 3 (`UC-06`: Xem trước tất toán, phụ thu Late Check-out `BR-07`, thanh toán Thẻ/Chuyển khoản/Tiền mặt, `balanceDue == 0` `BR-12`, xuất Hóa đơn VAT) — *Võ Huỳnh Thanh Tâm* |
-| **07** | `#screen-7` | **Buồng phòng & Hồ sơ Khách** | Cụm 4 (`UC-07`, `UC-08`: Vòng đời `SMD-01` `Trống bẩn -> Đang dọn -> Trống sạch / Bảo trì`, chặn `CO_KHACH -> BAO_TRI`, quản lý CCCD/Passport) — *Nguyễn Hoài Quân* |
-| **08** | `#screen-8` | **Giá theo Mùa & Báo cáo Công suất** | Cụm 5 (`UC-09`, `UC-10`: Cấu hình `Season` không chồng lấn `DateRange`, `RatePlan` cuối tuần, báo cáo Occupancy % & Doanh thu) — *Lê Anh Kiệt* |
+| **01** | `/admin#screen-1` | **Đặt tại Quầy & Mô phỏng OTA** | Cụm 1 (`UC-01`: `DateRange [a, b)`, `<<extend>>` mã KM, đặt cọc `BR-03`, mô phỏng anti-overbooking Web/OTA/Quầy) — *Đặng Phú Thành* |
+| **02** | `/admin#screen-2` | **Quản lý Đặt phòng (Sửa/Hủy/No-show)** | Cụm 1 (`UC-02`: Sửa lịch loại trừ đơn hiện tại, hủy tính phí `BR-04`, quét quá hạn 15p & `18:00` No-show `BR-05`) — *Đặng Phú Thành* |
+| **03** | `/admin#screen-3` | **Sơ đồ Phòng theo Ngày (Room Rack)** *(Mặc định)* | Cụm 2 (Tape Chart 20 phòng `101–403` phân tầng 1–4, 5 màu `RoomStatus`, khoảng nửa mở `[a, b)`) — *Nguyễn Trí Cường* |
+| **04** | `/admin#screen-4` | **Nhận phòng, Đổi phòng & Lưu trú** | Cụm 2 (`UC-03`, `UC-04`: Gán phòng `TRONG_SACH`, phụ thu Early Check-in `BR-06`, đổi phòng `ROOM_DIFF`, khai báo lưu trú Công an `23:00 / 08:00` `BR-10`) — *Nguyễn Trí Cường* |
+| **05** | `/admin#screen-5` | **Ghi Dịch vụ Phát sinh (Folio)** | Cụm 3 (`UC-05`: Thêm Minibar, Giặt là, Nhà hàng, Spa từ 13 dịch vụ vào `FolioCharge`, đóng băng `unitPrice`) — *Võ Huỳnh Thanh Tâm* |
+| **06** | `/admin#screen-6` | **Trả phòng, Thanh toán & Hóa đơn** | Cụm 3 (`UC-06`: Xem trước tất toán, phụ thu Late Check-out `BR-07`, thanh toán Thẻ/Chuyển khoản/Tiền mặt, `balanceDue == 0` `BR-12`, xuất Hóa đơn VAT) — *Võ Huỳnh Thanh Tâm* |
+| **07** | `/admin#screen-7` | **Buồng phòng & Hồ sơ Khách** | Cụm 4 (`UC-07`, `UC-08`: Vòng đời `SMD-01` `Trống bẩn -> Đang dọn -> Trống sạch / Bảo trì`, chặn `CO_KHACH -> BAO_TRI`, quản lý CCCD/Passport) — *Nguyễn Hoài Quân* |
+| **08** | `/admin#screen-8` | **Giá theo Mùa & Báo cáo Công suất** | Cụm 5 (`UC-09`, `UC-10`: Cấu hình `Season` không chồng lấn `DateRange`, `RatePlan` cuối tuần, báo cáo Occupancy % & Doanh thu) — *Lê Anh Kiệt* |
 
 ---
 
-## 4. Mẹo thao tác nhanh trên Topbar khi Bảo vệ
+## 4. Mẹo thao tác nhanh trên Topbar Trang Quản lý (`/admin`) khi Bảo vệ
 
 1. **Đồng hồ mô phỏng thời gian kiểm thử (`Giờ kiểm thử`):**
    - Dùng ô chọn **Mốc nhanh...** để nhảy ngay tới các mốc kiểm tra quy tắc nghiệp vụ:

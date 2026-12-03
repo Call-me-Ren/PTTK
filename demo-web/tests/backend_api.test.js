@@ -179,6 +179,23 @@ describe('REST API & Full-Stack Server (node:http + node:sqlite)', () => {
       assert.equal(htmlRes.status, 200);
       const htmlText = await htmlRes.text();
       assert.ok(htmlText.includes('SGU Hotel PMS'));
+      assert.ok(htmlText.includes('src="/src/guest-app.js"'));
+      assert.ok(htmlText.includes('Cổng Nhân viên (/admin)'));
+      assert.ok(!htmlText.includes('id="sidebar-nav"'));
+      assert.ok(!htmlText.includes('id="sim-clock-input"'));
+      assert.ok(!htmlText.includes('id="btn-reset-seed"'));
+
+      for (const adminPath of ['/admin', '/admin/']) {
+        const adminRes = await fetch(`${app.baseUrl}${adminPath}`);
+        assert.equal(adminRes.status, 200);
+        const adminHtml = await adminRes.text();
+        assert.ok(adminHtml.includes('SGU Hotel PMS'));
+        assert.ok(adminHtml.includes('id="sidebar-nav"'));
+        assert.ok(adminHtml.includes('id="sim-clock-input"'));
+        assert.ok(adminHtml.includes('id="btn-reset-seed"'));
+        assert.ok(adminHtml.includes('href="/src/styles/main.css"'));
+        assert.ok(adminHtml.includes('src="/src/main.js"'));
+      }
 
       const blockedServer = await fetch(`${app.baseUrl}/server/db.js`);
       assert.equal(blockedServer.status, 403);

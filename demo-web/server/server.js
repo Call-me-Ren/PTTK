@@ -306,7 +306,14 @@ function serveStaticFile(reqPath, res) {
     return;
   }
 
-  const normalizedRel = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^\/+/, '');
+  let normalizedRel;
+  if (decodedPath === '/') {
+    normalizedRel = 'index.html';
+  } else if (decodedPath === '/admin' || decodedPath === '/admin/') {
+    normalizedRel = 'admin.html';
+  } else {
+    normalizedRel = decodedPath.replace(/^\/+/, '');
+  }
   if (
     normalizedRel.startsWith('server/') ||
     normalizedRel.startsWith('data/') ||
@@ -833,6 +840,8 @@ if (isExecutedDirectly()) {
     console.log(
       `[SGU Hotel PMS] Full-Stack SQLite Backend đang chạy tại http://localhost:${actualPort}`
     );
+    console.log(`  • Trang Khách (Website Đặt phòng): http://localhost:${actualPort}/`);
+    console.log(`  • Cổng Quản lý & Vận hành (Admin): http://localhost:${actualPort}/admin`);
     console.log(`[SGU Hotel PMS] SQLite DB: ${dbPath} (17 bảng, node:sqlite)`);
   });
 }

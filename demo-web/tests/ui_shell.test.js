@@ -15,7 +15,17 @@ import {
   DEFAULT_SIMULATED_NOW,
   parseScreenIdFromHash,
 } from '../src/main.js';
-import { RoomStatus, BookingStatus } from '../src/domain/SeedData.js';
+import {
+  GUEST_TABS,
+  DEFAULT_GUEST_NOW,
+  parseGuestTabFromHash,
+} from '../src/guest-app.js';
+import {
+  findBookingsForCustomer,
+  lookupBookingsByQuery,
+} from '../src/ui/guest/myBookings.js';
+import { loginCustomer } from '../src/domain/AuthService.js';
+import { createSeedData, RoomStatus, BookingStatus } from '../src/domain/SeedData.js';
 
 describe('UiUtils — Định dạng tiền VNĐ, ngày DD/MM/YYYY & escapeHtml', () => {
   it('formatCurrency() định dạng chính xác tiền VNĐ cho số dương, âm, 0 và giá trị rỗng', () => {
@@ -71,5 +81,47 @@ describe('Shell Router & 8-Screen Registry (main.js)', () => {
     assert.equal(parseScreenIdFromHash(''), 'screen-1');
     assert.equal(parseScreenIdFromHash('#unknown'), 'screen-1');
     assert.equal(DEFAULT_SIMULATED_NOW, '2026-12-02T14:35:00');
+  });
+});
+
+describe('Guest Portal Router & My Bookings Lookup (guest-app.js & myBookings.js)', () => {
+  it('đăng ký đủ 2 tab Trang Khách (book, my-bookings) và phân giải hash chính xác', () => {
+    assert.equal(GUEST_TABS.length, 2);
+    assert.deepEqual(
+      GUEST_TABS.map((t) => t.id),
+      ['book', 'my-bookings']
+    );
+    assert.equal(parseGuestTabFromHash(''), 'book');
+    assert.equal(parseGuestTabFromHash('#book'), 'book');
+    assert.equal(parseGuestTabFromHash('#my-bookings'), 'my-bookings');
+    assert.equal(parseGuestTabFromHash('#/my-bookings'), 'my-bookings');
+    assert.equal(parseGuestTabFromHash('#screen-2'), 'my-bookings');
+    assert.equal(parseGuestTabFromHash('#unknown'), 'book');
+    assert.equal(DEFAULT_GUEST_NOW, '2026-12-02T14:35:00');
+  });
+
+  it('findBookingsForCustomer() lọc chính xác đơn của khách đăng nhập và lookupBookingsByQuery() tra cứu theo mã/SĐT', () => {
+    const state = createSeedData();
+    const auth = loginCustomer(state, {
+      identifier: 'minh.nguyen@example.com',
+      password: '123456',
+    });
+
+    const acc1Bookings = findBookingsForCustomer(state, auth);
+    assert.deepEqual(
+      acc1Bookings.map((b) => b.bookingId).sort(),
+      ['BK-001', 'BK-007']
+    );
+
+    const byCode = lookupBookingsByQuery(state, 'bk-202612-005');
+    assert.equal(byCode.length, 1);
+    assert.equal(byCode[0].bookingId, 'BK-005');
+
+    const byPhone = lookupBookingsByQuery(state, '0938 112 233');
+    assert.equal(byPhone.length, 1);
+    assert.equal(byPhone[0].bookingId, 'BK-005');
+
+    assert.deepEqual(lookupBookingsByQuery(state, ''), []);
+    assert.deepEqual(lookupBookingsByQuery(state, 'BK-KHONG-TON-TAI'), []);
   });
 });

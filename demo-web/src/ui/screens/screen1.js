@@ -48,9 +48,11 @@ const uiState = {
     idNumber: '',
   },
   selectedPaymentType: PaymentType.CARD,
+  selectedSourceChannel: SourceChannel.WEBSITE,
   activeBookingId: null,
   confirmedBookingId: null,
   syncedCustomerId: null,
+  lastRouteApplied: '',
 };
 
 function buildGuestFormFromCustomer(currentCustomer) {
@@ -269,6 +271,7 @@ function renderQuoteSummaryHtml(quote, ui) {
 
 function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pricingEngine, ctx) {
   const ui = ctx.ui;
+  const isGuestPortal = ctx.appMode === 'guest';
   const activeBooking = uiState.activeBookingId
     ? (state.bookings || []).find((b) => b.bookingId === uiState.activeBookingId) || null
     : null;
@@ -281,6 +284,9 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
     const guest = (state.guests || []).find((g) => g.guestId === activeBooking.guestId);
     const rp = (state.ratePlans || []).find((p) => p.ratePlanId === activeBooking.ratePlanId);
     const netTotal = Math.max(0, activeBooking.totalRoomCharge - activeBooking.discountAmount);
+    const holdExpiryHint = isGuestPortal
+      ? 'Nếu quá hạn 15 phút mà chưa thanh toán cọc, hệ thống sẽ tự động hủy giữ chỗ để giải phóng phòng.'
+      : 'Nếu quá hạn 15 phút mà chưa thanh toán cọc, hệ thống tự động hủy (có thể thử nút <strong>+16p</strong> trên thanh công cụ).';
 
     return `
       <div class="card" id="s1-booking-panel">
@@ -302,7 +308,7 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
                 </div>
                 <p class="error-banner-message">
                   Hạn giữ chỗ: <strong class="mono">${ui.escapeHtml(ui.formatDateTime(activeBooking.holdExpiresAt))}</strong>.
-                  Nếu quá hạn 15 phút mà chưa thanh toán cọc, hệ thống tự động hủy (có thể thử nút <strong>+16p</strong> trên thanh công cụ).
+                  ${holdExpiryHint}
                 </p>
               </div>
             </div>
@@ -418,14 +424,24 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" data-action="reset-booking-flow">
-              Tạo đơn đặt phòng mới
+              ${isGuestPortal ? 'Đặt thêm phòng khác' : 'Tạo đơn đặt phòng mới'}
             </button>
-            <button type="button" class="btn btn-outline" data-action="go-screen-3">
-              Mở Sơ đồ phòng (#03)
-            </button>
-            <button type="button" class="btn btn-outline" data-action="go-screen-2">
-              Quản lý đơn (#02)
-            </button>
+            ${
+              isGuestPortal
+                ? `
+                  <button type="button" class="btn btn-outline" data-action="go-my-bookings" data-booking-code="${ui.escapeHtml(confirmedBooking.bookingCode)}">
+                    Xem đơn đặt phòng của tôi
+                  </button>
+                `
+                : `
+                  <button type="button" class="btn btn-outline" data-action="go-screen-3">
+                    Mở Sơ đồ phòng (#03)
+                  </button>
+                  <button type="button" class="btn btn-outline" data-action="go-screen-2">
+                    Quản lý đơn (#02)
+                  </button>
+                `
+            }
           </div>
         </div>
       </div>
@@ -460,6 +476,19 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
         <div id="s1-booking-error-banner" hidden></div>
 
         <form id="s1-booking-form" novalidate>
+          ${
+            !isGuestPortal
+              ? `
+                <div class="form-group" style="margin-bottom:14px;">
+                  <label class="form-label" for="s1-source-channel">Kênh tiếp nhận đặt phòng</label>
+                  <select class="form-select" id="s1-source-channel" data-field="sourceChannel">
+                    <option value="${SourceChannel.WEBSITE}" ${uiState.selectedSourceChannel === SourceChannel.WEBSITE ? 'selected' : ''}>Website trực tiếp (WEBSITE)</option>
+                    <option value="${SourceChannel.RECEPTION}" ${uiState.selectedSourceChannel === SourceChannel.RECEPTION ? 'selected' : ''}>Đặt tại Quầy lễ tân (RECEPTION)</option>
+                  </select>
+                </div>
+              `
+              : ''
+          }
           <div class="form-group" style="margin-bottom:14px;">
             <label class="form-label" for="s1-rate-plan">Gói chính sách giá (RatePlan)</label>
             <select class="form-select" id="s1-rate-plan" data-field="ratePlanId">
@@ -684,6 +713,24 @@ function openOtaSimulationModal(container, ctx) {
 export function render(container, ctx) {
   const ui = ctx.ui;
   const state = ctx.getState();
+  const isGuestPortal = ctx.appMode === 'guest';
+  const routeParams = typeof ctx.getRouteParams === 'function' ? ctx.getRouteParams() : {};
+  const routeKey = JSON.stringify(routeParams || {});
+  if (routeParams && (routeParams.roomTypeId || routeParams.checkInDate) && routeKey !== uiState.lastRouteApplied) {
+    if (routeParams.roomTypeId) {
+      uiState.selectedRoomTypeId = routeParams.roomTypeId;
+    }
+    if (routeParams.checkInDate) {
+      uiState.checkInDate = routeParams.checkInDate;
+      if (!uiState.checkOutDate || uiState.checkOutDate <= routeParams.checkInDate) {
+        uiState.checkOutDate = DateRange.addDays(routeParams.checkInDate, 1);
+      }
+    }
+    uiState.activeBookingId = null;
+    uiState.confirmedBookingId = null;
+    uiState.lastRouteApplied = routeKey;
+  }
+
   const currentCustomer = getCurrentCustomer(state);
   const currentAccountId = currentCustomer?.account?.accountId || null;
 
@@ -730,13 +777,23 @@ export function render(container, ctx) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h2 class="page-title">${ui.escapeHtml(meta.navTitle)}</h2>
-        <p class="page-subtitle">${ui.escapeHtml(meta.subtitle)}</p>
+        <h2 class="page-title">${isGuestPortal ? 'Tìm phòng trống &amp; Đặt phòng' : ui.escapeHtml(meta.navTitle)}</h2>
+        <p class="page-subtitle">${
+          isGuestPortal
+            ? 'Chọn ngày nhận/trả phòng để xem phòng trống theo thời gian thực, giá chi tiết từng đêm &amp; ưu đãi trực tiếp.'
+            : ui.escapeHtml(meta.subtitle)
+        }</p>
       </div>
       <div class="page-actions">
-        <button type="button" class="btn btn-outline" data-action="simulate-ota">
-          Mô phỏng Đặt từ OTA (Agoda/Booking.com)
-        </button>
+        ${
+          isGuestPortal
+            ? '<span class="badge badge-primary">Đặt trực tiếp • Xác nhận tức thì</span>'
+            : `
+              <button type="button" class="btn btn-outline" data-action="simulate-ota">
+                Mô phỏng Đặt từ OTA (Agoda/Booking.com)
+              </button>
+            `
+        }
       </div>
     </div>
 
@@ -850,6 +907,14 @@ export function render(container, ctx) {
       render(container, ctx);
     });
   });
+
+  // Thay đổi Kênh tiếp nhận (Admin mode)
+  const sourceChannelSelect = container.querySelector('#s1-source-channel');
+  if (sourceChannelSelect) {
+    sourceChannelSelect.addEventListener('change', (ev) => {
+      uiState.selectedSourceChannel = ev.target.value || SourceChannel.WEBSITE;
+    });
+  }
 
   // Thay đổi RatePlan
   const ratePlanSelect = container.querySelector('#s1-rate-plan');
@@ -965,7 +1030,7 @@ export function render(container, ctx) {
         roomQuantity: uiState.roomQuantity,
         guestCount: uiState.guestCount,
         promoCode: promoToSubmit,
-        sourceChannel: SourceChannel.WEBSITE,
+        sourceChannel: isGuestPortal ? SourceChannel.WEBSITE : uiState.selectedSourceChannel,
         guestInfo: {
           fullName: uiState.guestForm.fullName,
           phone: uiState.guestForm.phone,
@@ -1099,6 +1164,14 @@ export function render(container, ctx) {
       const latestCustomer = getCurrentCustomer(ctx.getState());
       uiState.guestForm = buildGuestFormFromCustomer(latestCustomer);
       render(container, ctx);
+    });
+  }
+
+  const goMyBookingsBtn = container.querySelector('[data-action="go-my-bookings"]');
+  if (goMyBookingsBtn) {
+    goMyBookingsBtn.addEventListener('click', () => {
+      const bookingCode = goMyBookingsBtn.getAttribute('data-booking-code') || '';
+      ctx.navigate('my-bookings', bookingCode ? { bookingCode } : {});
     });
   }
 
