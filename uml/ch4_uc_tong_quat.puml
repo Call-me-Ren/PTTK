@@ -8,8 +8,8 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 13
 skinparam packageStyle rectangle
 skinparam roundCorner 8
-skinparam nodesep 25
-skinparam ranksep 65
+skinparam nodesep 38
+skinparam ranksep 70
 
 skinparam actor {
   BackgroundColor #F8FAFC
@@ -66,7 +66,9 @@ Manager -[hidden]right- Accountant
 
 ' ---- Ranh giới hệ thống ----
 rectangle "Hệ thống đặt phòng và quản lý khách sạn" {
-  package "Phân hệ Khách hàng (Đặt phòng Trực tuyến)" as PkgCustomer {
+  package "Phân hệ Khách hàng (Đặt phòng Trực tuyến)\n" as PkgCustomer {
+    usecase "Đăng ký" as UC_Register
+    usecase "Đăng nhập" as UC_Login
     usecase "Tìm phòng trống" as UC_TimPhong
     usecase "Sửa / Hủy đặt phòng" as UC_SuaHuy
     usecase UC_DatPhong as "<b>Đặt phòng</b>\n--\n<size:11><i>extension points:</i> Áp dụng khuyến mãi</size>"
@@ -76,7 +78,7 @@ rectangle "Hệ thống đặt phòng và quản lý khách sạn" {
     usecase "Kiểm tra phòng trống" as UC_KiemTraPhong
   }
 
-  package "Phân hệ Quản trị & Vận hành Khách sạn (Back-Office)" as PkgBackOffice {
+  package "Phân hệ Quản trị & Vận hành Khách sạn (Back-Office)\n" as PkgBackOffice {
     usecase "Đổi phòng" as UC_DoiPhong
     usecase "Trả phòng" as UC_TraPhong
     usecase "Nhận phòng" as UC_NhanPhong
@@ -96,7 +98,10 @@ rectangle "Hệ thống đặt phòng và quản lý khách sạn" {
 }
 
 ' Căn thẳng cột trái giữa 2 phân hệ
-UC_DatPhong -[hidden]right- UC_DoiPhong
+UC_TimPhong -[hidden]right- UC_SuaHuy
+UC_SuaHuy -[hidden]right- UC_DatPhong
+UC_DatPhong -[hidden]right- UC_Register
+UC_Register -[hidden]right- UC_DoiPhong
 UC_DoiPhong -[hidden]right- UC_TraPhong
 UC_TraPhong -[hidden]right- UC_NhanPhong
 UC_NhanPhong -[hidden]right- UC_GhiDichVu
@@ -119,6 +124,8 @@ PaymentGateway -[hidden]right- PoliceSystem
 Guest -- UC_TimPhong
 Guest -- UC_SuaHuy
 Guest -- UC_DatPhong
+Guest -- UC_Register
+Guest -- UC_Login
 
 Receptionist -- UC_TimPhong
 Receptionist -- UC_SuaHuy
@@ -141,6 +148,7 @@ Accountant -- UC_BaoCao
 Accountant -- UC_XuatHoaDon
 
 ' ---- Quan hệ <<include>>, <<extend>>, Tổng quát hóa ----
+UC_SuaHuy ..> UC_Login : <<include>>
 UC_DatPhong ..> UC_KiemTraPhong : <<include>>
 UC_DoiPhong ..> UC_KiemTraPhong : <<include>>\n\n
 UC_DatPhong ..> UC_DatCoc : <<include>>
@@ -159,6 +167,6 @@ UC_ThanhToan <|-- UC_TienMat
 UC_DongBoOTA ----- OtaChannel
 UC_TTThe -- PaymentGateway
 UC_ChuyenKhoan -- PaymentGateway
-UC_ThongBaoLuuTru ---- PoliceSystem
+UC_ThongBaoLuuTru -- PoliceSystem
 
 @enduml
