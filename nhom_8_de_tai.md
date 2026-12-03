@@ -5,7 +5,7 @@
 1. **3124411275** — Đặng Phú Thành
 2. **3124411049** — Nguyễn Trí Cường
 3. **3124411267** — Võ Huỳnh Thanh Tâm
-4. **Nguyễn Hoài Quân**
+4. **3124411249** — Nguyễn Hoài Quân
 5. **3124411142** — Lê Anh Kiệt
 
 ## Đề tài

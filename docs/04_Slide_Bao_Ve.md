@@ -14,7 +14,7 @@ Mỗi thành viên phụ trách xuyên suốt **01 cụm Use Case** từ Khảo 
 | **1** | `3124411275` | **Đặng Phú Thành** | **Cụm 1:** Tìm phòng, Đặt phòng, KM (`<<extend>>`), Cọc & Hủy | Ch.1, `UC-01..02`, `SD-01/06`, `RoomType`/`DateRange`, SQL chồng lấn, **Màn 1–2** |
 | **2** | `3124411049` | **Nguyễn Trí Cường** | **Cụm 2:** Lễ tân — Check-in, Đổi phòng, Room Rack & Lưu trú CA | Quy trình UP, `UC-03..04`, `AD-01` (4 làn), `SD-02/04`, `Stay`/`SMD-02`, 2 Adapter, **Màn 3–4** |
 | **3** | `3124411267` | **Võ Huỳnh Thanh Tâm** | **Cụm 3:** Dịch vụ `Folio`, Check-out, Thanh toán & Hóa đơn | NFR ISO 25010, `UC-05..06`, `SD-03/05`, `Folio *-- FolioCharge`, `Payment` (3 con), **Màn 5–6** |
-| **4** | `—` | **Nguyễn Hoài Quân** | **Cụm 4:** Buồng phòng (Housekeeping), Bảo trì & Hồ sơ Khách | Khảo sát, `UC-07..08`, `AD-04`, `Guest`/`Room`, `SMD-01`, `housekeeping_logs`, **Màn 7** |
+| **4** | `3124411249` | **Nguyễn Hoài Quân** | **Cụm 4:** Buồng phòng (Housekeeping), Bảo trì & Hồ sơ Khách | Khảo sát, `UC-07..08`, `AD-04`, `Guest`/`Room`, `SMD-01`, `housekeeping_logs`, **Màn 7** |
 | **5** | `3124411142` | **Lê Anh Kiệt** | **Cụm 5:** Giá mùa/cuối tuần, Báo cáo & Kiến trúc/Triển khai | Đề cương, QloApps, `UC-09..10`, `RatePlan`/`Season`, Arch/Comp/Deploy, NN/g, **Màn 8** |
 
 ::: notes
@@ -315,7 +315,7 @@ Mỗi thành viên phụ trách xuyên suốt **01 cụm Use Case** từ Khảo 
 | **1** | `3124411275` | **Đặng Phú Thành** | **Cụm 1:** Đặt phòng Online/OTA, Khuyến mãi, Cọc & Hủy | **20%** | **100% (Hoàn thành tốt)** |
 | **2** | `3124411049` | **Nguyễn Trí Cường** | **Cụm 2:** Check-in, Đổi phòng, Room Rack & Lưu trú CA | **20%** | **100% (Hoàn thành tốt)** |
 | **3** | `3124411267` | **Võ Huỳnh Thanh Tâm** | **Cụm 3:** Dịch vụ `Folio`, Check-out, Thanh toán & Hóa đơn | **20%** | **100% (Hoàn thành tốt)** |
-| **4** | `—` | **Nguyễn Hoài Quân** | **Cụm 4:** Buồng phòng (`SMD-01`), Bảo trì & Hồ sơ Khách | **20%** | **100% (Hoàn thành tốt)** |
+| **4** | `3124411249` | **Nguyễn Hoài Quân** | **Cụm 4:** Buồng phòng (`SMD-01`), Bảo trì & Hồ sơ Khách | **20%** | **100% (Hoàn thành tốt)** |
 | **5** | `3124411142` | **Lê Anh Kiệt** | **Cụm 5:** Giá mùa/cuối tuần, Báo cáo & Kiến trúc/Triển khai | **20%** | **100% (Hoàn thành tốt)** |
 
 **Trân trọng cảm ơn Giảng viên & Hội đồng đã lắng nghe! (Sẵn sàng Demo trực tiếp & Vấn đáp)**

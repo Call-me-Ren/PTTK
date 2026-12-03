@@ -14,7 +14,7 @@
 | **1** | `3124411275` | **Đặng Phú Thành** | **Cụm 1:** Tìm phòng trống theo khoảng ngày & loại phòng, Đặt phòng trực tuyến/OTA, Áp dụng mã khuyến mãi (`<<extend>>`), Đặt cọc & Sửa/Hủy đặt phòng |
 | **2** | `3124411049` | **Nguyễn Trí Cường** | **Cụm 2:** Nhận phòng (Check-in & gán phòng cụ thể), Đổi phòng (`<<include>>` Kiểm tra phòng trống), Sơ đồ phòng theo ngày cho lễ tân & Gửi thông báo lưu trú cơ quan công an |
 | **3** | `3124411267` | **Võ Huỳnh Thanh Tâm** | **Cụm 3:** Ghi nhận dịch vụ phát sinh (Minibar, giặt là, nhà hàng) vào `Folio`, Trả phòng (Check-out), Tổng quát hóa Thanh toán (Thẻ / Chuyển khoản / Tiền mặt) & Xuất hóa đơn |
-| **4** | — | **Nguyễn Hoài Quân** | **Cụm 4:** Quản lý tình trạng buồng phòng (Housekeeping: `Trống bẩn → Đang dọn → Trống sạch`), Quản lý bảo trì phòng (`Bảo trì`) & Quản lý hồ sơ khách lưu trú |
+| **4** | 3124411249 | **Nguyễn Hoài Quân** | **Cụm 4:** Quản lý tình trạng buồng phòng (Housekeeping: `Trống bẩn → Đang dọn → Trống sạch`), Quản lý bảo trì phòng (`Bảo trì`) & Quản lý hồ sơ khách lưu trú |
 | **5** | `3124411142` | **Lê Anh Kiệt** | **Cụm 5:** Cấu hình giá theo mùa (`Season`) & cuối tuần (`RatePlan`), Báo cáo công suất phòng & Thiết kế Kiến trúc tổng thể, Thành phần, Triển khai |
 
 ---
