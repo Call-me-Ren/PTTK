@@ -45,6 +45,7 @@ export const meta = {
 
 const uiState = {
   activeTab: 'checkin', // 'checkin' | 'stay-ops'
+  lastAppliedRouteKey: '',
   checkIn: {
     bookingId: '',
     roomId: '',
@@ -126,12 +127,20 @@ function syncUiSelections(state, routeParams = {}) {
   const confirmed = getConfirmedBookings(state);
   const activeStays = getActiveStays(state);
 
-  if (routeParams.tab === 'stay-ops' || routeParams.tab === 'change-room' || routeParams.tab === 'residence') {
-    uiState.activeTab = 'stay-ops';
-  } else if (routeParams.tab === 'checkin' || routeParams.bookingId) {
-    uiState.activeTab = 'checkin';
-  } else if (routeParams.stayId && !routeParams.bookingId) {
-    uiState.activeTab = 'stay-ops';
+  const routeKey = JSON.stringify({
+    tab: routeParams.tab || '',
+    bookingId: routeParams.bookingId || '',
+    stayId: routeParams.stayId || '',
+  });
+  if (routeKey !== uiState.lastAppliedRouteKey) {
+    uiState.lastAppliedRouteKey = routeKey;
+    if (routeParams.tab === 'stay-ops' || routeParams.tab === 'change-room' || routeParams.tab === 'residence') {
+      uiState.activeTab = 'stay-ops';
+    } else if (routeParams.tab === 'checkin' || routeParams.bookingId) {
+      uiState.activeTab = 'checkin';
+    } else if (routeParams.stayId && !routeParams.bookingId) {
+      uiState.activeTab = 'stay-ops';
+    }
   }
 
   // Sync Check-in booking selection

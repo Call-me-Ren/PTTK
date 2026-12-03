@@ -192,9 +192,8 @@ export function bootstrapApp() {
     const meta = entry?.module?.meta;
     if (headerSubtitle && meta) {
       headerSubtitle.innerHTML = `
-        <span class="subtitle-screen">Màn hình ${UiUtils.escapeHtml(meta.numberLabel)}/08</span>
-        <span class="subtitle-sep" aria-hidden="true">&bull;</span>
-        <span class="subtitle-clock">Giờ kiểm thử: <strong class="mono">${UiUtils.escapeHtml(UiUtils.formatDateTime(simulatedNow))}</strong></span>
+        <span class="badge badge-neutral" style="font-size:11px; padding:1px 7px;">Màn hình ${UiUtils.escapeHtml(meta.numberLabel)}/08</span>
+        <span class="subtitle-clock">Giờ hệ thống: <strong class="mono">${UiUtils.escapeHtml(UiUtils.formatDateTime(simulatedNow))}</strong></span>
       `;
     }
     if (meta) {

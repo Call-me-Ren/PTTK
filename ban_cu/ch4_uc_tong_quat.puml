@@ -1,0 +1,164 @@
+@startuml
+title Sơ đồ Use Case Tổng quát — Hệ thống đặt phòng và quản lý khách sạn
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam roundCorner 8
+skinparam nodesep 25
+skinparam ranksep 65
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  BorderThickness 2
+  FontColor #0F172A
+  FontStyle bold
+  FontSize 14
+}
+
+skinparam package {
+  BackgroundColor #FCFDFF
+  BorderColor #64748B
+  BorderThickness 1.5
+  FontColor #1E293B
+  FontStyle bold
+  FontSize 13
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #0F172A
+}
+
+skinparam arrow {
+  Color #334155
+  FontColor #1E293B
+  FontSize 11
+}
+
+' ---- Tác nhân con người (Bên trái) ----
+actor "Khách lẻ" as IndividualGuest
+actor "Khách đoàn" as GroupGuest
+actor "Khách" as Guest
+actor "Lễ tân" as Receptionist
+actor "Nhân viên\nbuồng phòng" as Housekeeping
+actor "Quản lý" as Manager
+actor "Kế toán" as Accountant
+
+IndividualGuest --|> Guest
+GroupGuest --|> Guest
+
+Guest -[hidden]right- Receptionist
+Receptionist -[hidden]right- Housekeeping
+Housekeeping -[hidden]right- Manager
+Manager -[hidden]right- Accountant
+
+' ---- Ranh giới hệ thống ----
+rectangle "Hệ thống đặt phòng và quản lý khách sạn" {
+  package "Phân hệ Khách hàng (Đặt phòng Trực tuyến)" as PkgCustomer {
+    usecase "Tìm phòng trống" as UC_TimPhong
+    usecase "Sửa / Hủy đặt phòng" as UC_SuaHuy
+    usecase UC_DatPhong as "<b>Đặt phòng</b>\n--\n<size:11><i>extension points:</i> Áp dụng khuyến mãi</size>"
+    usecase "Áp dụng mã khuyến mãi" as UC_KhuyenMai
+    usecase "Đồng bộ đặt phòng OTA" as UC_DongBoOTA
+    usecase "Đặt cọc" as UC_DatCoc
+    usecase "Kiểm tra phòng trống" as UC_KiemTraPhong
+  }
+
+  package "Phân hệ Quản trị & Vận hành Khách sạn (Back-Office)" as PkgBackOffice {
+    usecase "Đổi phòng" as UC_DoiPhong
+    usecase "Trả phòng" as UC_TraPhong
+    usecase "Nhận phòng" as UC_NhanPhong
+    usecase "Gửi thông báo lưu trú" as UC_ThongBaoLuuTru
+    usecase "Thanh toán" as UC_ThanhToan
+    usecase "Thanh toán thẻ" as UC_TTThe
+    usecase "Chuyển khoản" as UC_ChuyenKhoan
+    usecase "Tiền mặt" as UC_TienMat
+    usecase "Ghi nhận dịch vụ phát sinh" as UC_GhiDichVu
+    usecase "Cập nhật tình trạng buồng phòng" as UC_BuongPhong
+    usecase "Quản lý hồ sơ khách lưu trú" as UC_HoSoKhach
+    usecase "Quản lý loại phòng và phòng" as UC_QLLoaiPhong
+    usecase "Cấu hình giá theo mùa và cuối tuần" as UC_CauHinhGia
+    usecase "Xem báo cáo công suất phòng\nvà doanh thu" as UC_BaoCao
+    usecase "Xuất hóa đơn" as UC_XuatHoaDon
+  }
+}
+
+' Căn thẳng cột trái giữa 2 phân hệ
+UC_DatPhong -[hidden]right- UC_DoiPhong
+UC_DoiPhong -[hidden]right- UC_TraPhong
+UC_TraPhong -[hidden]right- UC_NhanPhong
+UC_NhanPhong -[hidden]right- UC_GhiDichVu
+UC_GhiDichVu -[hidden]right- UC_BuongPhong
+UC_BuongPhong -[hidden]right- UC_HoSoKhach
+UC_HoSoKhach -[hidden]right- UC_QLLoaiPhong
+UC_QLLoaiPhong -[hidden]right- UC_CauHinhGia
+UC_CauHinhGia -[hidden]right- UC_BaoCao
+UC_BaoCao -[hidden]right- UC_XuatHoaDon
+
+' ---- Tác nhân hệ thống ngoài (Bên phải) ----
+actor "Kênh bán phòng\ntrực tuyến (OTA)" as OtaChannel
+actor "Cổng thanh toán" as PaymentGateway
+actor "Hệ thống thông báo lưu trú\ncủa cơ quan công an" as PoliceSystem
+
+OtaChannel -[hidden]right- PaymentGateway
+PaymentGateway -[hidden]right- PoliceSystem
+
+' ---- Liên kết tác nhân con người ----
+Guest -- UC_TimPhong
+Guest -- UC_SuaHuy
+Guest -- UC_DatPhong
+
+Receptionist -- UC_TimPhong
+Receptionist -- UC_SuaHuy
+Receptionist -- UC_DatPhong
+Receptionist -- UC_DoiPhong
+Receptionist -- UC_TraPhong
+Receptionist -- UC_NhanPhong
+Receptionist -- UC_GhiDichVu
+Receptionist -- UC_HoSoKhach
+
+Housekeeping -- UC_GhiDichVu
+Housekeeping -- UC_BuongPhong
+
+Manager -- UC_HoSoKhach
+Manager -- UC_QLLoaiPhong
+Manager -- UC_CauHinhGia
+Manager -- UC_BaoCao
+
+Accountant -- UC_BaoCao
+Accountant -- UC_XuatHoaDon
+
+' ---- Quan hệ <<include>>, <<extend>>, Tổng quát hóa ----
+UC_DatPhong ..> UC_KiemTraPhong : <<include>>
+UC_DoiPhong ..> UC_KiemTraPhong : <<include>>\n\n
+UC_DatPhong ..> UC_DatCoc : <<include>>
+UC_DatCoc ..> UC_ThanhToan : <<include>>\n\n\n\n
+UC_TraPhong ...> UC_ThanhToan : <<include>>
+UC_NhanPhong ..> UC_ThongBaoLuuTru : <<include>>
+UC_DatPhong <.. UC_DongBoOTA : <<include>>
+
+UC_DatPhong <.. UC_KhuyenMai : <<extend>>\n[Khách có nhập mã khuyến mãi]
+
+UC_ThanhToan <|-- UC_TTThe
+UC_ThanhToan <|-- UC_ChuyenKhoan
+UC_ThanhToan <|-- UC_TienMat
+
+' ---- Liên kết tác nhân hệ thống ngoài ----
+UC_DongBoOTA ----- OtaChannel
+UC_TTThe -- PaymentGateway
+UC_ChuyenKhoan -- PaymentGateway
+UC_ThongBaoLuuTru ---- PoliceSystem
+
+@enduml

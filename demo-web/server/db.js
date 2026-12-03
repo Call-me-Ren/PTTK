@@ -1203,6 +1203,30 @@ export function seedDatabaseIfEmpty(db) {
     resetDatabaseToSeed(db);
     return true;
   }
+
+  // Nếu DB cũ chưa có bảng customer_accounts có dữ liệu, bổ sung tài khoản khách mẫu từ SeedData
+  const accRow = db.prepare('SELECT COUNT(*) AS cnt FROM customer_accounts').get();
+  if (Number(accRow?.cnt ?? 0) === 0) {
+    const seed = createSeedData();
+    const insertAcc = db.prepare(`
+      INSERT OR IGNORE INTO customer_accounts (
+        account_id, guest_id, email, phone, password_hash, created_at, is_current
+      ) VALUES (?, ?, ?, ?, ?, ?, 0)
+    `);
+    const guestExists = db.prepare('SELECT 1 FROM guests WHERE guest_id = ?');
+    for (const acc of seed.customerAccounts || []) {
+      if (guestExists.get(acc.guestId)) {
+        insertAcc.run(
+          acc.accountId,
+          acc.guestId,
+          String(acc.email).trim().toLowerCase(),
+          String(acc.phone ?? '').trim(),
+          String(acc.passwordHash ?? ''),
+          acc.createdAt
+        );
+      }
+    }
+  }
   return false;
 }
 

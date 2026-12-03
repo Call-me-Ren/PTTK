@@ -347,7 +347,7 @@ export function render(container, ctx) {
         <div class="flex-gap-8 mb-16" style="flex-wrap: wrap;" id="screen2-status-tabs">
           ${statusTabsHtml}
         </div>
-        <div class="form-grid" style="align-items: end;">
+        <div style="display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.5fr) auto; gap: 12px; align-items: end;">
           <div class="form-group">
             <label class="form-label" for="screen2-filter-channel">Kênh đặt phòng</label>
             <select class="form-select" id="screen2-filter-channel">
@@ -364,7 +364,7 @@ export function render(container, ctx) {
               value="${escapeHtml(filterState.query)}"
             />
           </div>
-          <div class="form-group">
+          <div>
             <button type="button" class="btn btn-outline" id="btn-reset-filters">
               Xóa bộ lọc
             </button>
@@ -382,13 +382,13 @@ export function render(container, ctx) {
       </div>
       <div class="card-body">
         <div class="table-wrapper">
-          <table class="data-table">
+          <table class="data-table data-table--compact">
             <thead>
               <tr>
                 <th>Mã Booking / Kênh</th>
                 <th>Khách hàng</th>
                 <th>Hạng phòng</th>
-                <th>DateRange</th>
+                <th>Ngày ở</th>
                 <th class="num">Số phòng</th>
                 <th class="num">Tổng tiền</th>
                 <th class="num">Tiền cọc</th>

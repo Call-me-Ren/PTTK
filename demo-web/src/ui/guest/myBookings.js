@@ -228,7 +228,7 @@ function renderBookingCard(booking, state, ctx) {
             <span class="text-muted" style="font-size: 12px;">${escapeHtml(rp?.name || booking.ratePlanId)}</span>
           </div>
           <div class="guest-booking-detail">
-            <span class="guest-detail-label">Thời gian lưu trú [a, b)</span>
+            <span class="guest-detail-label">Thời gian lưu trú</span>
             <strong class="guest-detail-val mono">${escapeHtml(formatDate(booking.checkInDate))} &rarr; ${escapeHtml(formatDate(booking.checkOutDate))}</strong>
             <span class="text-muted" style="font-size: 12px;">${nights} đêm (Nhận 14:00 • Trả 12:00)</span>
           </div>
@@ -256,7 +256,7 @@ function renderBookingCard(booking, state, ctx) {
         actions.length > 0
           ? `
             <div class="card-footer">
-              <span class="text-muted" style="font-size: 12px;">Chính sách hủy BR-04 áp dụng theo số ngày báo trước</span>
+              <span class="text-muted" style="font-size: 12px;">Chính sách hủy áp dụng linh hoạt theo số ngày báo trước</span>
               <div class="flex-gap-8">${actions.join('')}</div>
             </div>
           `
@@ -455,7 +455,7 @@ export function render(container, ctx) {
       <div>
         <h2 class="page-title">Đơn đặt phòng của tôi</h2>
         <p class="page-subtitle">
-          Xem lịch sử đặt phòng, thanh toán đặt cọc giữ chỗ 15 phút (BR-03), thay đổi ngày lưu trú hoặc hủy đơn theo bậc phí BR-04.
+          Xem lịch sử đặt phòng, thanh toán đặt cọc giữ chỗ 15 phút, thay đổi ngày lưu trú hoặc hủy đơn theo chính sách hoàn hủy linh hoạt.
         </p>
       </div>
     </div>

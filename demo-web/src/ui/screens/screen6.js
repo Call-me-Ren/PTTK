@@ -311,7 +311,7 @@ function renderNightlyBreakdownTable(ui, state, stayCtx, preview) {
 
   return `
     <div class="table-wrapper mb-12">
-      <table class="data-table">
+      <table class="data-table data-table--compact">
         <thead>
           <tr>
             <th>Đêm lưu trú</th>
@@ -368,7 +368,7 @@ function renderChargesTable(ui, preview) {
 
   return `
     <div class="table-wrapper mb-16">
-      <table class="data-table">
+      <table class="data-table data-table--compact">
         <thead>
           <tr>
             <th>Thời điểm</th>
@@ -692,7 +692,7 @@ function renderInvoiceSheet(ui, state, invoice, justCheckedOut) {
       </section>
 
       <div class="table-wrapper">
-        <table class="data-table">
+        <table class="data-table data-table--compact">
           <thead>
             <tr>
               <th style="width: 48px;">STT</th>
@@ -819,7 +819,7 @@ function renderInvoicesHistoryCard(ui, state) {
             ? '<div class="table-empty">Chưa có hóa đơn nào được phát hành.</div>'
             : `
           <div class="table-wrapper">
-            <table class="data-table">
+            <table class="data-table data-table--compact">
               <thead>
                 <tr>
                   <th>Số Hóa đơn</th>
@@ -1344,7 +1344,7 @@ export function render(container, ctx) {
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Giờ kiểm thử Check-out (BR-07)</div>
-        <div class="kpi-value mono" style="font-size: 18px;">${escapeHtml(formatDateTime(ctx.getNow()))}</div>
+        <div class="kpi-value mono" style="font-size: 20px;">${escapeHtml(formatDateTime(ctx.getNow()))}</div>
         <div class="kpi-meta"><span class="badge ${escapeHtml(lateMeta.badgeClass)}">${escapeHtml(lateMeta.label)}</span></div>
       </div>
       <div class="kpi-card">
@@ -1447,7 +1447,7 @@ export function render(container, ctx) {
       <div class="card-header">
         <div>
           <h3 class="card-title">1. Chọn lượt lưu trú (Stay) cần Trả phòng</h3>
-          <p class="card-subtitle">Hỗ trợ tự động chọn khi đi từ Sơ đồ phòng hoặc Màn hình Dịch vụ qua <code>routeParams.stayId</code></p>
+          <p class="card-subtitle">Chọn phòng đang ở để kiểm tra công nợ và thực hiện trả phòng</p>
         </div>
         <div style="min-width: 280px;">
           <select id="s6-stay-select" class="form-select" aria-label="Chọn lượt lưu trú đang ở">
@@ -1494,7 +1494,7 @@ export function render(container, ctx) {
           <div class="s6-clock-bar">
             <span class="text-secondary" style="font-size: 12.5px;">
               <strong>Thử nhanh khung giờ trả phòng (BR-07):</strong>
-              <span class="text-muted">Phụ thu tự tính lại theo đồng hồ mô phỏng <code>ctx.getNow()</code></span>
+              <span class="text-muted">Phụ thu tự động cập nhật theo đồng hồ hệ thống</span>
             </span>
             <div class="flex-gap-8">
               <button type="button" class="btn btn-outline btn-xs s6-clock-quick" data-time="11:30">11:30 (Đúng giờ 0%)</button>
@@ -1565,7 +1565,7 @@ export function render(container, ctx) {
         <div class="card-header">
           <div>
             <h3 class="card-title">2. Bảng kê đối soát công nợ Folio (${escapeHtml(preview.folioId)})</h3>
-            <p class="card-subtitle">Tự động tính từ <code>FolioService.previewCheckOut(state, '${escapeHtml(preview.stayId)}', '${escapeHtml(preview.checkOutDateTime)}')</code></p>
+            <p class="card-subtitle">Tự động tính cho lượt lưu trú <strong>${escapeHtml(preview.stayId)}</strong> tại mốc <strong>${escapeHtml(formatDateTime(preview.checkOutDateTime))}</strong></p>
           </div>
           <span class="badge ${escapeHtml(lateMeta.badgeClass)}">${escapeHtml(lateMeta.label)}</span>
         </div>
@@ -1743,7 +1743,7 @@ export function render(container, ctx) {
           </button>
 
           <p class="form-hint mt-12" style="margin-bottom: 0;">
-            Hậu điều kiện khi tất toán thành công: <code>balanceDue == 0</code>, xuất Hóa đơn VAT 10%, đóng <code>Stay</code>, chuyển <code>Booking → DA_TRA_PHONG</code> và <code>Room → TRONG_BAN</code> (BR-11).
+            Sau khi tất toán đủ 0 VNĐ: hệ thống xuất Hóa đơn VAT 10%, đóng lượt lưu trú và chuyển phòng sang trạng thái <strong>Trống bẩn</strong> chờ dọn dẹp.
           </p>
 
           ${
@@ -1752,7 +1752,7 @@ export function render(container, ctx) {
             <div class="mt-16" style="padding-top: 12px; border-top: 1px solid var(--border-color);">
               <div class="s6-meta-label mb-12">Giao dịch thanh toán ghi nhận trên Folio ${escapeHtml(preview.folioId)} (${folioPayments.length})</div>
               <div class="table-wrapper">
-                <table class="data-table">
+                <table class="data-table data-table--compact">
                   <thead>
                     <tr>
                       <th>Mã GD</th>

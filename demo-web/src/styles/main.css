@@ -135,6 +135,10 @@ h1, h2, h3, h4, p {
   border: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* ==========================================================================
    App Shell: Sidebar + Topbar + Main Content
    ========================================================================== */
@@ -206,22 +210,22 @@ h1, h2, h3, h4, p {
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;
-  padding: 6px 10px 14px;
+  padding: 4px 10px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
+  gap: 9px;
+  padding: 7px 10px;
   border-radius: var(--radius-md);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.3;
   border: 1px solid transparent;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -272,7 +276,7 @@ h1, h2, h3, h4, p {
 
 .sidebar-footer {
   border-top: 1px solid var(--border-color);
-  padding: 12px 14px 14px;
+  padding: 10px 12px 12px;
   background-color: #FAFBFD;
 }
 
@@ -282,7 +286,7 @@ h1, h2, h3, h4, p {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -291,7 +295,11 @@ h1, h2, h3, h4, p {
 .room-legend-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
+}
+
+.room-legend-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .room-legend-item {
@@ -361,7 +369,8 @@ h1, h2, h3, h4, p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -373,7 +382,7 @@ h1, h2, h3, h4, p {
   align-items: center;
   gap: 10px;
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 1 1 280px;
 }
 
 .btn-menu-toggle {
@@ -392,6 +401,7 @@ h1, h2, h3, h4, p {
 
 .topbar-title-group {
   min-width: 0;
+  flex: 1;
 }
 
 .hotel-title {
@@ -399,8 +409,11 @@ h1, h2, h3, h4, p {
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hotel-subtitle {
@@ -409,7 +422,7 @@ h1, h2, h3, h4, p {
   margin-top: 2px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -423,7 +436,8 @@ h1, h2, h3, h4, p {
   gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
 }
 
 .sim-clock-control {
@@ -643,13 +657,18 @@ h1, h2, h3, h4, p {
   border-radius: var(--radius-lg);
   padding: 15px 18px;
   box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
 }
 
 .kpi-label {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  margin-bottom: 2px;
+  min-height: 18px;
 }
 
 .kpi-value {
@@ -1151,6 +1170,19 @@ h1, h2, h3, h4, p {
   white-space: nowrap;
 }
 
+.data-table--compact {
+  font-size: 12.5px;
+}
+
+.data-table--compact thead th {
+  padding: 9px 10px;
+  font-size: 11px;
+}
+
+.data-table--compact tbody td {
+  padding: 9px 10px;
+}
+
 .table-empty {
   text-align: center;
   padding: 28px 16px;
@@ -1521,7 +1553,7 @@ h1, h2, h3, h4, p {
 
 .room-rack-grid {
   display: grid;
-  grid-template-columns: 204px repeat(var(--rack-days, 10), minmax(82px, 1fr));
+  grid-template-columns: 164px repeat(var(--rack-days, 10), minmax(64px, 1fr));
   width: 100%;
   min-width: max-content;
   font-size: 12.5px;
@@ -2345,7 +2377,7 @@ h1, h2, h3, h4, p {
 
 .s6-stay-pills {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
 }
 
@@ -2444,9 +2476,15 @@ h1, h2, h3, h4, p {
 
 .s6-checkout-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+@media (max-width: 1360px) {
+  .s6-checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .s6-section-heading {
@@ -2476,6 +2514,12 @@ h1, h2, h3, h4, p {
   font-size: 13.5px;
   color: var(--text-secondary);
   border-bottom: 1px dashed #E2E8F0;
+}
+
+.s6-summary-row strong,
+.s6-balance-highlight {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .s6-summary-row:last-child {
@@ -3005,7 +3049,7 @@ h1, h2, h3, h4, p {
 .guest-topbar-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   min-width: 0;
   flex-wrap: wrap;
 }

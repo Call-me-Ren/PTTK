@@ -37,7 +37,7 @@ const uiState = {
   checkOutDate: '2026-12-05',
   roomQuantity: 1,
   guestCount: 2,
-  selectedRoomTypeId: 'RT-DLX',
+  selectedRoomTypeId: 'RT-STD',
   selectedRatePlanId: 'RP-STD',
   promoCodeInput: '',
   appliedPromoCode: '',
@@ -147,7 +147,7 @@ function renderNightlyRows(stayPrice, ui) {
     .join('');
 }
 
-function renderRoomTypeCards(state, range, selectedRatePlan, pricingEngine, ui) {
+function renderRoomTypeCards(state, range, selectedRatePlan, pricingEngine, ui, isGuestPortal = false) {
   const roomTypes = state.roomTypes || [];
   if (!range) {
     return `
@@ -210,7 +210,7 @@ function renderRoomTypeCards(state, range, selectedRatePlan, pricingEngine, ui) 
                 <thead>
                   <tr>
                     <th>Đêm lưu trú</th>
-                    <th>Hệ số mùa &amp; cuối tuần (BR-08)</th>
+                    <th>${isGuestPortal ? 'Áp dụng giá mùa &amp; cuối tuần' : 'Hệ số mùa &amp; cuối tuần (BR-08)'}</th>
                     <th class="num">Đơn giá / đêm</th>
                   </tr>
                 </thead>
@@ -469,10 +469,10 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
             ${selectedRoomType ? `Đang chọn: <strong>${ui.escapeHtml(selectedRoomType.name)}</strong>` : 'Chọn hạng phòng bên trái'}
           </p>
         </div>
-        <span class="badge badge-primary">UC-01</span>
+        ${isGuestPortal ? '' : '<span class="badge badge-primary">UC-01</span>'}
       </div>
       <div class="card-body">
-        ${renderCustomerAuthBanner(getCurrentCustomer(state), ui)}
+        ${isGuestPortal ? renderCustomerAuthBanner(getCurrentCustomer(state), ui) : ''}
         <div id="s1-booking-error-banner" hidden></div>
 
         <form id="s1-booking-form" novalidate>
@@ -490,7 +490,7 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
               : ''
           }
           <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label" for="s1-rate-plan">Gói chính sách giá (RatePlan)</label>
+            <label class="form-label" for="s1-rate-plan">${isGuestPortal ? 'Chính sách giá' : 'Gói chính sách giá (RatePlan)'}</label>
             <select class="form-select" id="s1-rate-plan" data-field="ratePlanId">
               ${(state.ratePlans || [])
                 .map(
@@ -560,7 +560,7 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
           </div>
 
           <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label" for="s1-promo-code">Mã khuyến mãi (<code>&lt;&lt;extend&gt;&gt;</code> BR-09)</label>
+            <label class="form-label" for="s1-promo-code">${isGuestPortal ? 'Mã khuyến mãi' : 'Mã khuyến mãi (<code>&lt;&lt;extend&gt;&gt;</code> BR-09)'}</label>
             <div style="display:flex; gap:8px;">
               <input
                 type="text"
@@ -575,7 +575,11 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
                 Áp dụng mã KM
               </button>
             </div>
-            <div class="form-hint">Mã hợp lệ: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code> • Mã lỗi mẫu: <code>EXPIRED2025</code>, <code>SOLDOUT50</code></div>
+            <div class="form-hint">${
+              isGuestPortal
+                ? 'Mã ưu đãi hiện có: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code>'
+                : 'Mã hợp lệ: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code> • Mã lỗi mẫu: <code>EXPIRED2025</code>, <code>SOLDOUT50</code>'
+            }</div>
             <div class="field-error" data-field-error="promoCode"></div>
           </div>
 
@@ -802,12 +806,12 @@ export function render(container, ctx) {
         <div id="s1-search-error-banner" hidden></div>
         <form id="s1-search-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; align-items:end;" novalidate>
           <div class="form-group">
-            <label class="form-label" for="s1-checkin">Ngày nhận phòng (a)</label>
+            <label class="form-label" for="s1-checkin">${isGuestPortal ? 'Ngày nhận phòng' : 'Ngày nhận phòng (a)'}</label>
             <input type="date" id="s1-checkin" class="form-control" data-field="checkInDate" value="${ui.escapeHtml(uiState.checkInDate)}">
             <div class="field-error" data-field-error="checkInDate"></div>
           </div>
           <div class="form-group">
-            <label class="form-label" for="s1-checkout">Ngày trả phòng (b)</label>
+            <label class="form-label" for="s1-checkout">${isGuestPortal ? 'Ngày trả phòng' : 'Ngày trả phòng (b)'}</label>
             <input type="date" id="s1-checkout" class="form-control" data-field="checkOutDate" value="${ui.escapeHtml(uiState.checkOutDate)}">
             <div class="field-error" data-field-error="checkOutDate"></div>
           </div>
@@ -832,7 +836,7 @@ export function render(container, ctx) {
 
     <div style="display:grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap:20px; align-items:start;" class="s1-main-grid">
       <div id="s1-roomtype-list" style="display:flex; flex-direction:column; gap:16px;">
-        ${renderRoomTypeCards(state, range, selectedRatePlan, pricingEngine, ui)}
+        ${renderRoomTypeCards(state, range, selectedRatePlan, pricingEngine, ui, isGuestPortal)}
       </div>
       <div id="s1-right-column">
         ${renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pricingEngine, ctx)}

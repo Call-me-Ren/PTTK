@@ -299,7 +299,7 @@ export function openModifyBookingModal(booking, guest, ctx) {
               <div>
                 <div class="kpi-label">Tồn kho khả dụng (đã loại trừ chính đơn này)</div>
                 <div style="font-weight: 600; color: ${enough ? 'var(--color-success-text)' : 'var(--color-danger-text)'};">
-                  Còn ${avail} phòng ${escapeHtml(rt?.name || '')} cho ${range.nights()} đêm
+                  Còn ${avail} phòng ${escapeHtml(rt?.name || '')} cho ${range.getNights()} đêm
                   ${enough ? '— Đủ phòng' : `— Không đủ (cần ${qty})`}
                 </div>
               </div>
