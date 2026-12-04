@@ -112,17 +112,22 @@ export function openCustomerAuthModal({
     if (isLogin) {
       return `
         ${tabsHtml}
-        <form id="auth-login-form" novalidate>
+        <form id="auth-login-form" autocomplete="off" novalidate>
           <div class="form-group">
             <label class="form-label" for="auth-login-identifier">Email hoặc Số điện thoại <span class="required-mark">*</span></label>
             <input
               type="text"
               id="auth-login-identifier"
+              name="guest_login_identifier"
               class="form-control"
               data-field="identifier"
+              data-autofill-guard="true"
               placeholder="VD: minh.nguyen@example.com hoặc 0901234567"
               value="${ui.escapeHtml(formDraft.login.identifier)}"
-              autocomplete="username"
+              autocomplete="off"
+              data-lpignore="true"
+              data-form-type="other"
+              readonly
             >
             <div class="field-error" data-field-error="identifier"></div>
           </div>
@@ -132,11 +137,16 @@ export function openCustomerAuthModal({
             <input
               type="password"
               id="auth-login-password"
+              name="guest_login_secret"
               class="form-control"
               data-field="password"
+              data-autofill-guard="true"
               placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)"
               value="${ui.escapeHtml(formDraft.login.password)}"
-              autocomplete="current-password"
+              autocomplete="new-password"
+              data-lpignore="true"
+              data-form-type="other"
+              readonly
             >
             <div class="field-error" data-field-error="password"></div>
           </div>
@@ -159,7 +169,7 @@ export function openCustomerAuthModal({
 
     return `
       ${tabsHtml}
-      <form id="auth-register-form" class="form-grid" novalidate>
+      <form id="auth-register-form" class="form-grid" autocomplete="off" novalidate>
         <div class="form-group">
           <label class="form-label" for="auth-reg-fullname">Họ và tên <span class="required-mark">*</span></label>
           <input
@@ -169,6 +179,7 @@ export function openCustomerAuthModal({
             data-field="fullName"
             placeholder="VD: Nguyễn Minh Khôi"
             value="${ui.escapeHtml(formDraft.register.fullName)}"
+            autocomplete="off"
           >
           <div class="field-error" data-field-error="fullName"></div>
         </div>
@@ -182,6 +193,7 @@ export function openCustomerAuthModal({
             data-field="phone"
             placeholder="VD: 0909112233"
             value="${ui.escapeHtml(formDraft.register.phone)}"
+            autocomplete="off"
           >
           <div class="field-error" data-field-error="phone"></div>
         </div>
@@ -191,10 +203,15 @@ export function openCustomerAuthModal({
           <input
             type="email"
             id="auth-reg-email"
+            name="guest_register_email"
             class="form-control"
             data-field="email"
+            data-autofill-guard="true"
             placeholder="VD: khoi.nguyen@example.com"
             value="${ui.escapeHtml(formDraft.register.email)}"
+            autocomplete="off"
+            data-lpignore="true"
+            readonly
           >
           <div class="field-error" data-field-error="email"></div>
         </div>
@@ -204,11 +221,15 @@ export function openCustomerAuthModal({
           <input
             type="password"
             id="auth-reg-password"
+            name="guest_register_secret"
             class="form-control"
             data-field="password"
+            data-autofill-guard="true"
             placeholder="Tối thiểu 6 ký tự"
             value="${ui.escapeHtml(formDraft.register.password)}"
             autocomplete="new-password"
+            data-lpignore="true"
+            readonly
           >
           <div class="field-error" data-field-error="password"></div>
         </div>
@@ -361,6 +382,17 @@ export function openCustomerAuthModal({
       const bindModalEvents = () => {
         const bannerEl = modalEl.querySelector('#auth-modal-error-banner');
 
+        modalEl.querySelectorAll('[data-autofill-guard="true"]').forEach((inputEl) => {
+          const unlockInput = () => {
+            if (inputEl.hasAttribute('readonly')) {
+              inputEl.removeAttribute('readonly');
+            }
+          };
+          inputEl.addEventListener('pointerdown', unlockInput, { once: true });
+          inputEl.addEventListener('focus', unlockInput, { once: true });
+          inputEl.addEventListener('keydown', unlockInput, { once: true });
+        });
+
         modalEl.querySelectorAll('[data-auth-tab]').forEach((tabBtn) => {
           tabBtn.addEventListener('click', () => {
             const nextTab = tabBtn.getAttribute('data-auth-tab');
@@ -388,8 +420,14 @@ export function openCustomerAuthModal({
           fillDemoBtn.addEventListener('click', () => {
             const idInput = modalEl.querySelector('#auth-login-identifier');
             const pwInput = modalEl.querySelector('#auth-login-password');
-            if (idInput) idInput.value = 'minh.nguyen@example.com';
-            if (pwInput) pwInput.value = '123456';
+            if (idInput) {
+              idInput.removeAttribute('readonly');
+              idInput.value = 'minh.nguyen@example.com';
+            }
+            if (pwInput) {
+              pwInput.removeAttribute('readonly');
+              pwInput.value = '123456';
+            }
             formDraft.login.identifier = 'minh.nguyen@example.com';
             formDraft.login.password = '123456';
             ui.clearFieldErrors(modalEl);

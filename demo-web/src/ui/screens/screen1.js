@@ -269,6 +269,99 @@ function renderQuoteSummaryHtml(quote, ui) {
   `;
 }
 
+function renderPromoDropdownHtml({
+  promotions,
+  pricingEngine,
+  selectedRoomType,
+  range,
+  selectedRatePlan,
+  quote,
+  bookingDate,
+  appliedPromoCode,
+  isGuestPortal,
+  ui,
+}) {
+  const allPromos = Array.isArray(promotions) ? promotions : [];
+  const baseTotal = quote?.baseTotal ?? 0;
+
+  const items = allPromos
+    .map((promo) => {
+      const validation =
+        range && selectedRoomType && selectedRatePlan
+          ? pricingEngine.validatePromotion(promo, range, baseTotal, {
+              promotions: allPromos,
+              bookingDate,
+            })
+          : null;
+
+      const isDead =
+        validation &&
+        (validation.reasonCode === 'PROMO_EXPIRED' ||
+          validation.reasonCode === 'PROMO_MAX_USAGE_REACHED');
+
+      if (isGuestPortal && isDead) {
+        return null;
+      }
+
+      const isApplied =
+        appliedPromoCode &&
+        String(appliedPromoCode).trim().toUpperCase() === String(promo.code).trim().toUpperCase();
+
+      let badgeHtml = '';
+      if (validation?.valid) {
+        const discount = pricingEngine.calculateDiscount(promo, baseTotal);
+        badgeHtml = `<span class="promo-picker-badge is-eligible">Giảm -${ui.escapeHtml(
+          ui.formatCurrency(discount)
+        )}</span>`;
+      } else if (validation?.reasonCode === 'PROMO_MIN_AMOUNT_NOT_MET') {
+        badgeHtml = `<span class="promo-picker-badge is-warn">Từ ${ui.escapeHtml(
+          ui.formatCurrency(promo.minBookingAmount)
+        )}</span>`;
+      } else if (validation) {
+        badgeHtml = `<span class="promo-picker-badge is-muted">${
+          validation.reasonCode === 'PROMO_MAX_USAGE_REACHED' ? 'Hết lượt' : 'Hết hạn'
+        }</span>`;
+      }
+
+      return `
+        <button
+          type="button"
+          class="promo-picker-item ${isApplied ? 'is-selected' : ''}"
+          data-action="select-promo"
+          data-promo-code="${ui.escapeHtml(promo.code)}"
+          role="option"
+          aria-selected="${isApplied ? 'true' : 'false'}"
+        >
+          <div class="promo-picker-item-main">
+            <div class="promo-picker-code mono">${ui.escapeHtml(promo.code)}</div>
+            <div class="promo-picker-desc">${ui.escapeHtml(promo.description || '')}</div>
+          </div>
+          ${badgeHtml}
+        </button>
+      `;
+    })
+    .filter(Boolean);
+
+  if (items.length === 0) {
+    return `
+      <div class="promo-picker-header">
+        <span>Khuyến mãi khả dụng</span>
+      </div>
+      <div style="padding:10px; font-size:12.5px; color:var(--text-muted);">
+        Hiện chưa có mã khuyến mãi khả dụng.
+      </div>
+    `;
+  }
+
+  return `
+    <div class="promo-picker-header">
+      <span>Chọn mã khuyến mãi</span>
+      <span>${items.length} ưu đãi</span>
+    </div>
+    ${items.join('')}
+  `;
+}
+
 function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pricingEngine, ctx) {
   const ui = ctx.ui;
   const isGuestPortal = ctx.appMode === 'guest';
@@ -559,7 +652,7 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
             </div>
           </div>
 
-          <div class="form-group" style="margin-bottom:14px;">
+          <div class="form-group promo-picker-wrap" id="s1-promo-picker-wrap" style="margin-bottom:14px;">
             <label class="form-label" for="s1-promo-code">${isGuestPortal ? 'Mã khuyến mãi' : 'Mã khuyến mãi (<code>&lt;&lt;extend&gt;&gt;</code> BR-09)'}</label>
             <div style="display:flex; gap:8px;">
               <input
@@ -567,18 +660,42 @@ function renderRightPanel(state, range, selectedRoomType, selectedRatePlan, pric
                 id="s1-promo-code"
                 class="form-control mono"
                 data-field="promoCode"
-                placeholder="WELCOME10, VIP20, GIAM200K..."
+                placeholder="Chọn hoặc nhập mã khuyến mãi..."
                 value="${ui.escapeHtml(uiState.promoCodeInput)}"
+                autocomplete="off"
                 style="text-transform:uppercase;"
               >
               <button type="button" class="btn btn-outline" data-action="apply-promo" style="white-space:nowrap;">
                 Áp dụng mã KM
               </button>
+              ${
+                uiState.appliedPromoCode
+                  ? `
+                    <button type="button" class="btn btn-outline" data-action="clear-promo" title="Bỏ mã khuyến mãi" style="white-space:nowrap;">
+                      Bỏ mã
+                    </button>
+                  `
+                  : ''
+              }
+            </div>
+            <div class="promo-picker-dropdown" id="s1-promo-dropdown" role="listbox" aria-label="Danh sách mã khuyến mãi" hidden>
+              ${renderPromoDropdownHtml({
+                promotions: state.promotions || [],
+                pricingEngine,
+                selectedRoomType,
+                range,
+                selectedRatePlan,
+                quote,
+                bookingDate: ctx.getNowDate(),
+                appliedPromoCode: uiState.appliedPromoCode,
+                isGuestPortal,
+                ui,
+              })}
             </div>
             <div class="form-hint">${
               isGuestPortal
-                ? 'Mã ưu đãi hiện có: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code>'
-                : 'Mã hợp lệ: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code> • Mã lỗi mẫu: <code>EXPIRED2025</code>, <code>SOLDOUT50</code>'
+                ? 'Nhấn vào ô hoặc nút <strong>Áp dụng mã KM</strong> để chọn ưu đãi: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code>'
+                : 'Nhấn vào ô hoặc nút <strong>Áp dụng mã KM</strong> để chọn mã: <code>WELCOME10</code>, <code>VIP20</code>, <code>GIAM200K</code> • Mã lỗi mẫu: <code>EXPIRED2025</code>, <code>SOLDOUT50</code>'
             }</div>
             <div class="field-error" data-field-error="promoCode"></div>
           </div>
@@ -931,84 +1048,211 @@ export function render(container, ctx) {
     });
   }
 
-  // Áp dụng mã khuyến mãi (<<extend>>)
+  // Áp dụng mã khuyến mãi & mở danh sách chọn mã KM (<<extend>>)
+  const promoWrap = container.querySelector('#s1-promo-picker-wrap');
+  const promoInput = container.querySelector('#s1-promo-code');
+  const promoDropdown = container.querySelector('#s1-promo-dropdown');
   const applyPromoBtn = container.querySelector('[data-action="apply-promo"]');
-  if (applyPromoBtn) {
-    applyPromoBtn.addEventListener('click', () => {
-      const bookingPanel = container.querySelector('#s1-booking-panel');
-      const bannerEl = container.querySelector('#s1-booking-error-banner');
-      syncGuestInputsFromDom(bookingPanel);
 
-      const code = String(uiState.promoCodeInput || '').trim().toUpperCase();
-      if (!code) {
-        uiState.appliedPromoCode = '';
-        ui.applyDomainError(
-          bookingPanel,
-          bannerEl,
-          new DomainError('PROMO_EMPTY', 'Vui lòng nhập mã khuyến mãi trước khi áp dụng.', {
-            field: 'promoCode',
-          })
-        );
-        return;
-      }
+  const closePromoDropdown = () => {
+    if (promoDropdown) {
+      promoDropdown.hidden = true;
+    }
+  };
 
-      if (!range || !selectedRoomType || !selectedRatePlan) {
-        ui.applyDomainError(
-          bookingPanel,
-          bannerEl,
-          new DomainError('INVALID_DATE_RANGE', 'Vui lòng chọn ngày nhận/trả phòng hợp lệ.', {
-            field: 'promoCode',
-          })
-        );
-        return;
-      }
-
-      const quote = pricingEngine.calculateBookingQuote({
-        roomType: selectedRoomType,
-        range,
-        ratePlan: selectedRatePlan,
-        roomQuantity: uiState.roomQuantity,
-        promoCode: code,
-        bookingDate: ctx.getNowDate(),
-      });
-
-      if (!quote.promoValidation.valid) {
-        uiState.appliedPromoCode = '';
-        const summaryEl = container.querySelector('#s1-quote-summary');
-        if (summaryEl) {
-          const baseQuote = pricingEngine.calculateBookingQuote({
+  const openPromoDropdown = () => {
+    if (!promoDropdown) return;
+    const baseQuote =
+      range && selectedRoomType && selectedRatePlan
+        ? pricingEngine.calculateBookingQuote({
             roomType: selectedRoomType,
             range,
             ratePlan: selectedRatePlan,
             roomQuantity: uiState.roomQuantity,
             promoCode: null,
             bookingDate: ctx.getNowDate(),
-          });
-          summaryEl.innerHTML = renderQuoteSummaryHtml(baseQuote, ui);
-        }
-        ui.applyDomainError(
-          bookingPanel,
-          bannerEl,
-          new DomainError(
-            quote.promoValidation.reasonCode || 'INVALID_PROMO_CODE',
-            quote.promoValidation.message,
-            { field: 'promoCode' }
-          )
-        );
-        return;
-      }
+          })
+        : null;
+    promoDropdown.innerHTML = renderPromoDropdownHtml({
+      promotions: state.promotions || [],
+      pricingEngine,
+      selectedRoomType,
+      range,
+      selectedRatePlan,
+      quote: baseQuote,
+      bookingDate: ctx.getNowDate(),
+      appliedPromoCode: uiState.appliedPromoCode,
+      isGuestPortal,
+      ui,
+    });
+    promoDropdown.hidden = false;
+  };
 
+  const applyPromoCodeValue = (rawCode) => {
+    const bookingPanel = container.querySelector('#s1-booking-panel');
+    const bannerEl = container.querySelector('#s1-booking-error-banner');
+    syncGuestInputsFromDom(bookingPanel);
+
+    const code = String(rawCode ?? uiState.promoCodeInput ?? '')
+      .trim()
+      .toUpperCase();
+    if (promoInput) {
+      promoInput.value = code;
+    }
+    uiState.promoCodeInput = code;
+
+    if (!code) {
+      uiState.appliedPromoCode = '';
       ui.clearFieldErrors(bookingPanel);
       ui.clearErrorBanner(bannerEl);
-      uiState.appliedPromoCode = code;
+      bookingPanel?.querySelector('[data-action="clear-promo"]')?.remove();
+      const summaryEl = container.querySelector('#s1-quote-summary');
+      if (summaryEl && range && selectedRoomType && selectedRatePlan) {
+        const baseQuote = pricingEngine.calculateBookingQuote({
+          roomType: selectedRoomType,
+          range,
+          ratePlan: selectedRatePlan,
+          roomQuantity: uiState.roomQuantity,
+          promoCode: null,
+          bookingDate: ctx.getNowDate(),
+        });
+        summaryEl.innerHTML = renderQuoteSummaryHtml(baseQuote, ui);
+      }
+      if (promoDropdown && promoDropdown.hidden) {
+        openPromoDropdown();
+      } else {
+        closePromoDropdown();
+      }
+      return;
+    }
+
+    if (!range || !selectedRoomType || !selectedRatePlan) {
+      ui.applyDomainError(
+        bookingPanel,
+        bannerEl,
+        new DomainError('INVALID_DATE_RANGE', 'Vui lòng chọn ngày nhận/trả phòng hợp lệ.', {
+          field: 'promoCode',
+        })
+      );
+      return;
+    }
+
+    const quote = pricingEngine.calculateBookingQuote({
+      roomType: selectedRoomType,
+      range,
+      ratePlan: selectedRatePlan,
+      roomQuantity: uiState.roomQuantity,
+      promoCode: code,
+      bookingDate: ctx.getNowDate(),
+    });
+
+    if (!quote.promoValidation.valid) {
+      uiState.appliedPromoCode = '';
       const summaryEl = container.querySelector('#s1-quote-summary');
       if (summaryEl) {
-        summaryEl.innerHTML = renderQuoteSummaryHtml(quote, ui);
+        const baseQuote = pricingEngine.calculateBookingQuote({
+          roomType: selectedRoomType,
+          range,
+          ratePlan: selectedRatePlan,
+          roomQuantity: uiState.roomQuantity,
+          promoCode: null,
+          bookingDate: ctx.getNowDate(),
+        });
+        summaryEl.innerHTML = renderQuoteSummaryHtml(baseQuote, ui);
       }
-      ui.showToast(quote.promoValidation.message, 'success', {
-        title: 'Áp dụng khuyến mãi',
+      ui.applyDomainError(
+        bookingPanel,
+        bannerEl,
+        new DomainError(
+          quote.promoValidation.reasonCode || 'INVALID_PROMO_CODE',
+          quote.promoValidation.message,
+          { field: 'promoCode' }
+        )
+      );
+      return;
+    }
+
+    ui.clearFieldErrors(bookingPanel);
+    ui.clearErrorBanner(bannerEl);
+    uiState.appliedPromoCode = code;
+    closePromoDropdown();
+    const summaryEl = container.querySelector('#s1-quote-summary');
+    if (summaryEl) {
+      summaryEl.innerHTML = renderQuoteSummaryHtml(quote, ui);
+    }
+
+    // Đảm bảo có nút "Bỏ mã" sau khi áp dụng thành công
+    const existingClearBtn = bookingPanel?.querySelector('[data-action="clear-promo"]');
+    if (!existingClearBtn && applyPromoBtn?.parentElement) {
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'btn btn-outline';
+      clearBtn.setAttribute('data-action', 'clear-promo');
+      clearBtn.setAttribute('title', 'Bỏ mã khuyến mãi');
+      clearBtn.style.whiteSpace = 'nowrap';
+      clearBtn.textContent = 'Bỏ mã';
+      clearBtn.addEventListener('click', () => {
+        uiState.promoCodeInput = '';
+        uiState.appliedPromoCode = '';
+        render(container, ctx);
       });
+      applyPromoBtn.parentElement.appendChild(clearBtn);
+    }
+
+    ui.showToast(quote.promoValidation.message, 'success', {
+      title: 'Áp dụng khuyến mãi',
     });
+  };
+
+  if (promoInput) {
+    promoInput.addEventListener('focus', openPromoDropdown);
+    promoInput.addEventListener('click', openPromoDropdown);
+    promoInput.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        closePromoDropdown();
+      }
+    });
+  }
+
+  if (promoDropdown) {
+    promoDropdown.addEventListener('click', (ev) => {
+      const itemBtn = ev.target.closest('[data-action="select-promo"]');
+      if (!itemBtn) return;
+      const selectedCode = itemBtn.getAttribute('data-promo-code') || '';
+      applyPromoCodeValue(selectedCode);
+    });
+  }
+
+  if (applyPromoBtn) {
+    applyPromoBtn.addEventListener('click', () => {
+      const bookingPanel = container.querySelector('#s1-booking-panel');
+      syncGuestInputsFromDom(bookingPanel);
+      applyPromoCodeValue(uiState.promoCodeInput);
+    });
+  }
+
+  const clearPromoBtn = container.querySelector('[data-action="clear-promo"]');
+  if (clearPromoBtn) {
+    clearPromoBtn.addEventListener('click', () => {
+      const bookingPanel = container.querySelector('#s1-booking-panel');
+      syncGuestInputsFromDom(bookingPanel);
+      uiState.promoCodeInput = '';
+      uiState.appliedPromoCode = '';
+      render(container, ctx);
+    });
+  }
+
+  if (promoWrap && typeof document !== 'undefined') {
+    const handleOutsideClick = (ev) => {
+      if (!document.body.contains(promoWrap)) {
+        document.removeEventListener('click', handleOutsideClick);
+        return;
+      }
+      if (!promoWrap.contains(ev.target)) {
+        closePromoDropdown();
+      }
+    };
+    document.addEventListener('click', handleOutsideClick);
   }
 
   // Tạo giữ chỗ 15 phút (TAM_GIU)
